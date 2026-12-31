@@ -4869,6 +4869,69 @@
       html.garden-canvas-ready #grand-frame-inner-rect { fill-opacity: 1 !important; }
     }
 
+    /* 5. Native Mobile & Touch Experience Polish (iPhone, Android & iPad) */
+    html, body, .app-shell, .tree-stage {
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tree-stage, #heirloom-svg, #garden-life-canvas, .callig-node {
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    button, a, .nav-tab, .ctrl-link, .view-switch-btn, .ui-btn, .lang-btn, .pop-btn, .legend-chip, .callig-node {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .callig-node { touch-action: none; }
+    .codex-scroll, .names-scroll, .bio-drawer, .modal-card, .branch-pop {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+    @media (max-width: 768px) {
+      .top-bar {
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+      }
+      .tree-controls {
+        padding: 5px 8px;
+        gap: 4px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      .ctrl-link {
+        min-height: 40px;
+        min-width: 38px;
+        padding: 6px 11px;
+        font-size: 12.5px;
+      }
+      .nav-tab {
+        min-height: 40px;
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+      .view-switch-btn {
+        min-height: 40px;
+        padding: 6px 14px;
+        font-size: 13px;
+      }
+      .back-tree-btn {
+        min-height: 40px;
+        padding: 7px 14px;
+      }
+      .ui-btn {
+        min-height: 38px;
+        padding: 7px 11px;
+      }
+      .lock-input, input[type="text"], input[type="search"], input[type="password"], textarea, select {
+        font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+      }
+      .pop-btn {
+        min-height: 44px;
+      }
+    }
+
     /* =========================================================================
        V25: HIGH-CONTRAST DARK MODE TEXT VISIBILITY GUARANTEE (ALL PAGES)
        Placed last in cascade so NO light-mode dark ink or dark branch color
@@ -6080,6 +6143,7 @@
     // Hover Tooltip
     const hoverTip = document.getElementById('hover-tip');
     function showTip(e, p, hint) {
+      if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       const isFa = state.lang === 'fa';
       const sp = p.spouses && p.spouses.length
         ? `<div class="tip-sp">♥ ${escHtml(p.spouses.map(spDisplayName).join(' / '))}</div>` : '';
@@ -8022,66 +8086,178 @@
 
     const treeStage = document.getElementById('view-tree');
     const activePtrs = new Map();
-    let pinchStartDist = 0, pinchStartK = 1, pinchMid = { x: 0, y: 0 }, pinchStartTx = 0, pinchStartTy = 0;
+    let pinchStartDist = 0, pinchStartK = 1, pinchStartMid = { x: 0, y: 0 }, pinchStartTx = 0, pinchStartTy = 0;
+    let panVelX = 0, panVelY = 0, lastMoveX = 0, lastMoveY = 0, lastMoveTs = 0;
+    let inertiaRafId = 0, zoomAnimRafId = 0;
+    let ptrDownX = 0, ptrDownY = 0, maxDragDist = 0, wasMultiTouch = false;
+
+    function stopTreeMotion() {
+      if (inertiaRafId) { cancelAnimationFrame(inertiaRafId); inertiaRafId = 0; }
+      if (zoomAnimRafId) { cancelAnimationFrame(zoomAnimRafId); zoomAnimRafId = 0; }
+    }
+
+    function clampTransformToStage() {
+      const W = treeStage.clientWidth || 1000;
+      const H = treeStage.clientHeight || 600;
+      const k = state.transform.k;
+      const contentW = (lastBloomNodes && lastBloomNodes.bounds)
+        ? (lastBloomNodes.bounds.maxX - lastBloomNodes.bounds.minX) * k
+        : 1376 * k;
+      const contentH = (lastBloomNodes && lastBloomNodes.bounds)
+        ? (lastBloomNodes.bounds.maxY - lastBloomNodes.bounds.minY) * k
+        : 788 * k;
+      const offX = (lastBloomNodes && lastBloomNodes.bounds) ? lastBloomNodes.bounds.minX * k : -16 * k;
+      const offY = (lastBloomNodes && lastBloomNodes.bounds) ? lastBloomNodes.bounds.minY * k : -16 * k;
+      const keepX = Math.min(contentW * 0.45, Math.max(96, W * 0.24));
+      const keepY = Math.min(contentH * 0.45, Math.max(96, H * 0.24));
+      const minTx = keepX - offX - contentW;
+      const maxTx = W - keepX - offX;
+      const minTy = keepY - offY - contentH;
+      const maxTy = H - keepY - offY;
+      state.transform.x = Math.min(maxTx, Math.max(minTx, state.transform.x));
+      state.transform.y = Math.min(maxTy, Math.max(minTy, state.transform.y));
+    }
+
+    function animateZoomTo(targetK, targetX, targetY, durMs = 220) {
+      stopTreeMotion();
+      const sK = state.transform.k, sX = state.transform.x, sY = state.transform.y;
+      const start = performance.now();
+      function step(now) {
+        const u = Math.min(1, (now - start) / durMs);
+        const e = 1 - Math.pow(1 - u, 3); // smooth cubic ease-out
+        state.transform.k = sK + (targetK - sK) * e;
+        state.transform.x = sX + (targetX - sX) * e;
+        state.transform.y = sY + (targetY - sY) * e;
+        clampTransformToStage();
+        applyTransform(true);
+        if (u < 1) zoomAnimRafId = requestAnimationFrame(step);
+        else zoomAnimRafId = 0;
+      }
+      zoomAnimRafId = requestAnimationFrame(step);
+    }
+
+    function startPanInertia() {
+      if (Math.hypot(panVelX, panVelY) < 0.08) return;
+      let prev = performance.now();
+      function step(now) {
+        const dt = Math.min(48, Math.max(1, now - prev));
+        prev = now;
+        const drag = Math.pow(0.92, dt / 16.67);
+        panVelX *= drag;
+        panVelY *= drag;
+        state.transform.x += panVelX * dt;
+        state.transform.y += panVelY * dt;
+        clampTransformToStage();
+        applyTransform(true);
+        if (Math.hypot(panVelX, panVelY) >= 0.06) {
+          inertiaRafId = requestAnimationFrame(step);
+        } else {
+          inertiaRafId = 0;
+        }
+      }
+      inertiaRafId = requestAnimationFrame(step);
+    }
 
     treeStage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.callig-node') || e.target.closest('button') || e.target.closest('.branch-pop')) return;
+      if (e.pointerType === 'touch') hideTip();
+      if (e.target.closest('button') || e.target.closest('.branch-pop') || e.target.closest('.tree-controls') || e.target.closest('.tree-top-bar') || e.target.closest('.bloom-back-bar') || e.target.closest('.names-hall-wrap')) return;
+      // Allow two-finger pinch even when one finger starts on a family plaque
+      const onNode = !!e.target.closest('.callig-node');
+      if (onNode && activePtrs.size === 0) return;
+
+      stopTreeMotion();
       document.getElementById('branch-popover').classList.add('hidden');
       activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { treeStage.setPointerCapture(e.pointerId); } catch (_) {}
+
       if (activePtrs.size === 1) {
+        wasMultiTouch = false;
+        ptrDownX = lastMoveX = e.clientX;
+        ptrDownY = lastMoveY = e.clientY;
+        lastMoveTs = performance.now();
+        maxDragDist = 0;
+        panVelX = panVelY = 0;
         state.isPanning = true;
         state.panStart = { x: e.clientX - state.transform.x, y: e.clientY - state.transform.y };
       } else if (activePtrs.size === 2) {
+        wasMultiTouch = true;
         state.isPanning = false;
+        panVelX = panVelY = 0;
         const pts = Array.from(activePtrs.values());
         const rect = treeStage.getBoundingClientRect();
         pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
         pinchStartK = state.transform.k;
-        pinchMid = { x: (pts[0].x + pts[1].x) / 2 - rect.left, y: (pts[0].y + pts[1].y) / 2 - rect.top };
+        pinchStartMid = { x: (pts[0].x + pts[1].x) / 2 - rect.left, y: (pts[0].y + pts[1].y) / 2 - rect.top };
         pinchStartTx = state.transform.x;
         pinchStartTy = state.transform.y;
       }
     });
+
     treeStage.addEventListener('pointermove', (e) => {
       if (!activePtrs.has(e.pointerId)) return;
       activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (activePtrs.size === 2) {
         const pts = Array.from(activePtrs.values());
+        const rect = treeStage.getBoundingClientRect();
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-        const nextK = Math.min(3.6, Math.max(0.35, pinchStartK * (dist / pinchStartDist)));
+        const curMidX = (pts[0].x + pts[1].x) / 2 - rect.left;
+        const curMidY = (pts[0].y + pts[1].y) / 2 - rect.top;
+        const nextK = Math.min(4.0, Math.max(0.35, pinchStartK * (dist / pinchStartDist)));
         const r = nextK / pinchStartK;
         state.transform.k = nextK;
-        state.transform.x = pinchMid.x - (pinchMid.x - pinchStartTx) * r;
-        state.transform.y = pinchMid.y - (pinchMid.y - pinchStartTy) * r;
+        // True simultaneous pinch-zoom + two-finger drag anchored under live finger midpoint!
+        state.transform.x = curMidX - (pinchStartMid.x - pinchStartTx) * r;
+        state.transform.y = curMidY - (pinchStartMid.y - pinchStartTy) * r;
+        clampTransformToStage();
         applyTransform();
       } else if (activePtrs.size === 1 && state.isPanning) {
+        const now = performance.now();
+        const dt = Math.max(1, now - lastMoveTs);
+        panVelX = (e.clientX - lastMoveX) / dt;
+        panVelY = (e.clientY - lastMoveY) / dt;
+        lastMoveX = e.clientX;
+        lastMoveY = e.clientY;
+        lastMoveTs = now;
+        maxDragDist = Math.max(maxDragDist, Math.hypot(e.clientX - ptrDownX, e.clientY - ptrDownY));
         state.transform.x = e.clientX - state.panStart.x;
         state.transform.y = e.clientY - state.panStart.y;
+        clampTransformToStage();
         applyTransform();
       }
     });
+
     function endPtr(e) {
+      if (!activePtrs.has(e.pointerId)) return;
       activePtrs.delete(e.pointerId);
+      try { treeStage.releasePointerCapture(e.pointerId); } catch (_) {}
       if (activePtrs.size === 1) {
         const rem = Array.from(activePtrs.values())[0];
         state.isPanning = true;
+        panVelX = panVelY = 0;
+        lastMoveX = rem.x;
+        lastMoveY = rem.y;
+        lastMoveTs = performance.now();
         state.panStart = { x: rem.x - state.transform.x, y: rem.y - state.transform.y };
       } else {
+        const shouldGlide = state.isPanning && !wasMultiTouch && maxDragDist > 6 && (performance.now() - lastMoveTs < 90);
         state.isPanning = false;
+        if (shouldGlide) startPanInertia();
       }
     }
     treeStage.addEventListener('pointerup', endPtr);
     treeStage.addEventListener('pointercancel', endPtr);
+
     treeStage.addEventListener('wheel', (e) => {
       e.preventDefault();
+      stopTreeMotion();
       const rect = treeStage.getBoundingClientRect();
       const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-      const nextK = Math.min(3.4, Math.max(0.4, state.transform.k * (e.deltaY < 0 ? 1.12 : 0.89)));
+      const nextK = Math.min(4.0, Math.max(0.38, state.transform.k * (e.deltaY < 0 ? 1.12 : 0.89)));
       const r = nextK / state.transform.k;
       state.transform.x = mx - (mx - state.transform.x) * r;
       state.transform.y = my - (my - state.transform.y) * r;
       state.transform.k = nextK;
+      clampTransformToStage();
       applyTransform();
     }, { passive: false });
 
@@ -8652,43 +8828,57 @@
     document.getElementById('close-symbols-foot').onclick = closeSymbolsModal;
     document.getElementById('symbols-overlay').onclick = e => { if (e.target.id === 'symbols-overlay') closeSymbolsModal(); };
 
-    // Smooth double-click / double-tap to zoom on the Painted Tree
-    let _lastTapAt = 0;
-    treeStage.addEventListener('dblclick', (e) => {
-      if (e.target.closest('.callig-node') || e.target.closest('button') || e.target.closest('.tree-controls') || e.target.closest('.names-hall-wrap')) return;
+    // Smooth animated double-click / double-tap to zoom on the Painted Tree
+    let _lastTapAt = 0, _lastTapX = 0, _lastTapY = 0;
+    function toggleDoubleTapZoom(clientX, clientY) {
       const rect = treeStage.getBoundingClientRect();
-      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const mx = clientX - rect.left, my = clientY - rect.top;
       if (state.transform.k > 1.25) {
+        stopTreeMotion();
         fitTree(lastBloomNodes);
       } else {
-        const nextK = 1.85;
+        const nextK = window.innerWidth < 768 ? 2.1 : 1.9;
         const r = nextK / state.transform.k;
-        state.transform.x = mx - (mx - state.transform.x) * r;
-        state.transform.y = my - (my - state.transform.y) * r;
-        state.transform.k = nextK;
-        applyTransform(true);
+        const tX = mx - (mx - state.transform.x) * r;
+        const tY = my - (my - state.transform.y) * r;
+        animateZoomTo(nextK, tX, tY, 220);
       }
+    }
+    treeStage.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.callig-node') || e.target.closest('button') || e.target.closest('.tree-controls') || e.target.closest('.tree-top-bar') || e.target.closest('.names-hall-wrap')) return;
+      toggleDoubleTapZoom(e.clientX, e.clientY);
     });
     treeStage.addEventListener('pointerup', (e) => {
       if (e.pointerType !== 'touch') return;
-      if (e.target.closest('.callig-node') || e.target.closest('button') || e.target.closest('.tree-controls') || e.target.closest('.names-hall-wrap')) return;
+      if (e.target.closest('.callig-node') || e.target.closest('button') || e.target.closest('.tree-controls') || e.target.closest('.tree-top-bar') || e.target.closest('.names-hall-wrap')) return;
+      if (wasMultiTouch || maxDragDist > 12) { _lastTapAt = 0; return; }
       const now = Date.now();
-      if (now - _lastTapAt < 300 && activePtrs.size === 0) {
-        const rect = treeStage.getBoundingClientRect();
-        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-        if (state.transform.k > 1.25) { fitTree(lastBloomNodes); }
-        else {
-          const nextK = 1.85, r = nextK / state.transform.k;
-          state.transform.x = mx - (mx - state.transform.x) * r;
-          state.transform.y = my - (my - state.transform.y) * r;
-          state.transform.k = nextK;
-          applyTransform(true);
-        }
+      const moved = Math.hypot(e.clientX - _lastTapX, e.clientY - _lastTapY);
+      if (now - _lastTapAt < 320 && moved < 38 && activePtrs.size === 0) {
+        toggleDoubleTapZoom(e.clientX, e.clientY);
         _lastTapAt = 0;
       } else {
         _lastTapAt = now;
+        _lastTapX = e.clientX;
+        _lastTapY = e.clientY;
       }
     });
+
+    // Smooth iOS / Android orientation & dynamic address-bar resize handling
+    let _mobileResizeTimer = 0;
+    function scheduleMobileRefit() {
+      clearTimeout(_mobileResizeTimer);
+      _mobileResizeTimer = setTimeout(() => {
+        if (state.tab === 'tree' && state.treeView === 'painted') {
+          fitTree(lastBloomNodes);
+        }
+        if (window.__syncGardenCanvas) window.__syncGardenCanvas();
+      }, 120);
+    }
+    window.addEventListener('orientationchange', scheduleMobileRefit);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', scheduleMobileRefit);
+    }
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
