@@ -3279,6 +3279,796 @@
       gap: 6px;
     }
 
+    /* =========================================================================
+       V20: BESPOKE PERSIAN MONOGRAPH & ARCHIVAL EDITORIAL SYSTEM
+       Fine-press hairline rules, architectural 2px-4px corners, unboxed
+       parchment flow, bespoke select chevrons, zero SaaS pill/stripe soup.
+       Zero SVG blurs, zero CSS blur passes, GPU-light across Phone/iPad/Mac/PC.
+       ========================================================================= */
+
+    /* --- Global Archival Scroll Columns & Parchment Rhythm --- */
+    .codex-scroll {
+      padding: 22px clamp(16px, 4.5vw, 68px) 44px;
+    }
+    .contrib-wrap, .about-wrap {
+      max-width: 980px;
+      gap: 22px;
+    }
+    .kin-grid {
+      max-width: 1140px;
+      gap: 14px;
+    }
+    .reader-column {
+      max-width: 780px;
+    }
+    .chronicle-wrap {
+      max-width: 860px;
+      gap: 30px;
+    }
+    .codex-kicker {
+      letter-spacing: 0.16em;
+      font-size: 10.8px;
+      color: #8c6218;
+    }
+    .codex-title {
+      font-size: clamp(21px, 2.3vw, 28px);
+      letter-spacing: -0.005em;
+      color: #1f1207;
+    }
+    .sec-heading {
+      font-size: 19px;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.34);
+      padding-bottom: 7px;
+      color: #153152;
+    }
+
+    /* --- Refined Archival Stationery Inputs & Bespoke Select Chevrons --- */
+    .f-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      color: #4f3519;
+    }
+    .f-ctrl, .ui-input, .ui-select, .nl-search, .lock-input {
+      background-color: #fffdf8;
+      border: 1px solid #c9ab72;
+      border-radius: 3px;
+      color: #201207;
+      box-shadow: none;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .f-ctrl {
+      padding: 10px 12px;
+      font-size: 14px;
+      min-height: 40px;
+    }
+    textarea.f-ctrl {
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .ui-input {
+      padding: 9px 13px;
+      font-size: 13.5px;
+      min-height: 40px;
+    }
+    .ui-select {
+      padding: 9px 12px;
+      font-size: 13.5px;
+      min-height: 40px;
+    }
+    .nl-search {
+      padding: 9px 13px;
+      border-radius: 3px;
+      min-height: 40px;
+      background-color: #fffdf8;
+    }
+    .f-ctrl:hover, .ui-input:hover, .ui-select:hover, .nl-search:hover, .lock-input:hover {
+      border-color: #a87f35;
+    }
+    .f-ctrl:focus, .ui-input:focus, .ui-select:focus, .nl-search:focus, .lock-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #17375b;
+      box-shadow: 0 0 0 2px rgba(23, 55, 91, 0.11);
+    }
+    select.f-ctrl, .ui-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%235a3f21' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 11px 7px;
+      background-position: right 12px center;
+      padding-inline-end: 34px;
+      cursor: pointer;
+    }
+    html[lang="fa"] select.f-ctrl,
+    html[lang="fa"] .ui-select,
+    [style*="direction:rtl"] select.f-ctrl,
+    [style*="direction:rtl"] .ui-select {
+      background-position: left 12px center;
+    }
+
+    /* --- Refined Architectural Buttons (Preserving Light-on-Lapis Top Bar!) --- */
+    .ui-btn {
+      border-radius: 3px;
+      border: 1px solid #b9934c;
+      background: #faf3e3;
+      color: #2f1d09;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: none;
+      letter-spacing: 0.01em;
+    }
+    .ui-btn:hover {
+      background: #f2e4c4;
+      border-color: #8f651d;
+      color: #1f1206;
+    }
+    .ui-btn.primary {
+      background: #17375b;
+      border-color: #122c4a;
+      color: #fdf8eb;
+      box-shadow: none;
+    }
+    .ui-btn.primary:hover {
+      background: #1f4875;
+      border-color: #17375b;
+      filter: none;
+    }
+    .danger-btn {
+      border-radius: 3px;
+      min-height: 40px;
+      padding: 8px 14px;
+    }
+    .close-pill, .culture-pill-btn {
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    .top-bar .ui-btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 3px;
+      border-color: rgba(216, 164, 60, 0.72);
+      background: rgba(255, 248, 230, 0.09);
+      color: #fdf5df;
+    }
+    .top-bar .ui-btn:hover {
+      background: rgba(224, 177, 77, 0.22);
+      border-color: #f0c96d;
+      color: #ffffff;
+    }
+    .top-bar .ui-btn.primary {
+      background: #d6a135;
+      border-color: #f0ca72;
+      color: #1c1003;
+      box-shadow: none;
+    }
+    .top-bar .ui-btn.primary:hover {
+      background: #e2b046;
+      border-color: #fae09c;
+    }
+
+    /* --- Editorial Underline Tabs (Killing Pill-Soup Everywhere) --- */
+    .top-bar .nav-tab {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 9px 14px 8px;
+      background: transparent;
+      box-shadow: none;
+      color: #e2d1ae;
+    }
+    .top-bar .nav-tab:hover {
+      background: rgba(216, 164, 60, 0.09);
+      border-color: transparent;
+      border-bottom-color: rgba(230, 184, 76, 0.45);
+      color: #fff8e6;
+    }
+    .top-bar .nav-tab.active {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid #e6b84c;
+      box-shadow: none;
+      color: #fff6da;
+    }
+    .lang-switch {
+      border-radius: 3px;
+      border: 1px solid rgba(184, 134, 40, 0.65);
+    }
+    .top-bar .lang-switch {
+      border-radius: 3px;
+      border-color: rgba(216, 164, 60, 0.72);
+    }
+
+    .sub-pill-bar, .contrib-subtabs {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+      padding: 0 6px;
+      margin: 8px auto 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.32);
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .sub-pill-btn, .subtab-btn {
+      position: relative;
+      min-height: 38px;
+      padding: 6px 4px 9px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: #6b4e2b;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: none;
+      margin-bottom: -1px;
+    }
+    .sub-pill-btn:hover, .subtab-btn:hover {
+      background: transparent;
+      color: #1f1207;
+      border-bottom-color: rgba(154, 108, 34, 0.45);
+    }
+    .sub-pill-btn.active, .subtab-btn.active {
+      background: transparent;
+      color: #17375b;
+      border-bottom: 2px solid #17375b;
+    }
+    .badge-count {
+      border-radius: 2px;
+      background: rgba(184, 134, 40, 0.18);
+      color: #5e3b09;
+      border: 1px solid rgba(184, 134, 40, 0.45);
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Architectural Floating Bars on Tree Stage (Crisp 4px Frame) */
+    .view-switcher {
+      border-radius: 4px;
+      border: 1px solid #c9a152;
+      background: rgba(253, 249, 239, 0.96);
+      padding: 3px;
+      box-shadow: 0 6px 20px rgba(8, 16, 28, 0.28);
+    }
+    .view-switch-btn {
+      border-radius: 2px;
+    }
+    .view-switch-btn.active {
+      border-radius: 2px;
+      background: #17375b;
+      color: #fdf8eb;
+    }
+    .tree-controls {
+      border-radius: 4px;
+      border: 1px solid #c9a152;
+      box-shadow: 0 6px 22px rgba(8, 16, 28, 0.30);
+    }
+    .back-tree-btn, .viewing-badge, .zoom-pct-pill {
+      border-radius: 3px;
+    }
+
+    /* --- 1. Login / Lock Screen: Authentic Persian Bookplate --- */
+    .lock-card {
+      border-radius: 3px;
+      border: 1.5px solid #c7983e;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7edd4 100%);
+      box-shadow: 0 22px 58px rgba(4, 10, 20, 0.56);
+    }
+    .lock-inner {
+      margin: 7px;
+      padding: 24px 24px 22px;
+      box-shadow: inset 0 0 0 1px rgba(184, 134, 40, 0.32);
+      border-radius: 2px;
+      background: rgba(255, 253, 248, 0.62);
+    }
+    .lock-input {
+      border-radius: 3px;
+      min-height: 44px;
+    }
+    .lock-inner .ui-btn.primary {
+      min-height: 44px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* --- 2. Contribute & History: Unboxed Editorial Ledger --- */
+    .id-card, .id-card.verified {
+      background: rgba(255, 252, 244, 0.52);
+      border: none;
+      border-top: 1px solid rgba(154, 108, 34, 0.36);
+      border-bottom: 1px solid rgba(154, 108, 34, 0.36);
+      border-inline-start: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 16px 4px;
+    }
+    .id-card.verified {
+      background: rgba(235, 246, 240, 0.42);
+      border-top-color: rgba(30, 107, 75, 0.34);
+      border-bottom-color: rgba(30, 107, 75, 0.34);
+      padding: 12px 4px;
+    }
+    .contrib-ledger-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 0;
+      align-items: start;
+      width: 100%;
+    }
+    .contrib-col-main {
+      padding-inline-end: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .contrib-col-rail {
+      padding-inline-start: 28px;
+      border-inline-start: 1px solid rgba(154, 108, 34, 0.28);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .contrib-rail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .editorial-rule {
+      border: none;
+      border-top: 1px solid rgba(154, 108, 34, 0.26);
+      margin: 22px 0;
+      width: 100%;
+    }
+    .contrib-btn-end {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+    .contrib-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .contrib-action-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: #1f1207;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .contrib-action-desc {
+      font-size: 13.5px;
+      color: #5a4023;
+      line-height: 1.6;
+      margin: 0;
+    }
+    @media (max-width: 840px) {
+      .contrib-ledger-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .contrib-col-main {
+        padding-inline-end: 0;
+        padding-bottom: 22px;
+      }
+      .contrib-col-rail {
+        padding-inline-start: 0;
+        padding-top: 22px;
+        border-inline-start: none;
+        border-top: 1px solid rgba(154, 108, 34, 0.30);
+      }
+    }
+
+    .ledger-toolbar {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.32);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 6px 2px 12px;
+    }
+    .branch-filter-pill {
+      border-radius: 3px;
+      border: 1px solid rgba(154, 108, 34, 0.36);
+      background: rgba(255, 253, 248, 0.72);
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #4f3519;
+    }
+    .branch-filter-pill.active {
+      background: var(--pill-color, #17375b);
+      border-color: var(--pill-color, #17375b);
+      color: #fdf8eb;
+    }
+    .ledger-card {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.26);
+      border-inline-start: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 15px 2px;
+    }
+    .ref-pill, .type-pill, .status-pill {
+      border-radius: 2px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+    }
+    .contrib-meta-box, .diff-list, .ed-contrib-box, .archivist-details, .ledger-empty {
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    .ed-contrib-box {
+      border: 1px solid rgba(154, 108, 34, 0.42);
+      border-inline-start: 2px solid #b88628;
+      background: rgba(255, 250, 236, 0.85);
+    }
+    .archivist-details {
+      background: transparent;
+      border: 1px solid rgba(154, 108, 34, 0.28);
+      border-style: solid;
+    }
+    .ledger-empty {
+      background: rgba(255, 253, 248, 0.46);
+      border: 1px solid rgba(154, 108, 34, 0.28);
+    }
+
+    /* --- 3. Names & Lineage Explorer: Monograph Index --- */
+    .nl-header-card {
+      background: transparent;
+      border: none;
+      border-top: none;
+      border-bottom: 1.5px solid rgba(154, 108, 34, 0.34);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 4px 0 14px;
+    }
+    .nl-patriarch-chip {
+      border-radius: 3px;
+      border: 1px solid rgba(184, 134, 40, 0.65);
+      background: rgba(255, 248, 224, 0.86);
+      padding: 5px 12px;
+    }
+    .nl-rail-pill {
+      border-radius: 3px;
+      border: 1px solid rgba(154, 108, 34, 0.30);
+      background: rgba(255, 253, 248, 0.65);
+      padding: 6px 12px;
+      font-weight: 600;
+    }
+    .nl-rail-pill.active {
+      background: var(--pill-color, #17375b);
+      border-color: var(--pill-color, #17375b);
+      color: #ffffff;
+    }
+    .nl-count-badge {
+      border-radius: 2px;
+      font-size: 10.8px;
+      padding: 1px 6px;
+    }
+    .nl-branch-card {
+      background: rgba(255, 253, 248, 0.72);
+      border: 1px solid rgba(154, 108, 34, 0.34);
+      border-top: 2px solid var(--br-color, #17375b);
+      border-radius: 3px;
+      box-shadow: none;
+      padding: 16px 18px;
+    }
+    .nl-branch-card:hover {
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: none;
+      border-color: var(--br-color, #17375b);
+    }
+    .nl-branch-count, .nl-chip {
+      border-radius: 2px;
+    }
+    .nl-branch-count {
+      background: transparent;
+      border: 1px solid var(--br-soft, rgba(154, 108, 34, 0.42));
+      padding: 2px 8px;
+    }
+    .nl-chip {
+      background: rgba(251, 245, 232, 0.88);
+      border: 1px solid rgba(154, 108, 34, 0.25);
+      padding: 2px 8px;
+    }
+    .nl-detail-bar {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.32);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 6px 0 10px;
+    }
+    .nl-gen-head {
+      background: transparent;
+      border: none;
+      border-inline-start: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.32);
+      border-radius: 0;
+      padding: 6px 0;
+      color: var(--br-color, #17375b);
+      letter-spacing: 0.02em;
+    }
+    .nl-person-card {
+      background: rgba(255, 253, 248, 0.74);
+      border: 1px solid rgba(154, 108, 34, 0.30);
+      border-inline-start: 2px solid var(--br-color, #17375b);
+      border-radius: 3px;
+      box-shadow: none;
+      padding: 13px 15px;
+    }
+    .nl-person-card:hover {
+      background: rgba(255, 253, 248, 0.98);
+      border-color: var(--br-color, #17375b);
+    }
+    .nl-person-card.gold-card {
+      background: rgba(255, 249, 228, 0.82);
+      border-color: #c99732;
+      border-inline-start-color: #b87e18;
+    }
+    .nl-parent-pill {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      font-style: normal;
+      color: #6f5230;
+    }
+
+    /* --- 4. Search Directory: Archival Catalog Cards --- */
+    .kin-card {
+      background: rgba(255, 253, 248, 0.76);
+      border: 1px solid rgba(154, 108, 34, 0.34);
+      border-radius: 3px;
+      box-shadow: none;
+      padding: 16px 18px 14px;
+    }
+    .kin-card.gold-card {
+      background: rgba(255, 249, 228, 0.86);
+      border-color: #c89328;
+    }
+    .kin-card:hover {
+      transform: none;
+      background: #fffdf8;
+      border-color: #8f651d;
+      box-shadow: none;
+    }
+    .lineage-trail {
+      border-radius: 2px;
+      background: rgba(184, 134, 40, 0.06);
+      border-left: none;
+      border-inline-start: 1.5px solid #b88628;
+    }
+
+    /* --- 5. Original PDF & 14-Page Translation: Fine-Press Folio Leaf --- */
+    .folio-page-sheet {
+      background: #fffdf8;
+      border: 1px solid #cdb076;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 5px #fffdf8, inset 0 0 0 6px rgba(184, 134, 40, 0.22);
+    }
+    .folio-num {
+      border-radius: 2px;
+      border-color: #c8ab72;
+    }
+    .pdf-frame-box {
+      border-radius: 3px;
+      border: 1px solid #c8ab72;
+      box-shadow: none;
+    }
+    .prose-body blockquote {
+      border-radius: 0;
+      border-left: none;
+      border-inline-start: 2px solid #b88628;
+      box-shadow: none;
+      background: rgba(250, 242, 222, 0.65);
+    }
+    .rtl-sheet .prose-body blockquote {
+      border-right: none;
+      border-inline-start: 2px solid #b88628;
+      box-shadow: none;
+    }
+    .prose-body li {
+      border-radius: 0;
+      border-left: none;
+      border-inline-start: 2px solid #cfa24c;
+      background: rgba(255, 251, 241, 0.65);
+    }
+    .ms-bracket {
+      border-radius: 2px;
+    }
+
+    /* --- 6. Historical Chronicle: Ruled Monograph Spine --- */
+    .tl-list {
+      border-image: none;
+      border-inline-start: 1px solid rgba(154, 108, 34, 0.48);
+      gap: 18px;
+      padding-inline-start: 24px;
+    }
+    .tl-card {
+      background: transparent;
+      border: none;
+      border-inline-start: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.24);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 2px 0 18px;
+    }
+    .tl-card::before {
+      inset-inline-start: -29px;
+      top: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background: var(--era-color, #9a6b16);
+      border: 1.5px solid #fbf5e7;
+      box-shadow: 0 0 0 1px var(--era-color, #9a6b16);
+    }
+    .era-badge {
+      background: transparent;
+      border: 1px solid var(--era-color, #9a6b16);
+      color: var(--era-color, #9a6b16);
+      border-radius: 2px;
+      padding: 2px 8px;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+    .cross-item {
+      background: rgba(255, 253, 248, 0.72);
+      border: 1px solid rgba(154, 108, 34, 0.34);
+      border-top: 1px solid rgba(154, 108, 34, 0.34);
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    .cross-item:hover {
+      transform: none;
+      background: #fffdf8;
+      border-color: #167587;
+      border-top-color: #167587;
+      box-shadow: none;
+    }
+
+    /* --- 7. About / Provenance: Architectural Colophon --- */
+    .about-person-card {
+      background: rgba(255, 253, 248, 0.72);
+      border: 1px solid rgba(154, 108, 34, 0.36);
+      border-top: 2px solid var(--ab-color, #17375b);
+      border-radius: 3px;
+      box-shadow: none;
+      padding: 20px 22px;
+    }
+    .about-role-pill {
+      background: transparent;
+      color: var(--ab-color, #17375b);
+      padding: 0;
+      border-radius: 0;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    .about-stage-card {
+      background: transparent;
+      border: none;
+      border-top: 1.5px solid rgba(154, 108, 34, 0.36);
+      border-radius: 0;
+      padding: 14px 4px 6px;
+      box-shadow: none;
+    }
+    .about-care-box {
+      background: transparent;
+      border: none;
+      border-inline-start: none;
+      border-top: 1px solid rgba(154, 108, 34, 0.38);
+      border-bottom: 1px solid rgba(154, 108, 34, 0.38);
+      border-radius: 0;
+      padding: 16px 4px;
+      box-shadow: none;
+    }
+
+    /* --- 8. Biography Drawer, Modals & Heritage Panel --- */
+    .bio-drawer {
+      background: #fbf5e7;
+      border-left: 1.5px solid #bd8c30;
+      box-shadow: -14px 0 38px rgba(10, 18, 30, 0.34);
+    }
+    .bio-drawer-head {
+      background: transparent;
+      border: none;
+      border-inline-start: none;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.32);
+      border-radius: 0;
+      margin: 0;
+      padding: 0 0 12px;
+    }
+    .rel-chip, .bio-provenance, .trans-missing-banner, .symbol-card, .modal-card, .branch-pop, #hover-tip {
+      border-radius: 3px;
+      box-shadow: none;
+    }
+    .modal-card {
+      border: 1.5px solid #c9993c;
+      box-shadow: 0 22px 58px rgba(6, 12, 24, 0.44);
+    }
+    .branch-pop {
+      border: 1px solid #c9993c;
+      box-shadow: 0 12px 30px rgba(8, 16, 28, 0.28);
+    }
+    .rel-chip {
+      border: 1px solid rgba(154, 108, 34, 0.32);
+      border-inline-start: 2px solid var(--bio-accent, #167587);
+      background: rgba(255, 253, 248, 0.85);
+    }
+    .trans-missing-banner {
+      border: 1px solid rgba(201, 134, 18, 0.45);
+      border-inline-start: 2px solid #c98612;
+      background: rgba(255, 247, 222, 0.72);
+    }
+    .trans-missing-pill, .lang-src-pill {
+      border-radius: 2px;
+    }
+    .symbol-card {
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px solid rgba(154, 108, 34, 0.34);
+      border-inline-start: 2px solid var(--sym-col, #b88628);
+    }
+    .toast {
+      border-radius: 3px;
+    }
+
+    /* --- Mobile, iPad & Touch Polish (Phone / PC / Mac) --- */
+    @media (max-width: 768px) {
+      .f-ctrl, .ui-input, .ui-select, .nl-search, .lock-input, textarea.f-ctrl {
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .sub-pill-bar, .contrib-subtabs {
+        gap: 4px 14px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+        max-width: 100%;
+      }
+      .sub-pill-bar::-webkit-scrollbar, .contrib-subtabs::-webkit-scrollbar { display: none; }
+      .sub-pill-btn, .subtab-btn { flex-shrink: 0; white-space: nowrap; }
+    }
+    @media (max-width: 720px) {
+      .tazhib-band-h { height: 12px; background-size: 24px 12px; }
+      .tazhib-band-v { width: 12px; background-size: 12px 24px; }
+      .codex-scroll { padding: 16px 14px 36px; }
+      .contrib-col-main .ui-btn,
+      .contrib-rail-block .ui-btn,
+      .contrib-btn-end .ui-btn,
+      .contrib-btn-row .ui-btn,
+      .about-actions .ui-btn {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
+      .contrib-btn-end { justify-content: stretch; }
+      .top-bar .nav-tab { padding: 8px 11px 7px; font-size: 12.5px; }
+    }
+    .codex-parchment, .contrib-wrap, .about-wrap, .contrib-ledger-layout, .contrib-col-main, .contrib-col-rail {
+      max-width: 100%;
+      min-width: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -3763,46 +4553,50 @@
                     </div>
                   </div>
 
-                  <!-- Sub-View 1: Organized Contribution Actions -->
+                  <!-- Sub-View 1: Organized Contribution Actions (Balanced Editorial Ledger) -->
                   <div id="contrib-submit-pane">
-                    <div class="contrib-actions-grid">
-                      <div class="contrib-action-card" style="--ca-color:#1e6b4b">
-                        <h2 class="contrib-action-title" id="act-add-title">+ Add a New Family Member</h2>
-                        <p class="contrib-action-desc" id="act-add-desc"></p>
-                        <div style="margin-top:auto">
-                          <button type="button" id="btn-contrib-add" class="ui-btn primary">Open New Member Form</button>
-                        </div>
-                      </div>
-
-                      <div class="contrib-action-card" style="--ca-color:#193d64">
-                        <h2 class="contrib-action-title" id="act-edit-title">✎ Suggest an Edit or Correction</h2>
-                        <p class="contrib-action-desc" id="act-edit-desc"></p>
-                        <div class="f-group">
-                          <label class="f-label" for="contrib-edit-select" id="lbl-pick-person">Select a Family Member</label>
-                          <select id="contrib-edit-select" class="f-ctrl"></select>
-                        </div>
-                        <div style="margin-top:auto">
-                          <button type="button" id="btn-contrib-edit" class="ui-btn">Open Editor</button>
-                        </div>
-                      </div>
-
-                      <div class="contrib-action-card full-span" style="--ca-color:#c98612">
+                    <div class="contrib-ledger-layout">
+                      <div class="contrib-col-main">
                         <h2 class="contrib-action-title" id="act-story-title">✦ Add a Family Story, Date, or Memory</h2>
                         <p class="contrib-action-desc" id="act-story-desc"></p>
-                        <div class="form-grid">
+                        <div class="form-grid" style="margin-top:6px">
                           <div class="f-group full">
                             <label class="f-label" for="story-person" id="lbl-story-target">About Relative</label>
                             <select id="story-person" class="f-ctrl"></select>
                           </div>
                           <div class="f-group full">
                             <label class="f-label" for="story-text" id="lbl-story-text">Memory, Date, or Note *</label>
-                            <textarea id="story-text" class="f-ctrl" rows="3" placeholder="Write a short memory, year, or hometown…"></textarea>
+                            <textarea id="story-text" class="f-ctrl" rows="5" placeholder="Write a short memory, year, or hometown…"></textarea>
                           </div>
                         </div>
-                        <div style="display:flex;justify-content:flex-end">
+                        <div class="contrib-btn-end">
                           <button type="button" id="btn-submit-story" class="ui-btn primary">Submit &amp; Log Story</button>
                         </div>
                       </div>
+
+                      <aside class="contrib-col-rail">
+                        <section class="contrib-rail-block">
+                          <h2 class="contrib-action-title" id="act-add-title">+ Add a New Family Member</h2>
+                          <p class="contrib-action-desc" id="act-add-desc"></p>
+                          <div class="contrib-btn-row">
+                            <button type="button" id="btn-contrib-add" class="ui-btn primary">Open New Member Form</button>
+                          </div>
+                        </section>
+
+                        <hr class="editorial-rule" />
+
+                        <section class="contrib-rail-block">
+                          <h2 class="contrib-action-title" id="act-edit-title">✎ Suggest an Edit or Correction</h2>
+                          <p class="contrib-action-desc" id="act-edit-desc"></p>
+                          <div class="f-group" style="margin-top:2px">
+                            <label class="f-label" for="contrib-edit-select" id="lbl-pick-person">Select a Family Member</label>
+                            <select id="contrib-edit-select" class="f-ctrl"></select>
+                          </div>
+                          <div class="contrib-btn-row">
+                            <button type="button" id="btn-contrib-edit" class="ui-btn">Open Editor</button>
+                          </div>
+                        </section>
+                      </aside>
                     </div>
                   </div>
 
