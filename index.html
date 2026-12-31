@@ -4085,6 +4085,441 @@
       inset-inline-end: auto;
     }
 
+    /* =========================================================================
+       V22: LIGHT & DARK MODE + SITE-WIDE CONSISTENCY POLISH
+       Warm Illuminated Parchment (Light) <-> Midnight Isfahan Lapis (Dark)
+       Zero SVG blurs, zero CSS blur passes — instant GPU-light switching.
+       ========================================================================= */
+    .lock-lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 3px;
+      border: 1px solid rgba(184, 134, 40, 0.65);
+      background: #fdf9ef;
+      color: #4f3519;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .theme-toggle-btn:hover {
+      background: #f3e6c8;
+      border-color: #9a6b16;
+    }
+    .top-bar .theme-toggle-btn {
+      min-width: 36px;
+      height: 34px;
+      min-height: 34px;
+      padding: 0 9px;
+      border-color: rgba(216, 164, 60, 0.72);
+      background: rgba(255, 248, 230, 0.09);
+      color: #f6d98a;
+    }
+    .top-bar .theme-toggle-btn:hover {
+      background: rgba(224, 177, 77, 0.24);
+      border-color: #f0c96d;
+      color: #fff6dc;
+    }
+    .lock-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: #9a6b16;
+      letter-spacing: 0.04em;
+    }
+    .pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.30);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .fa-pdf-banner {
+      margin-bottom: 14px;
+      padding: 13px 18px;
+      border-radius: 3px;
+      background: rgba(250, 241, 220, 0.88);
+      border: 1px solid #c99a3e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      direction: rtl;
+      font-family: var(--font-fa);
+      color: #2b1a0c;
+    }
+    .cid-title-txt {
+      font-weight: 800;
+      color: #6e4308;
+      font-size: 14.5px;
+    }
+    .cid-saved-txt {
+      font-size: 13.5px;
+      color: #144d35;
+      line-height: 1.5;
+    }
+    .ed-contrib-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: #6e4308;
+    }
+    .ed-gold-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7a4b0b;
+      padding: 8px 0;
+    }
+    .tip-name { font-weight: 700; color: var(--ink); font-size: 14px; }
+    .tip-sp { color: var(--ink-soft); margin-top: 2px; font-size: 12px; }
+    .tip-hint { color: #8a5e1e; margin-top: 4px; font-size: 11.5px; }
+    .bio-tag {
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(184, 134, 40, 0.48);
+      background: rgba(255, 253, 248, 0.88);
+      color: #523718;
+    }
+    .cross-locate {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: #9a6b16;
+      font-weight: 600;
+      margin-top: 7px;
+    }
+    .sp-rm { color: #9c2424; flex-shrink: 0; }
+    .reader-toolbar .ui-input { min-width: 170px; max-width: 220px; }
+    .req-status-msg { font-size: 12.5px; font-weight: 600; color: #185e40; text-align: center; min-height: 16px; }
+
+    /* -------------------- DARK MODE: MIDNIGHT ISFAHAN LAPIS -------------------- */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f3e8d0;
+      --ink-body: #e1d4b8;
+      --ink-soft: #bfae8d;
+      --ink-muted: #9e8d6d;
+      --lapis: #7cc6d6;
+      --lapis-deep: #ecc25e;
+      --gold: #d6a135;
+      --gold-bright: #efc562;
+      --paper: #101c2a;
+      --paper-card: #162538;
+      --paper-warm: #1a2c42;
+    }
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] .app-shell {
+      background: #0b1420;
+      color: var(--ink);
+    }
+    html[data-theme="dark"] .top-bar {
+      background-color: #0d1928;
+      background-image: linear-gradient(180deg, #0b1523 0%, #112238 100%);
+      border-bottom-color: #c89634;
+    }
+    html[data-theme="dark"] .codex-outer,
+    html[data-theme="dark"] .names-hall-wrap {
+      background-color: #09121c;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(214, 161, 53, 0.11) 0%, transparent 56%), radial-gradient(ellipse at center, #0e1c2c 0%, #070e17 100%);
+    }
+    html[data-theme="dark"] .codex-board,
+    html[data-theme="dark"] .names-hall-board {
+      background: #101c2a;
+      border-color: #b58932;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.56);
+    }
+    html[data-theme="dark"] .codex-parchment,
+    html[data-theme="dark"] .names-parchment {
+      background-color: #101c2a;
+      background-image: radial-gradient(circle at 50% 22%, #152436 0%, #0e1825 100%);
+      border-color: rgba(214, 161, 53, 0.42);
+      box-shadow: inset 0 0 0 1px rgba(214, 161, 53, 0.16);
+    }
+    html[data-theme="dark"] .corner-sprig { display: none; }
+    html[data-theme="dark"] .codex-header {
+      background: linear-gradient(180deg, rgba(22, 37, 56, 0.72) 0%, rgba(16, 28, 42, 0) 100%);
+      border-bottom-color: rgba(214, 161, 53, 0.24);
+    }
+    html[data-theme="dark"] .codex-kicker,
+    html[data-theme="dark"] .lock-kicker,
+    html[data-theme="dark"] .cross-locate,
+    html[data-theme="dark"] .tip-hint { color: #e2b857; }
+    html[data-theme="dark"] .codex-title,
+    html[data-theme="dark"] .contrib-action-title,
+    html[data-theme="dark"] .nl-title,
+    html[data-theme="dark"] .nl-branch-name,
+    html[data-theme="dark"] .nl-person-name,
+    html[data-theme="dark"] .kin-name,
+    html[data-theme="dark"] .sheet-title,
+    html[data-theme="dark"] .about-name,
+    html[data-theme="dark"] .symbol-name { color: #f4ead4; }
+    html[data-theme="dark"] .sec-heading,
+    html[data-theme="dark"] .prose-body h3,
+    html[data-theme="dark"] .sheet-top-meta { color: #ecc25e; border-bottom-color: rgba(214, 161, 53, 0.28); }
+    html[data-theme="dark"] .f-label,
+    html[data-theme="dark"] .contrib-action-desc,
+    html[data-theme="dark"] .cid-title-txt,
+    html[data-theme="dark"] .ed-contrib-heading,
+    html[data-theme="dark"] .ed-gold-label { color: #e0cfa8; }
+    html[data-theme="dark"] .cid-saved-txt,
+    html[data-theme="dark"] .req-status-msg { color: #78d1a9; }
+    html[data-theme="dark"] .sp-rm { color: #f08888; }
+
+    /* Dark Mode Lock Bookplate */
+    html[data-theme="dark"] .lock-screen {
+      background-color: #070f18;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(214, 161, 53, 0.14) 0%, transparent 56%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23dfb04b' stroke-opacity='0.10' stroke-width='1'%3E%3Cpolygon points='40,6 49,31 74,40 49,49 40,74 31,49 6,40 31,31'/%3E%3Ccircle cx='40' cy='40' r='10' stroke='%232ea8bd' stroke-opacity='0.14'/%3E%3Ccircle cx='40' cy='40' r='2.5' fill='%23dfb04b' fill-opacity='0.18' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse at center, #0e1e33 0%, #050b12 100%);
+    }
+    html[data-theme="dark"] .lock-card {
+      background: linear-gradient(180deg, #132234 0%, #0f1b29 100%);
+      border-color: #c7983e;
+    }
+    html[data-theme="dark"] .lock-inner {
+      background: rgba(16, 29, 44, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(214, 161, 53, 0.28);
+    }
+    html[data-theme="dark"] .lock-eye { color: #7cc6d6; }
+    html[data-theme="dark"] .lock-err { color: #f48b8b; }
+    html[data-theme="dark"] .access-req-link { color: #7cc6d6; }
+    html[data-theme="dark"] .access-req-link:hover { color: #ecc25e; }
+    html[data-theme="dark"] .theme-toggle-btn {
+      background: #162538;
+      border-color: rgba(214, 161, 53, 0.56);
+      color: #f3d27a;
+    }
+    html[data-theme="dark"] .theme-toggle-btn:hover { background: #1e334d; border-color: #e8be5a; }
+    html[data-theme="dark"] .lang-switch {
+      background: #122031;
+      border-color: rgba(214, 161, 53, 0.56);
+    }
+    html[data-theme="dark"] .lang-btn { color: #c8b896; }
+    html[data-theme="dark"] .lang-btn.active { background: #d6a135; color: #161004; }
+
+    /* Dark Mode Stationery Controls & Light-Gold Chevrons */
+    html[data-theme="dark"] .f-ctrl,
+    html[data-theme="dark"] .ui-input,
+    html[data-theme="dark"] .ui-select,
+    html[data-theme="dark"] .nl-search,
+    html[data-theme="dark"] .lock-input {
+      background-color: #162538;
+      border-color: rgba(214, 161, 53, 0.42);
+      color: #f3e8d0;
+    }
+    html[data-theme="dark"] .f-ctrl::placeholder,
+    html[data-theme="dark"] .ui-input::placeholder,
+    html[data-theme="dark"] .nl-search::placeholder,
+    html[data-theme="dark"] .lock-input::placeholder { color: #8f9ead; }
+    html[data-theme="dark"] .f-ctrl:hover,
+    html[data-theme="dark"] .ui-input:hover,
+    html[data-theme="dark"] .ui-select:hover,
+    html[data-theme="dark"] .nl-search:hover,
+    html[data-theme="dark"] .lock-input:hover { border-color: rgba(214, 161, 53, 0.72); }
+    html[data-theme="dark"] .f-ctrl:focus,
+    html[data-theme="dark"] .ui-input:focus,
+    html[data-theme="dark"] .ui-select:focus,
+    html[data-theme="dark"] .nl-search:focus,
+    html[data-theme="dark"] .lock-input:focus {
+      background-color: #1a2d44;
+      border-color: #e6b84c;
+      box-shadow: 0 0 0 2px rgba(230, 184, 76, 0.20);
+    }
+    html[data-theme="dark"] select.f-ctrl,
+    html[data-theme="dark"] .ui-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6l4.5-4.5' fill='none' stroke='%23e8be5a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    /* Dark Mode Buttons & Editorial Tabs */
+    html[data-theme="dark"] .ui-btn {
+      background: #182a3e;
+      border-color: rgba(214, 161, 53, 0.50);
+      color: #f2e7cf;
+    }
+    html[data-theme="dark"] .ui-btn:hover { background: #213752; border-color: #e6b84c; color: #fff8e8; }
+    html[data-theme="dark"] .ui-btn.primary {
+      background: #d6a135;
+      border-color: #f0ca72;
+      color: #161004;
+    }
+    html[data-theme="dark"] .ui-btn.primary:hover { background: #e3b248; border-color: #fae09c; color: #161004; }
+    html[data-theme="dark"] .danger-btn { border-color: #c96262; color: #f29a9a; }
+    html[data-theme="dark"] .close-pill,
+    html[data-theme="dark"] .culture-pill-btn {
+      background: #182a3e;
+      border-color: rgba(214, 161, 53, 0.48);
+      color: #f0e2c4;
+    }
+    html[data-theme="dark"] .txt-btn { color: #7cc6d6; }
+    html[data-theme="dark"] .txt-btn:hover { color: #ecc25e; }
+    html[data-theme="dark"] .sub-pill-bar,
+    html[data-theme="dark"] .contrib-subtabs { border-bottom-color: rgba(214, 161, 53, 0.24); }
+    html[data-theme="dark"] .sub-pill-btn,
+    html[data-theme="dark"] .subtab-btn { color: #b8a684; }
+    html[data-theme="dark"] .sub-pill-btn:hover,
+    html[data-theme="dark"] .subtab-btn:hover { color: #f4ead4; border-bottom-color: rgba(214, 161, 53, 0.45); }
+    html[data-theme="dark"] .sub-pill-btn.active,
+    html[data-theme="dark"] .subtab-btn.active { color: #ecc25e; border-bottom-color: #ecc25e; }
+    html[data-theme="dark"] .badge-count {
+      background: rgba(214, 161, 53, 0.20);
+      border-color: rgba(214, 161, 53, 0.48);
+      color: #f3d27a;
+    }
+
+    /* Dark Mode Tree Floating Chrome & Tooltip */
+    html[data-theme="dark"] .view-switcher,
+    html[data-theme="dark"] .tree-controls,
+    html[data-theme="dark"] .branch-pop,
+    html[data-theme="dark"] #hover-tip,
+    html[data-theme="dark"] .viewing-badge {
+      background: #132234;
+      border-color: rgba(214, 161, 53, 0.56);
+      color: #f2e7cf;
+    }
+    html[data-theme="dark"] .view-switch-btn,
+    html[data-theme="dark"] .ctrl-link,
+    html[data-theme="dark"] .pop-btn { color: #dfd2b5; }
+    html[data-theme="dark"] .view-switch-btn:hover,
+    html[data-theme="dark"] .ctrl-link:hover,
+    html[data-theme="dark"] .pop-btn:hover { background: rgba(214, 161, 53, 0.16); color: #fff6dc; }
+    html[data-theme="dark"] .view-switch-btn.active,
+    html[data-theme="dark"] .ctrl-link.active { background: #d6a135; color: #161004; }
+    html[data-theme="dark"] .zoom-pct-pill {
+      background: #1b2f47;
+      border-color: rgba(214, 161, 53, 0.42);
+      color: #f0cf82;
+    }
+
+    /* Dark Mode Content Views (Names, Search, Translation, Chronicle, Contribute, About) */
+    html[data-theme="dark"] .nl-header-card,
+    html[data-theme="dark"] .nl-detail-bar,
+    html[data-theme="dark"] .nl-gen-head,
+    html[data-theme="dark"] .ledger-toolbar,
+    html[data-theme="dark"] .ledger-card,
+    html[data-theme="dark"] .id-card,
+    html[data-theme="dark"] .tl-card,
+    html[data-theme="dark"] .about-stage-card,
+    html[data-theme="dark"] .about-care-box,
+    html[data-theme="dark"] .bio-drawer-head { border-color: rgba(214, 161, 53, 0.24); }
+    html[data-theme="dark"] .id-card { background: rgba(22, 37, 56, 0.56); }
+    html[data-theme="dark"] .id-card.verified { background: rgba(22, 58, 46, 0.42); border-color: rgba(101, 170, 141, 0.40); }
+    html[data-theme="dark"] .contrib-col-rail,
+    html[data-theme="dark"] .editorial-rule { border-color: rgba(214, 161, 53, 0.22); }
+    html[data-theme="dark"] .nl-patriarch-chip {
+      background: rgba(214, 161, 53, 0.16);
+      border-color: rgba(214, 161, 53, 0.56);
+      color: #f5d887;
+    }
+    html[data-theme="dark"] .nl-rail-pill,
+    html[data-theme="dark"] .branch-filter-pill {
+      background: #162538;
+      border-color: rgba(214, 161, 53, 0.34);
+      color: #dfd2b5;
+    }
+    html[data-theme="dark"] .nl-rail-pill.active,
+    html[data-theme="dark"] .branch-filter-pill.active {
+      background: var(--pill-color, #d6a135);
+      border-color: var(--pill-color, #d6a135);
+      color: #fffdf8;
+    }
+    html[data-theme="dark"] .nl-branch-card,
+    html[data-theme="dark"] .nl-person-card,
+    html[data-theme="dark"] .kin-card,
+    html[data-theme="dark"] .cross-item,
+    html[data-theme="dark"] .about-person-card,
+    html[data-theme="dark"] .symbol-card,
+    html[data-theme="dark"] .rel-chip {
+      background: #162538;
+      border-color: rgba(214, 161, 53, 0.28);
+      color: var(--ink-body);
+    }
+    html[data-theme="dark"] .nl-branch-card:hover,
+    html[data-theme="dark"] .nl-person-card:hover,
+    html[data-theme="dark"] .kin-card:hover,
+    html[data-theme="dark"] .cross-item:hover {
+      background: #1c2f46;
+      border-color: rgba(230, 184, 76, 0.62);
+    }
+    html[data-theme="dark"] .nl-person-card.gold-card,
+    html[data-theme="dark"] .kin-card.gold-card {
+      background: #202933;
+      border-color: #c99634;
+    }
+    html[data-theme="dark"] .nl-chip,
+    html[data-theme="dark"] .bio-tag,
+    html[data-theme="dark"] .lineage-trail,
+    html[data-theme="dark"] .contrib-meta-box,
+    html[data-theme="dark"] .diff-list,
+    html[data-theme="dark"] .ledger-empty,
+    html[data-theme="dark"] .bio-provenance {
+      background: #122031;
+      border-color: rgba(214, 161, 53, 0.28);
+      color: #dfd2b5;
+    }
+    html[data-theme="dark"] .nl-parent-pill,
+    html[data-theme="dark"] .nl-branch-spouse,
+    html[data-theme="dark"] .nl-person-spouse,
+    html[data-theme="dark"] .kin-spouse { color: #d9b97e; }
+    html[data-theme="dark"] .nl-branch-count { color: #e8be5a; border-color: rgba(214, 161, 53, 0.38); }
+    html[data-theme="dark"] .nl-gen-head { color: #ecc25e; }
+    html[data-theme="dark"] .folio-page-sheet {
+      background: #142233;
+      border-color: rgba(214, 161, 53, 0.38);
+      box-shadow: inset 0 0 0 5px #142233, inset 0 0 0 6px rgba(214, 161, 53, 0.16);
+    }
+    html[data-theme="dark"] .folio-num {
+      background: #162538;
+      border-color: rgba(214, 161, 53, 0.38);
+      color: #dfd2b5;
+    }
+    html[data-theme="dark"] .folio-num.active { background: #d6a135; border-color: #d6a135; color: #161004; }
+    html[data-theme="dark"] .prose-body p,
+    html[data-theme="dark"] .prose-body li,
+    html[data-theme="dark"] .prose-body blockquote p { color: #e2d6bc; }
+    html[data-theme="dark"] .prose-body blockquote,
+    html[data-theme="dark"] .prose-body li {
+      background: #19293d;
+      border-inline-start-color: #d6a135;
+    }
+    html[data-theme="dark"] .ms-bracket { background: rgba(214, 161, 53, 0.18); color: #f0cf82; }
+    html[data-theme="dark"] .fa-pdf-banner,
+    html[data-theme="dark"] .trans-missing-banner,
+    html[data-theme="dark"] .ed-contrib-box {
+      background: #1c2a3a;
+      border-color: rgba(214, 161, 53, 0.45);
+      color: #f0e2c4;
+    }
+    html[data-theme="dark"] .tl-list { border-inline-start-color: rgba(214, 161, 53, 0.38); }
+    html[data-theme="dark"] .tl-card::before { border-color: #101c2a; }
+    html[data-theme="dark"] .ref-pill { background: #1e2e42; border-color: rgba(214, 161, 53, 0.38); color: #f0cf82; }
+    html[data-theme="dark"] .trans-missing-pill { background: rgba(214, 161, 53, 0.16); border-color: rgba(214, 161, 53, 0.48); color: #f3d27a; }
+    html[data-theme="dark"] .lang-src-pill { background: rgba(124, 198, 214, 0.14); border-color: rgba(124, 198, 214, 0.40); color: #9cd6e3; }
+    html[data-theme="dark"] .bio-drawer { background: #101c2a; border-left-color: #b58932; }
+    html[data-theme="dark"] .modal-card { background: #111e2d; border-color: #c7983e; }
+    html[data-theme="dark"] .modal-head,
+    html[data-theme="dark"] .modal-foot { background: #16263a; border-color: rgba(214, 161, 53, 0.28); }
+    html[data-theme="dark"] .pdf-frame-box { border-color: rgba(214, 161, 53, 0.45); background: #1a2636; }
+
   </style>
 </head>
 <body>
@@ -4099,6 +4534,7 @@
             <button type="button" class="lang-btn" data-locklang="en">EN</button>
             <button type="button" class="lang-btn" data-locklang="fr">FR</button>
           </div>
+          <button type="button" id="lock-theme-btn" class="theme-toggle-btn" aria-label="تغییر حالت روشن و تاریک" title="حالت تاریک">☾</button>
         </div>
         <svg width="46" height="46" viewBox="0 0 36 36">
           <polygon points="18,2 21.5,9 29,6 27,13.5 34,18 27,22.5 29,30 21.5,27 18,34 14.5,27 7,30 9,22.5 2,18 9,13.5 7,6 14.5,9" fill="#c9932a" stroke="#6c450a" stroke-width="1"/>
@@ -4106,7 +4542,7 @@
           <circle cx="18" cy="18" r="3.5" fill="#fdf9ef"/>
         </svg>
         <div>
-          <div id="lock-kicker" style="font-size:12px;font-weight:700;color:#9a6b16">بایگانی خصوصی خانوادگی</div>
+          <div id="lock-kicker" class="lock-kicker">بایگانی خصوصی خانوادگی</div>
           <h1 id="lock-title" style="margin:4px 0 0;font-size:22px;color:var(--ink)">ورود با رمز عبور خانوادگی</h1>
         </div>
         <p id="lock-desc" style="margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.7">
@@ -4134,7 +4570,7 @@
           <input id="req-name" class="lock-input" type="text" placeholder="نام و نام خانوادگی *" />
           <input id="req-rel" class="lock-input" type="text" placeholder="نسبت شما با خانواده؟ *" />
           <input id="req-contact" class="lock-input" type="text" placeholder="شماره تماس یا ایمیل *" />
-          <div id="req-status" style="font-size:12.5px;font-weight:600;color:#185e40;text-align:center;min-height:16px"></div>
+          <div id="req-status" class="req-status-msg"></div>
           <button type="button" id="btn-req-copy" class="ui-btn primary" style="width:100%;padding:10px;font-size:13.5px">کپی درخواست برای واتساپ / پیام</button>
           <button type="button" id="btn-req-email" class="ui-btn" style="width:100%;padding:10px;font-size:13.5px">ارسال درخواست با ایمیل</button>
           <button type="button" id="btn-req-back" class="access-req-link" style="align-self:center">→ بازگشت به ورود</button>
@@ -4173,6 +4609,7 @@
             <button type="button" class="lang-btn" data-lang="en">EN</button>
             <button type="button" class="lang-btn" data-lang="fr">FR</button>
           </div>
+          <button type="button" id="btn-theme" class="ui-btn theme-toggle-btn" aria-label="تغییر حالت روشن و تاریک" title="حالت تاریک">☾</button>
           <button id="btn-add-person" class="ui-btn">+ Add Person</button>
           <button id="btn-manage" class="ui-btn">Manage</button>
           <button id="btn-lock" class="ui-btn" title="Lock archive on this device">Lock</button>
@@ -4272,7 +4709,7 @@
         </div>
 
         <div id="branch-popover" class="branch-pop hidden">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #e2cda1;font-size:13px;font-weight:700;color:var(--ink-muted)">
+          <div class="pop-head">
             <span id="branch-pop-title">Select a branch to bloom</span>
             <button id="close-branch-pop" class="close-pill" style="min-height:32px;padding:3px 10px;font-size:12px" type="button">✕ <span class="lbl-close-word">Close</span></button>
           </div>
@@ -4380,14 +4817,14 @@
                 <h1 class="codex-title" id="tr-page-heading">Memoir &amp; Genealogy</h1>
                 <div class="reader-toolbar">
                   <div id="ms-page-pills" class="folio-nums"></div>
-                  <input id="tr-search" type="text" class="ui-input" style="min-width:170px;max-width:210px;padding:5px 11px;font-size:12.5px" placeholder="Search manuscript…" />
-                  <div class="lang-switch" style="margin-left:2px"><button type="button" class="lang-btn tr-only-btn active" data-trlang="en">EN</button><button type="button" class="lang-btn tr-only-btn" data-trlang="fr">FR</button></div>
-                  <button id="tr-mode-toggle" class="ui-btn" style="padding:5px 11px;font-size:12px">Show All 14 Pages</button>
+                  <input id="tr-search" type="text" class="ui-input" placeholder="Search manuscript…" />
+                  <div class="lang-switch" style="margin-inline-start:2px"><button type="button" class="lang-btn tr-only-btn active" data-trlang="en">EN</button><button type="button" class="lang-btn tr-only-btn" data-trlang="fr">FR</button></div>
+                  <button id="tr-mode-toggle" class="ui-btn">Show All 14 Pages</button>
                 </div>
               </div>
 
               <div class="codex-scroll" id="translation-scroll">
-                <div id="fa-pdf-banner" class="hidden reader-column" style="margin-bottom:14px;padding:13px 18px;border-radius:10px;background:#faf1dc;border:1px solid #c99a3e;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;direction:rtl;font-family:var(--font-fa)"><span id="fa-pdf-banner-txt" style="font-size:14px;color:#2b1a0c"></span><button id="fa-pdf-jump" class="ui-btn primary"></button></div>
+                <div id="fa-pdf-banner" class="hidden reader-column fa-pdf-banner"><span id="fa-pdf-banner-txt" style="font-size:14px"></span><button id="fa-pdf-jump" class="ui-btn primary"></button></div>
                 <div id="translation-content" class="reader-column"></div>
               </div>
             </div>
@@ -4494,7 +4931,7 @@
                   <div>
                     <h2 class="sec-heading">Paleographic Notes &amp; Author's Intentional Blanks</h2>
                     <div class="folio-page-sheet" style="padding:20px 28px;margin-bottom:0">
-                      <ul id="chronicle-notes" style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.75;color:var(--ink-body)"></ul>
+                      <ul id="chronicle-notes" style="margin:0;padding-inline-start:20px;font-size:14.5px;line-height:1.75;color:var(--ink-body)"></ul>
                     </div>
                   </div>
                 </div>
@@ -4545,7 +4982,7 @@
                   <div id="contrib-id-card" class="id-card">
                     <div id="contrib-id-form-view">
                       <div style="margin-bottom:10px">
-                        <div id="cid-title" style="font-weight:800;color:#6e4308;font-size:14.5px">Who is sharing today?</div>
+                        <div id="cid-title" class="cid-title-txt">Who is sharing today?</div>
                         <div id="cid-desc" style="font-size:13px;color:var(--ink-soft);margin-top:2px;line-height:1.5"></div>
                       </div>
                       <div class="form-grid">
@@ -4561,7 +4998,7 @@
                     </div>
 
                     <div id="contrib-id-saved-view" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-                      <div style="font-size:13.5px;color:#144d35;line-height:1.5">
+                      <div class="cid-saved-txt">
                         <strong id="lbl-signed-as">Thank you,</strong>
                         <span id="cid-saved-summary" style="font-weight:700"></span>
                       </div>
@@ -4742,7 +5179,7 @@
               <textarea id="ed-bio" class="f-ctrl" rows="3" placeholder="Add a short memory, year, or hometown…"></textarea>
             </div>
             <div class="ed-contrib-box" id="ed-contrib-box">
-              <div id="ed-contrib-title" style="font-size:13px;font-weight:800;color:#6e4308">Your Name &amp; Contact (so we know who updated this)</div>
+              <div id="ed-contrib-title" class="ed-contrib-heading">Your Name &amp; Contact (so we know who updated this)</div>
               <div class="form-grid">
                 <div class="f-group">
                   <label class="f-label" for="ed-contrib-name" id="lbl-ed-cname">Your Name *</label>
@@ -4794,7 +5231,7 @@
                     <input id="ed-page" class="f-ctrl" type="text" placeholder="e.g. Family update" />
                   </div>
                   <div class="f-group" style="justify-content:flex-end">
-                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:#7a4b0b;padding:8px 0">
+                    <label class="ed-gold-label">
                       <input id="ed-gold" type="checkbox" style="width:16px;height:16px;accent-color:#b88628" />
                       ★ Direct Lineage
                     </label>
@@ -5120,13 +5557,13 @@
     function showTip(e, p, hint) {
       const isFa = state.lang === 'fa';
       const sp = p.spouses && p.spouses.length
-        ? `<div style="color:#6e481d;margin-top:2px;font-size:12px">♥ ${escHtml(p.spouses.map(spDisplayName).join(' / '))}</div>` : '';
+        ? `<div class="tip-sp">♥ ${escHtml(p.spouses.map(spDisplayName).join(' / '))}</div>` : '';
       hoverTip.style.direction = isFa ? 'rtl' : 'ltr';
       hoverTip.style.fontFamily = isFa ? 'var(--font-fa)' : 'var(--font-ui)';
       hoverTip.innerHTML = `
-        <div style="font-weight:700;color:#221308;font-size:14px">${escHtml(pDisplayName(p, false))}</div>
+        <div class="tip-name">${escHtml(pDisplayName(p, false))}</div>
         ${sp}
-        ${hint ? `<div style="color:#8a5e1e;margin-top:4px;font-size:11.5px">${escHtml(hint)}</div>` : ''}
+        ${hint ? `<div class="tip-hint">${escHtml(hint)}</div>` : ''}
       `;
       hoverTip.classList.remove('hidden');
       moveTip(e);
@@ -5424,6 +5861,36 @@
       }));
     }
 
+    function treeTip(key, n) {
+      const m = {
+        fa: {
+          root: 'برای نمایش زندگی‌نامه و ویرایش کلیک کنید',
+          bloom: `برای نمایش ${n} نفر از این شاخه کلیک کنید • دکمه (i) برای زندگی‌نامه`,
+          crown: 'برای مشاهده زندگی‌نامه، فرزندان و ویرایش کلیک کنید',
+          mem: 'برای خواندن یادداشت یادبود کلیک کنید',
+          rootBloom: 'برای نمایش این شاخه خانوادگی کلیک کنید',
+          bio: 'برای مشاهده زندگی‌نامه کلیک کنید',
+        },
+        en: {
+          root: 'Click to read biography & edit',
+          bloom: `Click to bloom ${n} descendants • Click (i) for biography`,
+          crown: 'Click for biography, children & editing',
+          mem: 'Click to read memorial note',
+          rootBloom: 'Click to bloom this root family',
+          bio: 'Click for biography',
+        },
+        fr: {
+          root: 'Cliquer pour la biographie et modifier',
+          bloom: `Cliquer pour ouvrir ${n} descendants • (i) pour la biographie`,
+          crown: 'Cliquer pour la biographie, les enfants et modifier',
+          mem: 'Cliquer pour lire la note commémorative',
+          rootBloom: 'Cliquer pour ouvrir cette branche',
+          bio: 'Cliquer pour la biographie',
+        },
+      };
+      return (m[state.lang] || m.fa)[key] || '';
+    }
+
     function renderGrandCanopy() {
       document.getElementById('grand-frame-group').classList.remove('hidden');
       const _bsf = document.getElementById('bloom-scroll-frame');
@@ -5437,29 +5904,31 @@
 
       // Graceful jewel-coded vines radiating from the patriarch (no clutter over art!)
       drawDelicateVine(vines, 672, 586, 832, 326, { color: '#167587', width: 1.85, opacity: 0.72 });
-      drawDelicateVine(vines, 672, 586, 978, 390, { color: '#a42b34', width: 1.85, opacity: 0.72 });
-      drawDelicateVine(vines, 672, 586, 368, 370, { color: '#1e6b4b', width: 1.85, opacity: 0.72 });
+      drawDelicateVine(vines, 672, 586, 992, 390, { color: '#a42b34', width: 1.85, opacity: 0.72 });
+      drawDelicateVine(vines, 672, 586, 344, 370, { color: '#1e6b4b', width: 1.85, opacity: 0.72 });
       drawDelicateVine(vines, 672, 586, 1096, 480, { color: '#8f3262', width: 1.75, opacity: 0.70 });
       drawDelicateVine(vines, 672, 586, 242, 476, { color: '#274b8c', width: 1.75, opacity: 0.70 });
       drawDelicateVine(vines, 672, 586, 342, 260, { color: '#4c3d8f', width: 1.75, opacity: 0.70 });
 
       // Golden Mehr direct lineage climbing gently toward the 12-point Shamseh
       drawDelicateVine(vines, 672, 586, 576, 470, { color: '#d4941a', width: 2.6, anim: true, opacity: 0.94 });
-      drawDelicateVine(vines, 576, 438, 536, 382, { color: '#d4941a', width: 2.5, anim: true, opacity: 0.94 });
-      drawDelicateVine(vines, 536, 350, 578, 298, { color: '#d4941a', width: 2.4, anim: true, opacity: 0.94 });
+      drawDelicateVine(vines, 576, 438, 546, 382, { color: '#d4941a', width: 2.5, anim: true, opacity: 0.94 });
+      drawDelicateVine(vines, 546, 350, 578, 298, { color: '#d4941a', width: 2.4, anim: true, opacity: 0.94 });
       drawDelicateVine(vines, 578, 266, 672, 222, { color: '#d4941a', width: 2.6, anim: true, opacity: 0.96 });
       drawDelicateVine(vines, 672, 188, 672, 142, { color: '#e6ae36', width: 2.0, anim: true, opacity: 0.78 });
-      drawDelicateVine(vines, 868, 340, 950, 374, { color: '#193d64', width: 1.25, dashed: true, opacity: 0.45 });
+      drawDelicateVine(vines, 868, 340, 960, 374, { color: '#193d64', width: 1.25, dashed: true, opacity: 0.45 });
 
       if (PEOPLE.mirza_jafar) {
+        const mj = PEOPLE.mirza_jafar;
+        const mjSub = (mj.spouses && mj.spouses.length) ? '♥ ' + spDisplayName(mj.spouses[0]) : TITLE_META.rootSub;
         drawCalligraphicLabel(cal, {
-          x: 672, y: 608, person: PEOPLE.mirza_jafar,
-          name: pDisplayName(PEOPLE.mirza_jafar, true),
+          x: 672, y: 604, person: mj,
+          name: pDisplayName(mj, true),
           fa: '',
-          sub: TITLE_META.rootSub,
+          sub: mjSub,
           isHero: true, isGold: true,
           isHighlighted: state.highlightedId === 'mirza_jafar',
-          tipHint: 'Click to read biography & edit',
+          tipHint: treeTip('root'),
           onClick: () => openBio('mirza_jafar'),
         });
       }
@@ -5467,8 +5936,8 @@
       const BOUGHS = [
         { id: 'gholamreza', x: 576, y: 456, isGold: true, dot: '#c98a1c' },
         { id: 'sakineh', x: 832, y: 312, dot: '#167587' },
-        { id: 'roqiyeh', x: 978, y: 376, dot: '#a42b34' },
-        { id: 'ebrahim', x: 368, y: 356, dot: '#1e6b4b' },
+        { id: 'roqiyeh', x: 992, y: 376, dot: '#a42b34' },
+        { id: 'ebrahim', x: 344, y: 356, dot: '#1e6b4b' },
         { id: 'rababeh', x: 1096, y: 468, dot: '#8f3262' },
         { id: 'mohammad', x: 242, y: 464, dot: '#274b8c' },
         { id: 'hassan', x: 342, y: 246, dot: '#4c3d8f' },
@@ -5483,14 +5952,14 @@
           sub: T().descBloom.replace('{n}', desc),
           dotColor: b.dot, isGold: !!b.isGold,
           isHighlighted: state.highlightedId === b.id,
-          tipHint: `Click to bloom ${desc} descendants • Click (i) for biography`,
+          tipHint: treeTip('bloom', desc),
           onClick: () => setTreeMode(b.id),
           onInfoClick: () => openBio(b.id),
         });
       });
 
       const CROWN = [
-        { id: 'jafar_keyous', x: 536, y: 366 },
+        { id: 'jafar_keyous', x: 546, y: 366 },
         { id: 'roozbeh', x: 578, y: 282 },
         { id: 'kourosh', x: 672, y: 206 },
       ];
@@ -5503,7 +5972,7 @@
           name: pDisplayName(p, true), fa: '', sub: sp,
           isGold: true, dotColor: '#c98a1c',
           isHighlighted: state.highlightedId === k.id,
-          tipHint: 'Click for biography, children & editing',
+          tipHint: treeTip('crown'),
           onClick: () => openBio(k.id),
         });
       });
@@ -5521,17 +5990,17 @@
           name: pDisplayName(p, true), fa: '',
           isMemorial: true, dotColor: '#8c7559',
           isHighlighted: state.highlightedId === m.id,
-          tipHint: 'Click to read memorial note',
+          tipHint: treeTip('mem'),
           onClick: () => openBio(m.id),
         });
       });
 
       const ROOTS = [
-        { id: 'mashhadi_ahmad', x: 248, y: 594, sub: T().halfBro, bloom: false },
-        { id: 'mashhadi_mahmoud', x: 430, y: 548, sub: T().broBloom, bloom: true },
-        { id: 'reza_khan', x: 430, y: 620, sub: T().broBloom, bloom: true },
-        { id: 'dabir_khaqan', x: 914, y: 548, sub: T().afsariBloom, bloom: true },
-        { id: 'rezaei_parents', x: 914, y: 620, sub: T().matBloom, bloom: true },
+        { id: 'mashhadi_ahmad', x: 232, y: 594, sub: T().halfBro, bloom: false },
+        { id: 'mashhadi_mahmoud', x: 416, y: 548, sub: T().broBloom, bloom: true },
+        { id: 'reza_khan', x: 416, y: 620, sub: T().broBloom, bloom: true },
+        { id: 'dabir_khaqan', x: 944, y: 548, sub: T().afsariBloom, bloom: true },
+        { id: 'rezaei_parents', x: 950, y: 620, sub: T().matBloom, bloom: true },
       ];
       ROOTS.forEach(r => {
         const p = PEOPLE[r.id];
@@ -5540,38 +6009,73 @@
           x: r.x, y: r.y, person: p,
           name: pDisplayName(p, true), fa: '', sub: r.sub,
           dotColor: '#7a5a32', isHighlighted: state.highlightedId === r.id,
-          tipHint: r.bloom ? 'Click to bloom this root family' : 'Click for biography',
+          tipHint: r.bloom ? treeTip('rootBloom') : treeTip('bio'),
           onClick: () => r.bloom ? setTreeMode(r.id) : openBio(r.id),
           onInfoClick: r.bloom ? () => openBio(r.id) : null,
         });
       });
 
-      // Exact post-measurement containment pass — keeps EVERY plaque strictly inside the painted arch!
+      // Exact post-measurement containment + 4-pass 2D collision resolver (zero overlaps in any language!)
+      const items = [];
       cal.querySelectorAll('.callig-node').forEach(nodeG => {
         try {
           const bb = nodeG.getBBox();
           if (!bb || !bb.width) return;
-          let tx = parseFloat(nodeG.getAttribute('data-x')) || 0;
-          let ty = parseFloat(nodeG.getAttribute('data-y')) || 0;
-          const pad = 10;
-          const left = tx + bb.x - pad;
-          const right = tx + bb.x + bb.width + pad;
-          const top = ty + bb.y - pad;
-          const bot = ty + bb.y + bb.height + pad;
-          if (left < 104) tx += (104 - left);
-          if (right > 1240) tx -= (right - 1240);
-          if (top < 92) ty += (92 - top);
-          if (bot > 666) ty -= (bot - 666);
-          // Also nudge clear of the upper curved blue Iwan arch spandrels
-          if (ty < 290) {
-            const nLeft = tx + bb.x - pad;
-            const nRight = tx + bb.x + bb.width + pad;
-            if (nLeft < 220) tx += (220 - nLeft);
-            if (nRight > 1124) tx -= (nRight - 1124);
-          }
-          nodeG.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
+          const isRoot = (parseFloat(nodeG.getAttribute('data-x')) === 672 && parseFloat(nodeG.getAttribute('data-y')) === 604);
+          items.push({
+            el: nodeG,
+            tx: parseFloat(nodeG.getAttribute('data-x')) || 0,
+            ty: parseFloat(nodeG.getAttribute('data-y')) || 0,
+            bx: bb.x, by: bb.y, bw: bb.width, bh: bb.height,
+            isRoot,
+          });
         } catch (e) {}
       });
+      function clampItem(it) {
+        const pad = 10;
+        const left = it.tx + it.bx - pad;
+        const right = it.tx + it.bx + it.bw + pad;
+        const top = it.ty + it.by - pad;
+        const bot = it.ty + it.by + it.bh + pad;
+        if (left < 104) it.tx += (104 - left);
+        if (right > 1240) it.tx -= (right - 1240);
+        if (top < 92) it.ty += (92 - top);
+        if (bot > 666) it.ty -= (bot - 666);
+        if (it.ty < 290) {
+          const nl = it.tx + it.bx - pad;
+          const nr = it.tx + it.bx + it.bw + pad;
+          if (nl < 220) it.tx += (220 - nl);
+          if (nr > 1124) it.tx -= (nr - 1124);
+        }
+      }
+      items.forEach(clampItem);
+      for (let pass = 0; pass < 4; pass++) {
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i], b = items[j];
+            const gx = 8, gy = 6;
+            const ox = Math.min(a.tx + a.bx + a.bw + gx, b.tx + b.bx + b.bw + gx) - Math.max(a.tx + a.bx - gx, b.tx + b.bx - gx);
+            const oy = Math.min(a.ty + a.by + a.bh + gy, b.ty + b.by + b.bh + gy) - Math.max(a.ty + a.by - gy, b.ty + b.by - gy);
+            if (ox > 0 && oy > 0) {
+              const aCx = a.tx + a.bx + a.bw / 2, bCx = b.tx + b.bx + b.bw / 2;
+              const aCy = a.ty + a.by + a.bh / 2, bCy = b.ty + b.by + b.bh / 2;
+              if (ox < oy * 1.6) {
+                const dir = aCx <= bCx ? -1 : 1;
+                if (a.isRoot) b.tx -= dir * ox;
+                else if (b.isRoot) a.tx += dir * ox;
+                else { a.tx += dir * ox / 2; b.tx -= dir * ox / 2; }
+              } else {
+                const dir = aCy <= bCy ? -1 : 1;
+                if (a.isRoot) b.ty -= dir * oy;
+                else if (b.isRoot) a.ty += dir * oy;
+                else { a.ty += dir * oy / 2; b.ty -= dir * oy / 2; }
+              }
+            }
+          }
+        }
+        items.forEach(clampItem);
+      }
+      items.forEach(it => it.el.setAttribute('transform', `translate(${it.tx.toFixed(1)}, ${it.ty.toFixed(1)})`));
     }
 
     function renderBoughBloom(rootId) {
@@ -5604,10 +6108,15 @@
       const gap = leafCount > 14 ? 18 : 24;
 
       function measure(n) {
-        if (!n.children.length) { n.w = slotW; return n.w; }
+        const nmLen = trunc(pDisplayName(n.person, true), leafCount > 14 ? 18 : 24).length;
+        const spLen = n.person.spouses && n.person.spouses.length
+          ? trunc(n.person.spouses.map(s => spDisplayName(s).replace(/^\d+\w+:\s*/, '')).join(' / '), 20).length + 2
+          : 0;
+        const nodeMinW = Math.max(slotW, Math.round(Math.max(nmLen * 8.2, spLen * 6.5) + 52));
+        if (!n.children.length) { n.w = nodeMinW; return n.w; }
         let s = 0;
         n.children.forEach((c, i) => { s += measure(c) + (i ? gap : 0); });
-        n.w = Math.max(slotW, s);
+        n.w = Math.max(nodeMinW, s);
         return n.w;
       }
       measure(tree);
@@ -5664,7 +6173,7 @@
           isGold: !!p.kouroshLine,
           dotColor: p.kouroshLine ? '#c98a1c' : '#8c5f24',
           isHighlighted: state.highlightedId === p.id,
-          tipHint: 'Click to open biography or edit',
+          tipHint: treeTip('crown'),
           onClick: () => openBio(p.id),
         });
       });
@@ -6237,7 +6746,12 @@
       document.getElementById('dir-count').textContent = T().shownCount.replace('{n}', list.length).replace('{t}', Object.keys(PEOPLE).length);
 
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--ink-muted)">No matching family members found. Clear your search or click <strong>+ Add Person</strong> above.</div>`;
+        const emptyMsgs = {
+          fa: 'عضوی با این جستجو پیدا نشد. جستجو را پاک کنید یا روی <strong>+ افزودن شخص</strong> کلیک کنید.',
+          en: 'No matching family members found. Clear your search or click <strong>+ Add Person</strong> above.',
+          fr: 'Aucun membre correspondant. Effacez la recherche ou cliquez sur <strong>+ Ajouter</strong>.',
+        };
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--ink-muted)">${emptyMsgs[state.lang] || emptyMsgs.fa}</div>`;
         return;
       }
 
@@ -6245,7 +6759,7 @@
         const card = document.createElement('div');
         card.className = `kin-card ${p.kouroshLine ? 'gold-card' : ''}`;
         const brSt = getBranchStyle(p.branch);
-        card.style.borderInlineStart = `4.5px solid ${p.kouroshLine ? '#c98612' : brSt.color}`;
+        card.style.borderInlineStart = `2.5px solid ${p.kouroshLine ? '#c98612' : brSt.color}`;
         card.style.setProperty('--card-tint', p.kouroshLine ? '#fff6dc' : brSt.tint);
         const t = T();
         const isFa = state.lang === 'fa';
@@ -6412,7 +6926,7 @@
         b.innerHTML = `
           <div style="font-weight:700;color:var(--lapis-deep);font-size:15px;margin-bottom:4px">${escHtml(c.title)}</div>
           <div style="font-size:13.5px;color:var(--ink-body);line-height:1.58">${escHtml(c.desc)}</div>
-          <div style="font-family:var(--font-ui);font-size:12px;color:#9a6b16;font-weight:600;margin-top:7px">${escHtml(T().locateShort)}</div>
+          <div class="cross-locate">${escHtml(T().locateShort)}</div>
         `;
         b.onclick = () => locateOnTree(c.id);
         cx.appendChild(b);
@@ -6493,7 +7007,7 @@
         tr.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;font-family:var(--font-ui)';
         tags.forEach(tg => {
           const s = document.createElement('span');
-          s.style.cssText = 'padding:3px 10px;border-radius:6px;font-size:11.5px;font-weight:600;border:1px solid #d7b87c;background:#fffdf9;color:#523718';
+          s.className = 'bio-tag';
           s.textContent = tg;
           tr.appendChild(s);
         });
@@ -6623,7 +7137,7 @@
         const curVal = isFa ? (sp.fa || sp.name || '') : (sp.name || sp.fa || '');
         row.innerHTML = `
           <input class="f-ctrl sp-name ${isFa ? 'fa' : ''}" type="text" placeholder="${escHtml(T().edSpousePh || 'Spouse name')}" value="${escHtml(curVal)}" />
-          <button type="button" class="txt-btn sp-rm" style="color:#912323;flex-shrink:0">✕</button>
+          <button type="button" class="txt-btn sp-rm">✕</button>
         `;
         row.querySelector('.sp-name').oninput = e => {
           const val = e.target.value;
@@ -7801,6 +8315,36 @@
         reqMsgContact: 'Contact',
       },
     };
+    const THEME_STORE_KEY = 'moein_theme_v1';
+    function getSavedTheme() {
+      try { return localStorage.getItem(THEME_STORE_KEY) === 'dark' ? 'dark' : 'light'; } catch (_) { return 'light'; }
+    }
+    function syncThemeButtons() {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const labels = {
+        fa: isDark ? 'حالت روشن' : 'حالت تاریک',
+        en: isDark ? 'Light Mode' : 'Dark Mode',
+        fr: isDark ? 'Mode clair' : 'Mode sombre',
+      };
+      const lbl = labels[state.lang] || labels.fa;
+      const icon = isDark ? '☀' : '☾';
+      ['btn-theme', 'lock-theme-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = icon; el.title = lbl; el.setAttribute('aria-label', lbl); }
+      });
+    }
+    function applyTheme(mode) {
+      const m = mode === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = m;
+      try { localStorage.setItem(THEME_STORE_KEY, m); } catch (_) {}
+      syncThemeButtons();
+    }
+    applyTheme(getSavedTheme());
+    ['btn-theme', 'lock-theme-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
     function applyLockLanguage(lang) {
       if (!LOCK_I18N[lang]) lang = 'fa';
       state.lang = lang;
@@ -7808,6 +8352,7 @@
       const l = LOCK_I18N[lang];
       document.documentElement.lang = lang;
       document.title = l.docTitle;
+      syncThemeButtons();
       const box = document.getElementById('lock-inner-el');
       box.style.direction = l.dir;
       box.style.fontFamily = l.font;
@@ -7941,6 +8486,7 @@
       document.getElementById('brand-en').textContent = t.brandEn;
       
       document.documentElement.lang = lang;
+      syncThemeButtons();
       const tbInner = document.querySelector('.top-bar-inner');
       if (tbInner) { tbInner.style.direction = lang === 'fa' ? 'rtl' : 'ltr'; tbInner.style.fontFamily = lang === 'fa' ? 'var(--font-fa)' : 'var(--font-ui)'; }
       document.getElementById('tab-btn-tree').textContent = t.tabTree;
