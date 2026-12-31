@@ -4839,65 +4839,34 @@
       color: #f4ead4;
     }
 
-    /* 4. Painterly Safavid Miniature Tree Atmosphere (GPU transform + opacity ONLY) */
-    .zar-fleck { animation: zarAfshanShimmer 10s ease-in-out infinite; }
-    .mini-wing {
-      transform-box: fill-box;
-      transform-origin: center bottom;
-      animation: miniWingGlide 1.35s ease-in-out infinite alternate;
+    /* 4. High-DPI Living Persian Garden Canvas Layer (Nano Banana Sprites + Physical Fountain Flow) */
+    #garden-life-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 1;
     }
-    .mini-bird-a { animation: miniBirdGlideA 28s ease-in-out -6s infinite; }
-    .mini-bird-b { animation: miniBirdGlideB 34s ease-in-out -19s infinite; }
-    .canopy-petal-a { animation: canopyPetalA 21s ease-in-out infinite; }
-    .canopy-petal-b { animation: canopyPetalB 25s ease-in-out infinite; }
-    .canopy-petal-c { animation: canopyPetalC 27s ease-in-out infinite; }
-
-    @keyframes zarAfshanShimmer {
-      0%, 100% { transform: translate(0px, 0px); opacity: 0.12; }
-      50%      { transform: translate(3px, -8px); opacity: 0.50; }
+    #heirloom-svg {
+      position: relative;
+      z-index: 2;
     }
-    @keyframes miniWingGlide {
-      from { transform: scaleY(1); }
-      to   { transform: scaleY(0.70); }
+    html.garden-canvas-ready #grand-sun-aura,
+    html.garden-canvas-ready #bg-painting {
+      opacity: 0;
     }
-    @keyframes miniBirdGlideA {
-      0%   { transform: translate(78px, 212px) rotate(-4deg) scale(0.84); opacity: 0; }
-      10%  { opacity: 0.62; }
-      38%  { transform: translate(470px, 162px) rotate(-2deg) scale(0.88); }
-      72%  { transform: translate(920px, 178px) rotate(3deg) scale(0.82); }
-      90%  { opacity: 0.58; }
-      100% { transform: translate(1265px, 152px) rotate(-1deg) scale(0.78); opacity: 0; }
-    }
-    @keyframes miniBirdGlideB {
-      0%   { transform: translate(1260px, 246px) scale(-0.74, 0.74) rotate(-3deg); opacity: 0; }
-      12%  { opacity: 0.56; }
-      48%  { transform: translate(690px, 198px) scale(-0.78, 0.78) rotate(2deg); }
-      86%  { opacity: 0.52; }
-      100% { transform: translate(90px, 224px) scale(-0.72, 0.72) rotate(-2deg); opacity: 0; }
-    }
-    @keyframes canopyPetalA {
-      0%   { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
-      15%  { opacity: 0.58; }
-      45%  { transform: translate(36px, 145px) rotate(72deg); }
-      78%  { transform: translate(-18px, 295px) rotate(148deg); opacity: 0.46; }
-      100% { transform: translate(20px, 415px) rotate(210deg); opacity: 0; }
-    }
-    @keyframes canopyPetalB {
-      0%   { transform: translate(0px, 0px) rotate(14deg); opacity: 0; }
-      16%  { opacity: 0.54; }
-      48%  { transform: translate(-34px, 155px) rotate(-65deg); }
-      80%  { transform: translate(22px, 310px) rotate(-140deg); opacity: 0.42; }
-      100% { transform: translate(-14px, 430px) rotate(-195deg); opacity: 0; }
-    }
-    @keyframes canopyPetalC {
-      0%   { transform: translate(0px, 0px) rotate(-10deg); opacity: 0; }
-      16%  { opacity: 0.52; }
-      52%  { transform: translate(26px, 185px) rotate(88deg); }
-      84%  { opacity: 0.40; }
-      100% { transform: translate(-24px, 395px) rotate(175deg); opacity: 0; }
+    html.garden-canvas-ready #grand-frame-outer-rect,
+    html.garden-canvas-ready #grand-frame-inner-rect {
+      fill-opacity: 0;
     }
     @media (prefers-reduced-motion: reduce) {
-      #layer-persian-life * { animation: none !important; }
+      #garden-life-canvas { display: none !important; }
+      html.garden-canvas-ready #grand-sun-aura,
+      html.garden-canvas-ready #bg-painting { opacity: 1 !important; }
+      html.garden-canvas-ready #grand-frame-outer-rect,
+      html.garden-canvas-ready #grand-frame-inner-rect { fill-opacity: 1 !important; }
     }
 
     /* =========================================================================
@@ -5178,6 +5147,7 @@
            TAB 1: RETINA 2486x1398 PAINTED HERITAGE TREE
            =================================================================== -->
       <section id="view-tree" class="tree-stage">
+        <canvas id="garden-life-canvas" aria-hidden="true"></canvas>
         <svg id="heirloom-svg">
           <defs>
             <radialGradient id="bloom-wash" cx="50%" cy="47%" r="54%">
@@ -5218,10 +5188,10 @@
           <g id="viewport">
             <g id="grand-frame-group">
               <!-- Warm sunlit Persian garden canopy aura behind the gallery frame -->
-              <ellipse cx="672" cy="340" rx="790" ry="480" fill="url(#tree-sun-glow)" pointer-events="none" />
+              <ellipse id="grand-sun-aura" cx="672" cy="340" rx="790" ry="480" fill="url(#tree-sun-glow)" pointer-events="none" />
               <!-- Crisp zero-lag double Persian gallery frame -->
-              <rect x="-16" y="-16" width="1376" height="788" rx="10" fill="#0d1d30" stroke="#c8922c" stroke-width="2" />
-              <rect x="-7" y="-7" width="1358" height="770" rx="6" fill="#10243b" stroke="#f0c464" stroke-width="1.8" />
+              <rect id="grand-frame-outer-rect" x="-16" y="-16" width="1376" height="788" rx="10" fill="#0d1d30" stroke="#c8922c" stroke-width="2" />
+              <rect id="grand-frame-inner-rect" x="-7" y="-7" width="1358" height="770" rx="6" fill="#10243b" stroke="#f0c464" stroke-width="1.8" />
               <image
                 id="bg-painting"
                 href="assets/tree_retina_hd.jpg?v=10"
@@ -5229,50 +5199,6 @@
                 preserveAspectRatio="xMidYMid meet"
               />
               <rect id="bloom-veil" x="48" y="48" width="1248" height="660" fill="url(#bloom-wash)" opacity="0" pointer-events="none" />
-              <!-- Painterly Safavid Miniature Atmosphere: Zar-Afshan Gold-Leaf Flecks, Watercolor Songbirds & Canopy Petals -->
-              <g id="layer-persian-life" clip-path="url(#garden-arch-clip)" pointer-events="none">
-                <!-- 12 Subtle Zar-Afshan Antique Gold-Leaf Flecks -->
-                <path class="zar-fleck" style="animation-delay:-0.8s;animation-duration:9s" d="M312,188 L315,186 L316,190 L313,191 Z" fill="#d4a94a" />
-                <path class="zar-fleck" style="animation-delay:-3.4s;animation-duration:11s" d="M446,154 L449,152 L450,156 L447,157 Z" fill="#e6c678" />
-                <path class="zar-fleck" style="animation-delay:-6.2s;animation-duration:13s" d="M562,138 L565,136 L567,140 L563,141 Z" fill="#cfa248" />
-                <path class="zar-fleck" style="animation-delay:-2.1s;animation-duration:10s" d="M676,128 L679,126 L680,130 L677,131 Z" fill="#e8cb7e" />
-                <path class="zar-fleck" style="animation-delay:-5.0s;animation-duration:12s" d="M788,144 L791,142 L792,146 L789,147 Z" fill="#d4a94a" />
-                <path class="zar-fleck" style="animation-delay:-7.9s;animation-duration:9.5s" d="M914,168 L917,166 L918,170 L915,171 Z" fill="#e6c678" />
-                <path class="zar-fleck" style="animation-delay:-1.7s;animation-duration:14s" d="M1022,206 L1025,204 L1026,208 L1023,209 Z" fill="#cfa248" />
-                <path class="zar-fleck" style="animation-delay:-4.6s;animation-duration:11.5s" d="M276,274 L279,272 L280,276 L277,277 Z" fill="#e6c678" />
-                <path class="zar-fleck" style="animation-delay:-8.3s;animation-duration:10.5s" d="M492,248 L495,246 L496,250 L493,251 Z" fill="#d4a94a" />
-                <path class="zar-fleck" style="animation-delay:-2.8s;animation-duration:12.5s" d="M842,242 L845,240 L846,244 L843,245 Z" fill="#e8cb7e" />
-                <path class="zar-fleck" style="animation-delay:-6.9s;animation-duration:13.5s" d="M626,184 L629,182 L630,186 L627,187 Z" fill="#cfa248" />
-                <path class="zar-fleck" style="animation-delay:-9.1s;animation-duration:11s" d="M736,192 L739,190 L740,194 L737,195 Z" fill="#d4a94a" />
-
-                <!-- 2 Delicate Hand-Inked Persian Miniature Nightingales (Watercolor Sepia & Muted Teal) -->
-                <g class="mini-bird-a">
-                  <path d="M-12,1 C-6,2 2,2 8,0 C11,-1 14,-2 17,-1 C14,0.5 11,1.5 8,2 C1,3 -6,3.5 -14,4 Z" fill="#7c6852" stroke="#4f3e2e" stroke-width="0.45" />
-                  <g class="mini-wing">
-                    <path d="M-3,0 C-1,-8 4,-12 9,-10 C6,-5 4,-1 1,1 Z" fill="#597f80" fill-opacity="0.86" stroke="#3c5454" stroke-width="0.45" />
-                    <path d="M-1,0.5 C1,-5 5,-8 8,-6 C6,-3 3,0 0,1.2 Z" fill="#b79662" fill-opacity="0.65" />
-                  </g>
-                </g>
-                <g class="mini-bird-b">
-                  <path d="M-11,1 C-5,2 2,2 7,0 C10,-1 13,-1.8 15,-0.8 C13,0.4 10,1.2 7,1.8 C1,2.8 -5,3.2 -13,3.6 Z" fill="#8b735a" stroke="#574432" stroke-width="0.45" />
-                  <g class="mini-wing">
-                    <path d="M-3,0 C-1,-7.5 3.5,-11 8,-9 C5.5,-4.5 3.5,-1 1,1 Z" fill="#a87c54" fill-opacity="0.84" stroke="#634529" stroke-width="0.45" />
-                    <path d="M-1,0.5 C1,-4.5 4.5,-7 7.5,-5.5 C5.5,-2.5 3,0 0,1 Z" fill="#d4b378" fill-opacity="0.60" />
-                  </g>
-                </g>
-
-                <!-- 7 Dusty-Rose / Pale-Blush Pomegranate Petals & 3 Veined Sage-Olive Leaves from Canopy -->
-                <path class="canopy-petal-a" style="animation-delay:-2.1s;animation-duration:21s" d="M358,218 C363,214 368,219 363,224 C359,223 356,220 358,218 Z" fill="#cf7b72" stroke="#9a5a4e" stroke-width="0.45" />
-                <path class="canopy-petal-b" style="animation-delay:-9.5s;animation-duration:25s" d="M482,196 C487,192 491,197 486,202 C482,201 479,198 482,196 Z" fill="#efd2c2" stroke="#b38876" stroke-width="0.45" />
-                <path class="canopy-petal-c" style="animation-delay:-15.2s;animation-duration:27s" d="M594,190 C600,185 605,191 599,196 C594,195 591,192 594,190 Z" fill="#86996c" stroke="#5d6b47" stroke-width="0.45" />
-                <path class="canopy-petal-a" style="animation-delay:-11.8s;animation-duration:23s" d="M684,204 C689,200 694,205 689,210 C685,209 682,206 684,204 Z" fill="#d89288" stroke="#9e6258" stroke-width="0.45" />
-                <path class="canopy-petal-b" style="animation-delay:-4.3s;animation-duration:22s" d="M776,198 C781,194 786,199 781,204 C777,203 774,200 776,198 Z" fill="#efd2c2" stroke="#b38876" stroke-width="0.45" />
-                <path class="canopy-petal-c" style="animation-delay:-18.4s;animation-duration:26s" d="M874,216 C880,211 885,217 879,222 C874,221 871,218 874,216 Z" fill="#92a376" stroke="#62704a" stroke-width="0.45" />
-                <path class="canopy-petal-a" style="animation-delay:-6.7s;animation-duration:24s" d="M962,238 C967,234 972,239 967,244 C963,243 960,240 962,238 Z" fill="#cf7b72" stroke="#9a5a4e" stroke-width="0.45" />
-                <path class="canopy-petal-b" style="animation-delay:-13.9s;animation-duration:23s" d="M418,244 C423,240 428,245 423,250 C419,249 416,246 418,244 Z" fill="#86996c" stroke="#5d6b47" stroke-width="0.45" />
-                <path class="canopy-petal-c" style="animation-delay:-8.0s;animation-duration:25s" d="M640,226 C645,222 650,227 645,232 C641,231 638,228 640,226 Z" fill="#e6bfb0" stroke="#a67c6b" stroke-width="0.45" />
-                <path class="canopy-petal-a" style="animation-delay:-16.5s;animation-duration:22s" d="M816,248 C821,244 826,249 821,254 C817,253 814,250 816,248 Z" fill="#d89288" stroke="#9e6258" stroke-width="0.45" />
-              </g>
             </g>
             <g id="bloom-scroll-frame" class="hidden"></g>
             <g id="layer-vines"></g>
@@ -6903,6 +6829,7 @@
         _viewportEl.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${k.toFixed(4)})`);
         const zp = document.getElementById('tree-zoom-pct');
         if (zp) zp.textContent = `${Math.round(k * 100)}%`;
+        if (window.__syncGardenCanvas) window.__syncGardenCanvas();
         return;
       }
       if (_rafTransformId) return;
@@ -6912,6 +6839,7 @@
         _viewportEl.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${k.toFixed(4)})`);
         const zp = document.getElementById('tree-zoom-pct');
         if (zp) zp.textContent = `${Math.round(k * 100)}%`;
+        if (window.__syncGardenCanvas) window.__syncGardenCanvas();
       });
     }
     function fitTree(fitArg = null) {
@@ -9248,6 +9176,1305 @@
         statusEl.textContent = 'Could not load original PDF: ' + err.message;
       }
     }
+
+    /* =========================================================================
+       LIVING SAFAVID PERSIAN GARDEN ENGINE (Nano Banana Art + Physical Flow)
+       - 8-frame anatomical Persian Nightingale (bolbol) flight, perching & sipping
+       - 5-stage Pomegranate botanical lifecycle: sway -> gravity drop -> bounce -> bud/blossom/calyx/coral/ripe regrowth
+       - Aerodynamic pendular falling leaves & blossom petals (with water-surface ripple interaction)
+       - Realistic octagonal Persian courtyard fountain (howz): caustics, refractive wave fronts, aerated boil & 200-parcel ballistic water plume
+       ========================================================================= */
+    (function initPersianGardenLife() {
+      const canvas = document.getElementById('garden-life-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      const reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      if (reducedMQ && reducedMQ.matches) return;
+
+      // Exact measured Nano Banana sprite atlas metadata
+      const BIRD_FRAMES = [
+        { x: 6,   y: 6,   w: 132, h: 131, bodyX: 89.9,  bodyY: 82.3, talonsX: 67.2, talonsY: 115.0 }, // 0: full upstroke
+        { x: 150, y: 6,   w: 156, h: 90,  bodyX: 94.5,  bodyY: 63.7, talonsX: 68.9, talonsY: 84.0  }, // 1: soaring glide
+        { x: 318, y: 6,   w: 157, h: 105, bodyX: 95.5,  bodyY: 23.1, talonsX: 95.0, talonsY: 98.0  }, // 2: full downstroke
+        { x: 487, y: 6,   w: 129, h: 142, bodyX: 88.7,  bodyY: 73.9, talonsX: 87.2, talonsY: 134.0 }, // 3: landing/takeoff flare
+        { x: 6,   y: 160, w: 126, h: 107, bodyX: 83.7,  bodyY: 23.1, talonsX: 82.2, talonsY: 99.0  }, // 4: calm perched
+        { x: 150, y: 160, w: 123, h: 109, bodyX: 79.2,  bodyY: 22.3, talonsX: 81.2, talonsY: 104.0 }, // 5: perched singing
+        { x: 318, y: 160, w: 141, h: 89,  bodyX: 101.5, bodyY: 27.0, talonsX: 85.7, talonsY: 84.0  }, // 6: perched curious/sipping
+        { x: 487, y: 160, w: 137, h: 94,  bodyX: 93.7,  bodyY: 23.6, talonsX: 80.9, talonsY: 89.0  }  // 7: perched tail-flick
+      ];
+
+      const BOTAN_FRAMES = [
+        // 0..4: 5 Pomegranate Regrowth Stages (top stem pivot -> hanging downward)
+        { x: 6,   y: 6,   w: 54, h: 84,  stemX: 31.4, stemY: 1.9, cx: 26.7, cy: 46.6 }, // 0: tender sprout bud
+        { x: 97,  y: 6,   w: 77, h: 92,  stemX: 42.0, stemY: 1.9, cx: 38.1, cy: 55.2 }, // 1: pomegranate blossom
+        { x: 195, y: 6,   w: 50, h: 98,  stemX: 27.9, stemY: 1.9, cx: 24.5, cy: 54.1 }, // 2: young olive-blush calyx
+        { x: 285, y: 6,   w: 71, h: 106, stemX: 39.3, stemY: 1.9, cx: 35.2, cy: 55.3 }, // 3: ripening coral fruit
+        { x: 370, y: 6,   w: 80, h: 113, stemX: 44.5, stemY: 1.9, cx: 40.0, cy: 59.3 }, // 4: full ripe ruby pomegranate
+        // 5..9: 5 Matching Painted Canopy Leaves
+        { x: 6,   y: 131, w: 79, h: 87,  cx: 37.4, cy: 36.8 },
+        { x: 97,  y: 131, w: 86, h: 82,  cx: 34.2, cy: 33.2 },
+        { x: 195, y: 131, w: 78, h: 83,  cx: 36.1, cy: 34.8 },
+        { x: 285, y: 131, w: 73, h: 82,  cx: 35.8, cy: 36.8 },
+        { x: 370, y: 131, w: 54, h: 67,  cx: 26.5, cy: 31.1 },
+        // 10..14: 5 Matching Blossom Petals & Miniature Yellow Flower
+        { x: 6,   y: 230, w: 52, h: 55,  cx: 25.5, cy: 27.0 },
+        { x: 97,  y: 230, w: 57, h: 51,  cx: 29.8, cy: 27.8 },
+        { x: 195, y: 230, w: 55, h: 52,  cx: 27.8, cy: 25.8 },
+        { x: 285, y: 230, w: 60, h: 57,  cx: 29.8, cy: 29.5 },
+        { x: 370, y: 230, w: 55, h: 52,  cx: 27.6, cy: 26.5 }
+      ];
+
+      // 14 Active Pomegranate Slots mapped to exact healed twigs on tree_living_base.jpg
+      const RAW_FRUIT_SLOTS = [
+        { cx: 192.3,  cy: 441.2, diam: 32.0, angle:  0.34 },
+        { cx: 1150.8, cy: 441.0, diam: 32.0, angle: -0.32 },
+        { cx: 241.4,  cy: 503.2, diam: 35.0, angle:  0.44 },
+        { cx: 1100.8, cy: 502.6, diam: 33.0, angle: -0.44 },
+        { cx: 332.1,  cy: 566.9, diam: 32.0, angle:  0.04 },
+        { cx: 1011.2, cy: 566.9, diam: 33.0, angle: -0.02 },
+        { cx: 274.7,  cy: 327.8, diam: 31.0, angle:  0.16 },
+        { cx: 1068.1, cy: 327.7, diam: 31.0, angle: -0.16 },
+        { cx: 321.1,  cy: 259.3, diam: 31.0, angle:  0.22 },
+        { cx: 1021.6, cy: 259.4, diam: 33.0, angle: -0.22 },
+        { cx: 426.1,  cy: 211.2, diam: 29.5, angle:  0.36 },
+        { cx: 916.8,  cy: 211.3, diam: 30.0, angle: -0.36 },
+        { cx: 570.6,  cy: 230.8, diam: 33.5, angle: -0.32 },
+        { cx: 772.7,  cy: 233.7, diam: 33.5, angle:  0.30 }
+      ];
+
+      // Real leafy canopy spawn points across left, crown & right boughs
+      const CANOPY_FOLIAGE_ANCHORS = [
+        [204, 392], [258, 355], [308, 294], [362, 238], [446, 198], [534, 184],
+        [612, 176], [732, 176], [810, 184], [898, 198], [982, 238], [1036, 294],
+        [1086, 355], [1140, 392], [224, 466], [296, 524], [386, 422], [468, 314],
+        [516, 258], [828, 258], [876, 314], [958, 422], [1048, 524], [1120, 466],
+        [452, 514], [892, 514], [176, 474], [1168, 474]
+      ];
+
+      // Authentic bird perches: left & right signature twigs, upper crown twigs, outer boughs & octagonal fountain stone rim
+      const BIRD_PERCHES = [
+        { id: 'left_main',    x: 219,  y: 331, dir:  1, scale: 0.49, isFountain: false },
+        { id: 'right_main',   x: 1125, y: 331, dir: -1, scale: 0.49, isFountain: false },
+        { id: 'left_crown',   x: 454,  y: 196, dir:  1, scale: 0.44, isFountain: false },
+        { id: 'right_crown',  x: 890,  y: 196, dir: -1, scale: 0.44, isFountain: false },
+        { id: 'left_lower',   x: 164,  y: 416, dir:  1, scale: 0.47, isFountain: false },
+        { id: 'right_lower',  x: 1180, y: 416, dir: -1, scale: 0.47, isFountain: false },
+        { id: 'fountain_l',   x: 598,  y: 668, dir:  1, scale: 0.45, isFountain: true, waterX: 614, waterY: 672 },
+        { id: 'fountain_r',   x: 746,  y: 668, dir: -1, scale: 0.45, isFountain: true, waterX: 730, waterY: 672 }
+      ];
+
+      // Exact inner octagonal water polygon of the turquoise courtyard fountain (howz)
+      const WATER_POLY = [
+        [610, 668], [734, 668],
+        [782, 681], [794, 695],
+        [741, 710], [603, 710],
+        [550, 695], [562, 681]
+      ];
+      const NOZZLE_X = 672.0;
+      const NOZZLE_Y = 688.6;
+      const PERSP_RATIO = 0.228; // Foreshortened courtyard viewing angle
+
+      // Load clean base painting + Nano Banana high-DPI RGBA atlases
+      const imgBase = new Image();
+      const imgBirds = new Image();
+      const imgBotan = new Image();
+      let loadedCount = 0;
+      let assetsReady = false;
+
+      function onAssetLoad() {
+        loadedCount++;
+        if (loadedCount === 3 && !assetsReady) {
+          assetsReady = true;
+          document.documentElement.classList.add('garden-canvas-ready');
+          resizeCanvas();
+          ensureRunning();
+        }
+      }
+      imgBase.onload = onAssetLoad;
+      imgBirds.onload = onAssetLoad;
+      imgBotan.onload = onAssetLoad;
+      imgBase.src = 'assets/tree_living_base.jpg?v=1';
+      imgBirds.src = 'assets/nano_birds_atlas.png?v=1';
+      imgBotan.src = 'assets/nano_botanical_atlas.png?v=1';
+
+      let cssW = 0, cssH = 0, dpr = 1;
+      function resizeCanvas() {
+        const host = document.getElementById('view-tree');
+        if (!host) return;
+        const w = host.clientWidth || 0;
+        const h = host.clientHeight || 0;
+        const nextDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        if (w && h && (w !== cssW || h !== cssH || nextDpr !== dpr)) {
+          cssW = w;
+          cssH = h;
+          dpr = nextDpr;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+      }
+      window.addEventListener('resize', () => { resizeCanvas(); if (assetsReady) drawScene(); });
+
+      // Ground contour elevation across the courtyard garden & stone terraces
+      function groundYAt(x) {
+        if (x >= 352 && x < 536) return 668.0;  // Left carved marble bench top
+        if (x > 808 && x <= 992) return 668.0;  // Right carved marble bench top
+        if (x >= 536 && x <= 808) return 654.0; // Root earth behind fountain
+        return 682.5;                           // Outer garden lawn right above Tazhib border
+      }
+
+      function pointInWaterPoly(x, y) {
+        if (x < 550 || x > 794 || y < 668 || y > 710) return false;
+        let inside = false;
+        for (let i = 0, j = WATER_POLY.length - 1; i < WATER_POLY.length; j = i++) {
+          const xi = WATER_POLY[i][0], yi = WATER_POLY[i][1];
+          const xj = WATER_POLY[j][0], yj = WATER_POLY[j][1];
+          const intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-6) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      // Gentle spatially coherent garden breeze [-1 .. +1]
+      function gardenBreeze(x, y, t) {
+        return (
+          0.52 * Math.sin(t * 0.65 - x * 0.0032 + y * 0.0015) +
+          0.31 * Math.sin(t * 1.37 - x * 0.0055) +
+          0.17 * Math.cos(t * 2.25 + y * 0.004)
+        );
+      }
+
+      // -----------------------------------------------------------------------
+      // 1. FOUNTAIN FLUID SIMULATION STATE (Wave Fronts + Ballistic Parcels + Foam)
+      // -----------------------------------------------------------------------
+      const ripples = [];
+      const MAX_RIPPLES = 34;
+      function spawnRipple(x, y, r0, rMax, strength) {
+        if (ripples.length >= MAX_RIPPLES) ripples.shift();
+        ripples.push({
+          x, y,
+          r: r0,
+          rMax,
+          strength,
+          phase: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.45,
+          seed: Math.random() * 10
+        });
+      }
+
+      const waterDrops = [];
+      const splashBeads = [];
+      const MAX_DROPS = 210;
+      let rippleEmitAcc = 0;
+      let dropEmitAcc = 0;
+
+      function emitJetParcel(pressure, windLean) {
+        if (waterDrops.length >= MAX_DROPS) return;
+        // Gaussian-like radial spread so core is dense and outer bell is delicate
+        const u = (Math.random() + Math.random() + Math.random()) / 1.5 - 1.0; // [-1..1] peaked at 0
+        const depthU = (Math.random() + Math.random()) - 1.0; // [-1..1]
+        const speed = (116 + Math.random() * 18) * pressure * (1.0 - 0.08 * Math.abs(u));
+        const vx = u * 16.5 + windLean * 2.4;
+        const vy = -speed;
+        const landingOffsetY = depthU * 3.1;
+        waterDrops.push({
+          x: NOZZLE_X + u * 1.5,
+          y: NOZZLE_Y + depthU * 0.6,
+          vx,
+          vy,
+          targetY: NOZZLE_Y + landingOffsetY,
+          size: 0.85 + Math.random() * 0.85,
+          alpha: 0.48 + Math.random() * 0.36,
+          age: 0
+        });
+      }
+
+      // Pre-warm fountain for 2.8 seconds so water is already flowing & rippling realistically at frame 0!
+      function updateFountain(dt, t) {
+        const pressure = (
+          1.0 +
+          0.068 * Math.sin(t * 2.15) +
+          0.044 * Math.sin(t * 5.35 + 1.4) +
+          0.024 * Math.sin(t * 10.9 + 0.5)
+        );
+        const windLean = gardenBreeze(NOZZLE_X, 660, t);
+
+        // Emit ~155 ballistic water parcels per second
+        dropEmitAcc += dt * 155;
+        while (dropEmitAcc >= 1) {
+          dropEmitAcc -= 1;
+          emitJetParcel(pressure, windLean);
+        }
+
+        // Update ballistic parcels under true gravity
+        const GRAV = 194.0;
+        for (let i = waterDrops.length - 1; i >= 0; i--) {
+          const d = waterDrops[i];
+          d.age += dt;
+          d.vy += GRAV * dt;
+          d.vx += windLean * 2.2 * dt;
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+
+          if (d.vy > 0 && d.y >= d.targetY) {
+            // Splash impact on pool surface!
+            if (splashBeads.length < 36 && Math.random() < 0.32) {
+              splashBeads.push({
+                x: d.x,
+                y: d.targetY,
+                vx: (d.x - NOZZLE_X) * 0.9 + (Math.random() - 0.5) * 14,
+                vy: -(14 + Math.random() * 20),
+                baseY: d.targetY,
+                life: 0,
+                maxLife: 0.22 + Math.random() * 0.16,
+                r: 0.7 + Math.random() * 0.7
+              });
+            }
+            waterDrops.splice(i, 1);
+          }
+        }
+
+        // Secondary splash crown micro-beads
+        for (let i = splashBeads.length - 1; i >= 0; i--) {
+          const b = splashBeads[i];
+          b.life += dt;
+          b.vy += 170 * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.life >= b.maxLife || (b.vy > 0 && b.y >= b.baseY + 0.5)) {
+            splashBeads.splice(i, 1);
+          }
+        }
+
+        // Continuous wave-front generation from splash ring
+        rippleEmitAcc += dt;
+        if (rippleEmitAcc >= 0.24) {
+          rippleEmitAcc -= 0.24;
+          spawnRipple(
+            NOZZLE_X + (Math.random() - 0.5) * 6.0,
+            NOZZLE_Y + (Math.random() - 0.5) * 1.6,
+            5.5,
+            118 + Math.random() * 10,
+            0.85 + Math.random() * 0.25
+          );
+        }
+
+        // Propagate & disperse surface wave rings
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          const prog = rp.r / rp.rMax;
+          const speed = 24.5 * (1.0 - 0.34 * prog);
+          rp.r += speed * dt;
+          rp.phase += rp.rotSpeed * dt;
+          if (rp.r >= rp.rMax) {
+            ripples.splice(i, 1);
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. POMEGRANATE FRUIT FALLING & 5-STAGE REGROWTH LIFECYCLE
+      // -----------------------------------------------------------------------
+      const st4 = BOTAN_FRAMES[4];
+      const st4StemDist = Math.hypot(st4.cx - st4.stemX, st4.cy - st4.stemY); // 57.58 atlas px
+
+      const fruitSlots = RAW_FRUIT_SLOTS.map((s, idx) => {
+        const baseScale = (s.diam * 0.74) / st4.w;
+        const distTree = st4StemDist * baseScale;
+        // Exact twig stem attachment point so Stage 4 sits centered at (s.cx, s.cy)
+        const twigX = s.cx + Math.sin(s.angle) * distTree;
+        const twigY = s.cy - Math.cos(s.angle) * distTree;
+        // Stagger initial timers; start 2 high twigs mid-regrowth so botanical life is visible immediately
+        let stateName = 'RIPE';
+        let growth = 1.0;
+        let timer = 2.4 + idx * 5.8 + (idx % 3) * 1.7;
+        if (idx === 10) { stateName = 'REGROW'; growth = 0.28; timer = 0; }
+        else if (idx === 11) { stateName = 'REGROW'; growth = 0.56; timer = 0; }
+        return {
+          idx,
+          twigX,
+          twigY,
+          baseAngle: s.angle,
+          baseScale,
+          state: stateName, // 'RIPE' | 'TREMBLE' | 'REGROW'
+          growth,           // 0..1 across the 5 Nano Banana botanical stages
+          timer,
+          petalShedDone: growth > 0.38,
+          swayPhase: idx * 1.9
+        };
+      });
+
+      const fallingFruits = [];
+
+      // -----------------------------------------------------------------------
+      // 3. FALLING LEAVES & BLOSSOM PETALS (Aerodynamic Pendular Flutter)
+      // -----------------------------------------------------------------------
+      const fallingFoliage = [];
+      let foliageSpawnAcc = 0;
+
+      function spawnFoliage(customX, customY, isPetalOnly) {
+        if (fallingFoliage.length >= 22) return;
+        let sx = customX, sy = customY;
+        if (sx == null || sy == null) {
+          const anchor = CANOPY_FOLIAGE_ANCHORS[Math.floor(Math.random() * CANOPY_FOLIAGE_ANCHORS.length)];
+          sx = anchor[0] + (Math.random() - 0.5) * 24;
+          sy = anchor[1] + (Math.random() - 0.5) * 16;
+        }
+        const isPetal = isPetalOnly || (Math.random() < 0.38);
+        const spriteIdx = isPetal
+          ? (10 + Math.floor(Math.random() * 5))
+          : (5 + Math.floor(Math.random() * 5));
+        const scale = isPetal
+          ? (0.19 + Math.random() * 0.07)
+          : (0.24 + Math.random() * 0.08);
+        fallingFoliage.push({
+          x: sx,
+          y: sy,
+          spriteIdx,
+          isPetal,
+          scale,
+          sinkRate: isPetal ? (17 + Math.random() * 7) : (23 + Math.random() * 9),
+          glideAmp: isPetal ? (22 + Math.random() * 12) : (28 + Math.random() * 14),
+          flutterFreq: (1.9 + Math.random() * 1.1) * (Math.random() < 0.5 ? 1 : -1),
+          phase: Math.random() * Math.PI * 2,
+          rollPhase: Math.random() * Math.PI * 2,
+          baseTilt: (Math.random() - 0.5) * 0.5,
+          maxTilt: isPetal ? 0.72 : 0.58,
+          angle: 0,
+          mode: 'AIR', // 'AIR' | 'GROUND' | 'WATER'
+          restTimer: 0,
+          alpha: 0.0
+        });
+      }
+
+      // Seed 7 gentle mid-air leaves/petals at startup so the garden already breathes
+      for (let k = 0; k < 7; k++) {
+        spawnFoliage(null, null, k % 3 === 0);
+        const f = fallingFoliage[fallingFoliage.length - 1];
+        f.y += 40 + k * 45;
+        f.alpha = 0.96;
+      }
+
+      function updateFruitsAndFoliage(dt, t) {
+        // Update 14 canopy pomegranate slots
+        for (let i = 0; i < fruitSlots.length; i++) {
+          const s = fruitSlots[i];
+          if (s.state === 'RIPE') {
+            s.timer -= dt;
+            if (s.timer <= 0 && fallingFruits.length < 3) {
+              s.state = 'TREMBLE';
+              s.timer = 0.75;
+            }
+          } else if (s.state === 'TREMBLE') {
+            s.timer -= dt;
+            if (s.timer <= 0) {
+              // Detach ripe Stage-4 pomegranate from twig!
+              const breeze = gardenBreeze(s.twigX, s.twigY, t);
+              const curAngle = s.baseAngle + breeze * 0.04;
+              const distTree = st4StemDist * s.baseScale;
+              const dropX = s.twigX - Math.sin(curAngle) * distTree;
+              const dropY = s.twigY + Math.cos(curAngle) * distTree;
+              fallingFruits.push({
+                x: dropX,
+                y: dropY,
+                vx: breeze * 10 + (Math.random() - 0.5) * 8,
+                vy: 4,
+                angle: curAngle,
+                vAngle: (Math.random() - 0.5) * 2.1,
+                scale: s.baseScale,
+                groundY: groundYAt(dropX),
+                bounces: 0,
+                restTimer: 0,
+                alpha: 1.0
+              });
+              // Bare twig immediately starts quiet rest before sprouting Stage-0 bud
+              s.state = 'REGROW';
+              s.growth = -0.08; // ~1.4s bare twig pause before tender bud emerges
+              s.petalShedDone = false;
+            }
+          } else if (s.state === 'REGROW') {
+            // Full botanical regrowth takes ~17.5 seconds across 5 Nano Banana stages
+            s.growth += dt / 17.5;
+            if (!s.petalShedDone && s.growth >= 0.37) {
+              s.petalShedDone = true;
+              // Shed 2 delicate pomegranate blossom petals as flower becomes young fruit!
+              const flowerDist = 36 * s.baseScale;
+              const fx = s.twigX - Math.sin(s.baseAngle) * flowerDist;
+              const fy = s.twigY + Math.cos(s.baseAngle) * flowerDist;
+              spawnFoliage(fx - 3, fy, true);
+              spawnFoliage(fx + 3, fy + 2, true);
+            }
+            if (s.growth >= 1.0) {
+              s.growth = 1.0;
+              s.state = 'RIPE';
+              s.timer = 26 + Math.random() * 24;
+            }
+          }
+        }
+
+        // Update falling & bouncing pomegranates under real gravity
+        const FRUIT_GRAV = 450.0;
+        for (let i = fallingFruits.length - 1; i >= 0; i--) {
+          const f = fallingFruits[i];
+          if (f.restTimer > 0) {
+            f.restTimer += dt;
+            // Slight settle roll deceleration
+            f.x += f.vx * dt;
+            f.angle += (f.vx / Math.max(8, 36 * f.scale)) * dt;
+            f.vx *= Math.pow(0.08, dt);
+            if (f.restTimer > 3.6) {
+              f.alpha -= dt * 0.62;
+              if (f.alpha <= 0) fallingFruits.splice(i, 1);
+            }
+          } else {
+            f.vy += FRUIT_GRAV * dt;
+            f.x += f.vx * dt;
+            f.y += f.vy * dt;
+            f.angle += f.vAngle * dt;
+            const rFruit = 48 * f.scale;
+            const gY = groundYAt(f.x) - rFruit * 0.92;
+            if (f.y >= gY) {
+              f.y = gY;
+              f.bounces++;
+              if (f.bounces === 1 && Math.abs(f.vy) > 45) {
+                f.vy = -f.vy * 0.23; // Heavy ripe pomegranate inelastic bounce
+                f.vx = f.vx * 0.65 + (Math.random() - 0.5) * 14;
+                f.vAngle = f.vx * 0.06;
+              } else if (f.bounces === 2 && Math.abs(f.vy) > 22) {
+                f.vy = -f.vy * 0.11;
+                f.vx *= 0.55;
+              } else {
+                f.vy = 0;
+                f.restTimer = 0.001;
+              }
+            }
+          }
+        }
+
+        // Spawn falling leaves & petals at calm natural intervals
+        foliageSpawnAcc += dt;
+        if (foliageSpawnAcc >= 1.45) {
+          foliageSpawnAcc = 0;
+          spawnFoliage(null, null, false);
+        }
+
+        // Update aerodynamic falling leaves & petals
+        for (let i = fallingFoliage.length - 1; i >= 0; i--) {
+          const lf = fallingFoliage[i];
+          if (lf.mode === 'AIR') {
+            lf.alpha = Math.min(0.96, lf.alpha + dt * 2.2);
+            lf.phase += lf.flutterFreq * dt;
+            lf.rollPhase += Math.abs(lf.flutterFreq) * 0.68 * dt;
+            const swing = Math.sin(lf.phase);
+            const breeze = gardenBreeze(lf.x, lf.y, t);
+            const vx = breeze * 13.5 + swing * lf.glideAmp;
+            const vy = lf.sinkRate * (1.0 - 0.34 * Math.abs(swing));
+            lf.x += vx * dt;
+            lf.y += vy * dt;
+            lf.angle = lf.baseTilt + swing * lf.maxTilt;
+
+            // Check if petal/leaf lands onto the octagonal fountain pool!
+            if (lf.y >= 670 && pointInWaterPoly(lf.x, lf.y)) {
+              lf.mode = 'WATER';
+              lf.restTimer = 0;
+              spawnRipple(lf.x, lf.y, 2.2, 28, 0.55);
+              continue;
+            }
+            const gY = groundYAt(lf.x) - 5.0;
+            if (lf.y >= gY) {
+              lf.y = gY;
+              lf.mode = 'GROUND';
+              lf.restTimer = 0;
+            }
+          } else if (lf.mode === 'WATER') {
+            lf.restTimer += dt;
+            // Drift gently outward with radial fountain surface current
+            const dx = lf.x - NOZZLE_X;
+            const dy = lf.y - NOZZLE_Y;
+            const dist = Math.hypot(dx, dy) + 1e-4;
+            if (dist < 95 && pointInWaterPoly(lf.x + (dx / dist) * 4 * dt, lf.y + (dy / dist) * 1.1 * dt)) {
+              lf.x += (dx / dist) * 4.2 * dt;
+              lf.y += (dy / dist) * 1.05 * dt;
+            }
+            lf.angle += 0.12 * Math.sin(t * 2 + lf.phase) * dt;
+            if (lf.restTimer > 2.4) {
+              lf.alpha -= dt * 0.55;
+              if (lf.alpha <= 0) fallingFoliage.splice(i, 1);
+            }
+          } else {
+            // Resting softly on garden grass or stone terrace
+            lf.restTimer += dt;
+            lf.angle += (0 - lf.angle) * Math.min(1, dt * 3.0);
+            if (lf.restTimer > 2.8) {
+              lf.alpha -= dt * 0.55;
+              if (lf.alpha <= 0) fallingFoliage.splice(i, 1);
+            }
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. LIVING PERSIAN NIGHTINGALES (Bolbol Flight, Perching, Singing & Sipping)
+      // -----------------------------------------------------------------------
+      const birds = [
+        {
+          id: 0,
+          mode: 'PERCHED',
+          perchIdx: 0, // Left signature branch (219, 331)
+          x: BIRD_PERCHES[0].x,
+          y: BIRD_PERCHES[0].y,
+          dir: 1,
+          scale: BIRD_PERCHES[0].scale,
+          pose: 4,
+          poseTimer: 1.8,
+          stayTimer: 5.2,
+          breathPhase: 0.3,
+          flight: null
+        },
+        {
+          id: 1,
+          mode: 'PERCHED',
+          perchIdx: 1, // Right signature branch (1125, 331)
+          x: BIRD_PERCHES[1].x,
+          y: BIRD_PERCHES[1].y,
+          dir: -1,
+          scale: BIRD_PERCHES[1].scale,
+          pose: 5,
+          poseTimer: 2.4,
+          stayTimer: 10.5,
+          breathPhase: 2.1,
+          flight: null
+        }
+      ];
+
+      // Occasional 3rd visiting songbird gliding gracefully across the upper arch
+      let visitorBird = null;
+      let visitorCooldown = 8.5;
+
+      function talonsToBodyOffset(scale, dir) {
+        // In Frame 4 (calm perched), talons=(82.2, 99.0), body=(83.7, 23.1) -> delta = (+1.5, -75.9)
+        return {
+          dx: dir * 1.5 * scale,
+          dy: -75.9 * scale
+        };
+      }
+
+      function startBirdFlight(b, targetPerchIdx) {
+        const srcP = BIRD_PERCHES[b.perchIdx];
+        const dstP = BIRD_PERCHES[targetPerchIdx];
+        const srcOff = talonsToBodyOffset(b.scale, b.dir);
+        const flightDir = dstP.x >= srcP.x ? 1 : -1;
+        const dstOff = talonsToBodyOffset(dstP.scale, flightDir);
+
+        const x0 = b.x + srcOff.dx;
+        const y0 = b.y + srcOff.dy;
+        const x3 = dstP.x + dstOff.dx;
+        const y3 = dstP.y + dstOff.dy;
+
+        const dist = Math.hypot(x3 - x0, y3 - y0);
+        const dur = Math.max(1.65, Math.min(3.4, dist / 245));
+        const arcLift = Math.min(95, 32 + dist * 0.14);
+        const mx = (x0 + x3) * 0.5;
+        const my = Math.min(y0, y3) - arcLift;
+
+        b.mode = 'FLYING';
+        b.dir = flightDir;
+        b.perchIdx = targetPerchIdx;
+        b.flight = {
+          x0, y0,
+          cx1: x0 + (mx - x0) * 0.65,
+          cy1: Math.max(105, y0 - arcLift * 0.75),
+          cx2: x3 + (mx - x3) * 0.65,
+          cy2: Math.max(105, my),
+          x3, y3,
+          srcScale: b.scale,
+          dstScale: dstP.scale,
+          dstDir: dstP.dir,
+          t: 0,
+          dur,
+          flapPhase: 0
+        };
+      }
+
+      function cubicBezier(p0, p1, p2, p3, u) {
+        const v = 1 - u;
+        return v * v * v * p0 + 3 * v * v * u * p1 + 3 * v * u * u * p2 + u * u * u * p3;
+      }
+
+      function updateBirds(dt, t) {
+        for (let i = 0; i < birds.length; i++) {
+          const b = birds[i];
+          b.breathPhase += dt * 2.9;
+
+          if (b.mode === 'PERCHED') {
+            const p = BIRD_PERCHES[b.perchIdx];
+            b.stayTimer -= dt;
+            b.poseTimer -= dt;
+
+            if (b.poseTimer <= 0) {
+              if (p.isFountain) {
+                // Alternate dipping beak to sip water (6) and alert/tail-flick (4, 7)
+                if (b.pose !== 6) {
+                  b.pose = 6;
+                  b.poseTimer = 0.85 + Math.random() * 0.5;
+                  spawnRipple(p.waterX, p.waterY, 1.8, 34, 0.72);
+                } else {
+                  b.pose = Math.random() < 0.5 ? 4 : 7;
+                  b.poseTimer = 0.9 + Math.random() * 0.8;
+                }
+              } else {
+                const r = Math.random();
+                if (r < 0.42) b.pose = 4;      // calm alert
+                else if (r < 0.68) b.pose = 5; // head tilted singing
+                else if (r < 0.85) b.pose = 6; // curious downward look
+                else b.pose = 7;               // lively tail flick
+                b.poseTimer = 1.4 + Math.random() * 2.2;
+              }
+            }
+
+            if (b.stayTimer <= 0) {
+              // Pick an unoccupied target perch (favoring signature perches & occasional fountain sip!)
+              const occupied = new Set(birds.map(o => o.perchIdx));
+              const candidates = [];
+              for (let pi = 0; pi < BIRD_PERCHES.length; pi++) {
+                if (!occupied.has(pi)) {
+                  const weight = (pi === 0 || pi === 1) ? 3 : (BIRD_PERCHES[pi].isFountain ? 2 : 1.5);
+                  candidates.push({ pi, weight });
+                }
+              }
+              if (candidates.length > 0) {
+                const totalW = candidates.reduce((acc, c) => acc + c.weight, 0);
+                let pick = Math.random() * totalW;
+                let chosen = candidates[0].pi;
+                for (const c of candidates) {
+                  pick -= c.weight;
+                  if (pick <= 0) { chosen = c.pi; break; }
+                }
+                startBirdFlight(b, chosen);
+              } else {
+                b.stayTimer = 5.0;
+              }
+            }
+          } else if (b.mode === 'FLYING' && b.flight) {
+            const fl = b.flight;
+            fl.t += dt;
+            const rawU = Math.min(1.0, fl.t / fl.dur);
+            // Smooth ease-out deceleration during landing approach
+            const u = rawU < 0.5
+              ? 2 * rawU * rawU * 0.5 + 0.5 * rawU
+              : 1 - Math.pow(1 - rawU, 1.85) * 0.5 - (1 - rawU) * 0.25;
+            // Normalized monotonic eased progress [0..1]
+            const eu = rawU * rawU * (3 - 2 * rawU);
+            const prevX = b.bodyX || fl.x0;
+            const prevY = b.bodyY || fl.y0;
+            const bx = cubicBezier(fl.x0, fl.cx1, fl.cx2, fl.x3, eu);
+            const by = cubicBezier(fl.y0, fl.cy1, fl.cy2, fl.y3, eu);
+            const vx = (bx - prevX) / Math.max(dt, 1e-3);
+            const vy = (by - prevY) / Math.max(dt, 1e-3);
+
+            b.scale = fl.srcScale + (fl.dstScale - fl.srcScale) * eu;
+            fl.flapPhase += dt * 9.2;
+
+            // Takeoff flare (first 0.18s) & landing flare (last 0.28s) use Frame 3!
+            if (fl.t < 0.17 || (fl.dur - fl.t) < 0.28) {
+              b.pose = 3;
+              b.liftY = 0;
+            } else {
+              // Natural songbird flap-and-glide cadence (4 wingbeats -> brief outstretched glide)
+              const cycle = fl.flapPhase % 5.4;
+              if (cycle < 3.8) {
+                const sub = Math.floor((cycle / 3.8) * 4) % 4; // 0 -> 1 -> 2 -> 1
+                b.pose = [0, 1, 2, 1][sub];
+                b.liftY = Math.sin((cycle / 3.8) * Math.PI * 2) * -1.8;
+              } else {
+                b.pose = 1; // smooth level glide
+                b.liftY = 0.6;
+              }
+            }
+
+            b.bodyX = bx;
+            b.bodyY = by + (b.liftY || 0);
+            b.pitch = Math.max(-0.28, Math.min(0.28, Math.atan2(vy, Math.abs(vx) + 40) * 0.42));
+
+            if (rawU >= 1.0) {
+              const dstP = BIRD_PERCHES[b.perchIdx];
+              b.mode = 'PERCHED';
+              b.x = dstP.x;
+              b.y = dstP.y;
+              b.dir = dstP.dir;
+              b.scale = dstP.scale;
+              b.pose = dstP.isFountain ? 6 : 4;
+              b.poseTimer = dstP.isFountain ? 0.9 : 2.0;
+              b.stayTimer = dstP.isFountain ? (4.2 + Math.random() * 2.5) : (7.5 + Math.random() * 7.5);
+              b.flight = null;
+              if (dstP.isFountain) {
+                spawnRipple(dstP.waterX, dstP.waterY, 1.8, 30, 0.6);
+              }
+            }
+          }
+        }
+
+        // Occasional 3rd high-canopy gliding songbird traversing the sunlit arch
+        if (!visitorBird) {
+          visitorCooldown -= dt;
+          if (visitorCooldown <= 0) {
+            const leftToRight = Math.random() < 0.5;
+            const yStart = 148 + Math.random() * 55;
+            const yEnd = 142 + Math.random() * 62;
+            visitorBird = {
+              dir: leftToRight ? 1 : -1,
+              x0: leftToRight ? 70 : 1274,
+              y0: yStart,
+              cx1: leftToRight ? 430 : 914,
+              cy1: yStart - 34,
+              cx2: leftToRight ? 914 : 430,
+              cy2: yEnd + 24,
+              x3: leftToRight ? 1274 : 70,
+              y3: yEnd,
+              t: 0,
+              dur: 7.4 + Math.random() * 1.8,
+              flapPhase: Math.random() * 3,
+              scale: 0.40,
+              pose: 1,
+              alpha: 0
+            };
+          }
+        } else {
+          visitorBird.t += dt;
+          const u = visitorBird.t / visitorBird.dur;
+          if (u >= 1.0) {
+            visitorBird = null;
+            visitorCooldown = 14 + Math.random() * 12;
+          } else {
+            visitorBird.alpha = u < 0.1 ? (u / 0.1) : (u > 0.9 ? ((1 - u) / 0.1) : 1.0);
+            const prevX = visitorBird.x || visitorBird.x0;
+            const prevY = visitorBird.y || visitorBird.y0;
+            visitorBird.x = cubicBezier(visitorBird.x0, visitorBird.cx1, visitorBird.cx2, visitorBird.x3, u);
+            visitorBird.y = cubicBezier(visitorBird.y0, visitorBird.cy1, visitorBird.cy2, visitorBird.y3, u);
+            visitorBird.flapPhase += dt * 8.4;
+            const cyc = visitorBird.flapPhase % 6.2;
+            if (cyc < 3.4) {
+              const sub = Math.floor((cyc / 3.4) * 4) % 4;
+              visitorBird.pose = [0, 1, 2, 1][sub];
+              visitorBird.y += Math.sin((cyc / 3.4) * Math.PI * 2) * -1.4;
+            } else {
+              visitorBird.pose = 1;
+            }
+            const vx = (visitorBird.x - prevX) / Math.max(dt, 1e-3);
+            const vy = (visitorBird.y - prevY) / Math.max(dt, 1e-3);
+            visitorBird.pitch = Math.max(-0.22, Math.min(0.22, Math.atan2(vy, Math.abs(vx) + 40) * 0.35));
+          }
+        }
+      }
+
+      // Pre-warm fountain 2.6s so water plume & concentric waves are immediately alive
+      for (let wStep = 0; wStep < 156; wStep++) {
+        updateFountain(1 / 60, wStep / 60);
+      }
+
+      // -----------------------------------------------------------------------
+      // RENDERING PIPELINE (Sub-Pixel Synced to SVG state.transform!)
+      // -----------------------------------------------------------------------
+      function roundedRectPath(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawFountain(t) {
+        // A. Clipped to inner octagonal turquoise water surface
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < WATER_POLY.length; i++) {
+          if (i === 0) ctx.moveTo(WATER_POLY[i][0], WATER_POLY[i][1]);
+          else ctx.lineTo(WATER_POLY[i][0], WATER_POLY[i][1]);
+        }
+        ctx.closePath();
+        ctx.clip();
+
+        // 1. Subtle drifting underwater sunlight caustics & turquoise depth shimmer
+        for (let k = 0; k < 5; k++) {
+          const cx = 595 + k * 38 + Math.sin(t * 0.9 + k * 1.4) * 14;
+          const cy = 682 + (k % 2) * 12 + Math.cos(t * 0.75 + k * 1.9) * 3.5;
+          const rx = 28 + Math.sin(t * 1.1 + k) * 6;
+          const ry = rx * 0.24;
+          const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, rx);
+          grad.addColorStop(0, 'rgba(235, 246, 224, 0.09)');
+          grad.addColorStop(0.6, 'rgba(92, 174, 184, 0.04)');
+          grad.addColorStop(1, 'rgba(40, 102, 114, 0)');
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, ry / rx);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Subtle undulating meniscus reflection shadow along submerged back & angled stone walls
+        ctx.beginPath();
+        const wob1 = Math.sin(t * 2.7) * 0.65;
+        const wob2 = Math.cos(t * 2.3 + 1.1) * 0.65;
+        ctx.moveTo(550, 695);
+        ctx.lineTo(562, 681 + wob1);
+        ctx.lineTo(610, 668.6 + wob2);
+        ctx.lineTo(734, 668.6 - wob1);
+        ctx.lineTo(782, 681 + wob2);
+        ctx.lineTo(794, 695);
+        ctx.strokeStyle = 'rgba(24, 68, 78, 0.34)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // 2. Propagating perspective water wave fronts (paired dark refractive trough + sunlit ivory-gold crest)
+        ctx.lineCap = 'round';
+        for (let i = 0; i < ripples.length; i++) {
+          const rp = ripples[i];
+          const prog = rp.r / rp.rMax;
+          const env = Math.sin(Math.min(1, prog * 5.2) * Math.PI * 0.5) * Math.pow(1 - prog, 1.25) * rp.strength;
+          if (env <= 0.015) continue;
+
+          // 4 broken natural sunlit wave arcs around the ellipse
+          const arcs = [
+            [-0.22, 0.72],
+            [0.98, 2.08],
+            [2.36, 3.34],
+            [3.68, 5.75]
+          ];
+          for (let aIdx = 0; aIdx < arcs.length; aIdx++) {
+            const a0 = arcs[aIdx][0] + rp.phase + aIdx * 0.12;
+            const a1 = arcs[aIdx][1] + rp.phase - aIdx * 0.08;
+            const steps = 14;
+
+            // Refractive turquoise shadow trough
+            ctx.beginPath();
+            for (let s = 0; s <= steps; s++) {
+              const th = a0 + (a1 - a0) * (s / steps);
+              const mod = 1.0 + 0.026 * Math.sin(3 * th + rp.seed + t * 1.8) + 0.016 * Math.cos(5 * th - t * 1.4);
+              const rx = (rp.r - 0.8) * mod;
+              const ry = rx * PERSP_RATIO;
+              const px = rp.x + Math.cos(th) * rx;
+              const py = rp.y + Math.sin(th) * ry + 0.45;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = `rgba(27, 74, 84, ${(env * 0.44).toFixed(3)})`;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+
+            // Sunlit warm parchment-gold & ivory wave crest
+            ctx.beginPath();
+            for (let s = 0; s <= steps; s++) {
+              const th = a0 + (a1 - a0) * (s / steps);
+              const mod = 1.0 + 0.026 * Math.sin(3 * th + rp.seed + t * 1.8) + 0.016 * Math.cos(5 * th - t * 1.4);
+              const rx = rp.r * mod;
+              const ry = rx * PERSP_RATIO;
+              const px = rp.x + Math.cos(th) * rx;
+              const py = rp.y + Math.sin(th) * ry;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = `rgba(248, 239, 210, ${(env * 0.56).toFixed(3)})`;
+            ctx.lineWidth = 0.92;
+            ctx.stroke();
+          }
+        }
+
+        // 3. Churning aerated splash collar around central nozzle (672, 688.6)
+        const boilGrad = ctx.createRadialGradient(NOZZLE_X, NOZZLE_Y, 0.5, NOZZLE_X, NOZZLE_Y, 16);
+        boilGrad.addColorStop(0, 'rgba(245, 248, 242, 0.52)');
+        boilGrad.addColorStop(0.45, 'rgba(186, 224, 226, 0.28)');
+        boilGrad.addColorStop(1, 'rgba(65, 134, 145, 0)');
+        ctx.save();
+        ctx.translate(NOZZLE_X, NOZZLE_Y);
+        ctx.scale(1, PERSP_RATIO * 1.18);
+        ctx.fillStyle = boilGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Dancing aeration foam beads on water surface around jet impact ring
+        for (let fb = 0; fb < 14; fb++) {
+          const ang = fb * 0.448 + t * (fb % 2 === 0 ? 1.4 : -1.1);
+          const rad = 3.5 + 8.5 * (0.5 + 0.5 * Math.sin(t * 3.4 + fb * 1.7));
+          const fx = NOZZLE_X + Math.cos(ang) * rad;
+          const fy = NOZZLE_Y + Math.sin(ang) * rad * (PERSP_RATIO * 1.15);
+          const fa = 0.28 + 0.30 * Math.sin(t * 5.2 + fb);
+          ctx.fillStyle = `rgba(251, 248, 238, ${fa.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(fx, fy, 0.75 + (fb % 3) * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore(); // End inner water basin clip
+
+        // B. Central Pressurized Water Jet, Mist & Ballistic Falling Water Filaments (rises naturally above rim!)
+        const pressure = (
+          1.0 +
+          0.068 * Math.sin(t * 2.15) +
+          0.044 * Math.sin(t * 5.35 + 1.4) +
+          0.024 * Math.sin(t * 10.9 + 0.5)
+        );
+        const windLean = gardenBreeze(NOZZLE_X, 660, t);
+        const jetHeight = 39.5 * pressure;
+        const apexY = NOZZLE_Y - jetHeight;
+
+        // Subtle bronze/stone fountain nozzle tip in center of water boil
+        ctx.fillStyle = 'rgba(98, 86, 62, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(NOZZLE_X, NOZZLE_Y + 0.4, 2.2, 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fine cool mist halo around rising plume & splash zone
+        const mistGrad = ctx.createRadialGradient(NOZZLE_X, NOZZLE_Y - jetHeight * 0.45, 2, NOZZLE_X, NOZZLE_Y - jetHeight * 0.45, 24);
+        mistGrad.addColorStop(0, 'rgba(244, 248, 245, 0.16)');
+        mistGrad.addColorStop(0.55, 'rgba(176, 218, 222, 0.08)');
+        mistGrad.addColorStop(1, 'rgba(176, 218, 222, 0)');
+        ctx.fillStyle = mistGrad;
+        ctx.beginPath();
+        ctx.ellipse(NOZZLE_X + windLean * 0.8, NOZZLE_Y - jetHeight * 0.45, 16, jetHeight * 0.66, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cohesive upward-flowing liquid core column (3 intertwined upward-traveling wave ribbons)
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let r = -1; r <= 1; r++) {
+          ctx.beginPath();
+          const segs = 10;
+          for (let s = 0; s <= segs; s++) {
+            const u = s / segs; // 0 at nozzle -> 1 at apex
+            const py = NOZZLE_Y - u * jetHeight;
+            // Upward phase velocity (-t * 24) makes liquid visibly surge UPWARD
+            const wave = Math.sin(u * 9.5 - t * 24 + r * 2.1) * (0.55 + u * 1.15);
+            const spread = r * (0.55 + u * 1.65) + windLean * (u * u * 2.1);
+            const px = NOZZLE_X + spread + wave;
+            if (s === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          // Outer turquoise refractive edge
+          ctx.strokeStyle = 'rgba(72, 140, 152, 0.24)';
+          ctx.lineWidth = r === 0 ? 3.2 : 2.0;
+          ctx.stroke();
+          // Inner luminous sunlit water core
+          ctx.strokeStyle = r === 0 ? 'rgba(252, 249, 240, 0.62)' : 'rgba(232, 244, 242, 0.42)';
+          ctx.lineWidth = r === 0 ? 1.9 : 1.05;
+          ctx.stroke();
+        }
+
+        // 200 Individual Ballistic Water Parcels & Parabolic Falling Filaments
+        for (let i = 0; i < waterDrops.length; i++) {
+          const d = waterDrops[i];
+          // Velocity-aligned motion streak: long silky filament when fast, round pearl at apex turnaround
+          const dtStreak = 0.024;
+          const tx = d.x - d.vx * dtStreak;
+          const ty = d.y - d.vy * dtStreak;
+          const fade = d.y > NOZZLE_Y - 3 ? 0.65 : 1.0;
+          const a = d.alpha * fade;
+
+          // Subtle cool-teal refraction rim so droplets read crisply even over cream parchment & roots
+          ctx.beginPath();
+          ctx.moveTo(tx + 0.45, ty + 0.35);
+          ctx.lineTo(d.x + 0.45, d.y + 0.35);
+          ctx.strokeStyle = `rgba(62, 132, 144, ${(a * 0.38).toFixed(3)})`;
+          ctx.lineWidth = d.size * 1.15;
+          ctx.stroke();
+
+          // Warm sunlit water highlight core
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(d.x, d.y);
+          ctx.strokeStyle = `rgba(253, 250, 241, ${(a * 0.82).toFixed(3)})`;
+          ctx.lineWidth = d.size * 0.88;
+          ctx.stroke();
+        }
+
+        // Secondary splash crown micro-droplets dancing off the water surface
+        for (let i = 0; i < splashBeads.length; i++) {
+          const b = splashBeads[i];
+          const a = (1 - b.life / b.maxLife) * 0.72;
+          ctx.fillStyle = `rgba(252, 249, 239, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawStemAnchoredBotanical(stageIdx, twigX, twigY, angle, scale, alpha) {
+        if (alpha <= 0.01) return;
+        const f = BOTAN_FRAMES[stageIdx];
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(twigX, twigY);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+        ctx.drawImage(imgBotan, f.x, f.y, f.w, f.h, -f.stemX, -f.stemY, f.w, f.h);
+        ctx.restore();
+      }
+
+      function drawCanopyFruits(t) {
+        for (let i = 0; i < fruitSlots.length; i++) {
+          const s = fruitSlots[i];
+          const breeze = gardenBreeze(s.twigX, s.twigY, t);
+          let sway = breeze * 0.042 + Math.sin(t * 1.4 + s.swayPhase) * 0.018;
+
+          if (s.state === 'RIPE') {
+            drawStemAnchoredBotanical(4, s.twigX, s.twigY, s.baseAngle + sway, s.baseScale, 1.0);
+          } else if (s.state === 'TREMBLE') {
+            // Subtle twig-release tremble right before gravity drop
+            const u = 1.0 - (s.timer / 0.75);
+            const tremor = Math.sin(u * 34) * 0.075 * Math.sin(u * Math.PI);
+            const swell = 1.0 + 0.03 * Math.sin(u * Math.PI);
+            drawStemAnchoredBotanical(4, s.twigX, s.twigY, s.baseAngle + sway + tremor, s.baseScale * swell, 1.0);
+          } else if (s.state === 'REGROW') {
+            if (s.growth <= 0) continue; // Bare painted twig pause right after fruit fell
+            // Smooth metamorphosis across Stages 0 -> 1 -> 2 -> 3 -> 4
+            // Map growth [0..1] -> continuous stage index [0..4]
+            let stPos;
+            let growScaleFactor = 1.0;
+            if (s.growth < 0.14) {
+              // Stage 0 tender sprout bud emerging from twig
+              const p = s.growth / 0.14;
+              drawStemAnchoredBotanical(0, s.twigX, s.twigY, s.baseAngle + sway * 0.6, s.baseScale * (0.35 + 0.65 * p), Math.min(1, p * 1.5));
+              continue;
+            }
+            stPos = ((s.growth - 0.14) / 0.86) * 4.0; // 0.0 .. 4.0
+            const idxA = Math.min(4, Math.floor(stPos));
+            const idxB = Math.min(4, idxA + 1);
+            const blend = stPos - idxA;
+            // Subtle natural swelling curve within each botanical stage
+            growScaleFactor = 0.90 + 0.10 * Math.min(1, s.growth * 1.15);
+            if (idxA === idxB || blend < 0.02) {
+              drawStemAnchoredBotanical(idxA, s.twigX, s.twigY, s.baseAngle + sway * 0.85, s.baseScale * growScaleFactor, 1.0);
+            } else {
+              // Smooth cross-dissolve between consecutive Nano Banana botanical paintings
+              drawStemAnchoredBotanical(idxA, s.twigX, s.twigY, s.baseAngle + sway * 0.85, s.baseScale * growScaleFactor, 1.0 - blend * 0.85);
+              drawStemAnchoredBotanical(idxB, s.twigX, s.twigY, s.baseAngle + sway * 0.85, s.baseScale * growScaleFactor, blend);
+            }
+          }
+        }
+
+        // Falling & resting pomegranates with soft ground contact shadow
+        for (let i = 0; i < fallingFruits.length; i++) {
+          const f = fallingFruits[i];
+          const gY = groundYAt(f.x);
+          const rFruit = 48 * f.scale;
+          const heightAbove = Math.max(0, (gY - rFruit * 0.92) - f.y);
+          if (heightAbove < 140) {
+            const shFactor = 1.0 - heightAbove / 140;
+            ctx.save();
+            ctx.globalAlpha = f.alpha * shFactor * 0.32;
+            ctx.fillStyle = '#4a351d';
+            ctx.beginPath();
+            ctx.ellipse(f.x, gY - 0.5, rFruit * (0.58 + 0.30 * (1 - shFactor)), rFruit * 0.17, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.save();
+          ctx.globalAlpha = f.alpha;
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.angle);
+          ctx.scale(f.scale, f.scale);
+          ctx.drawImage(imgBotan, st4.x, st4.y, st4.w, st4.h, -st4.cx, -st4.cy, st4.w, st4.h);
+          ctx.restore();
+        }
+      }
+
+      function drawFoliage() {
+        for (let i = 0; i < fallingFoliage.length; i++) {
+          const lf = fallingFoliage[i];
+          if (lf.alpha <= 0.01) continue;
+          const sp = BOTAN_FRAMES[lf.spriteIdx];
+          const flipX = lf.mode === 'AIR' ? (0.62 + 0.38 * Math.cos(lf.rollPhase)) : 1.0;
+          const flatY = lf.mode === 'AIR' ? 1.0 : 0.72;
+
+          if (lf.mode === 'GROUND') {
+            ctx.save();
+            ctx.globalAlpha = lf.alpha * 0.22;
+            ctx.fillStyle = '#523c22';
+            ctx.beginPath();
+            ctx.ellipse(lf.x, lf.y + 1.2, sp.w * lf.scale * 0.42, sp.h * lf.scale * 0.14, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.save();
+          ctx.globalAlpha = lf.alpha;
+          ctx.translate(lf.x, lf.y);
+          ctx.rotate(lf.angle);
+          ctx.scale(lf.scale * flipX, lf.scale * flatY);
+          ctx.drawImage(imgBotan, sp.x, sp.y, sp.w, sp.h, -sp.cx, -sp.cy, sp.w, sp.h);
+          ctx.restore();
+        }
+      }
+
+      function drawSingleBird(poseIdx, anchorX, anchorY, useTalons, dir, scale, pitch, breath, alpha) {
+        const fr = BIRD_FRAMES[poseIdx];
+        if (!fr || alpha <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(anchorX, anchorY);
+        if (pitch) ctx.rotate(dir * pitch);
+        ctx.scale(dir * scale, scale * breath);
+        const pivX = useTalons ? fr.talonsX : fr.bodyX;
+        const pivY = useTalons ? fr.talonsY : fr.bodyY;
+        ctx.drawImage(imgBirds, fr.x, fr.y, fr.w, fr.h, -pivX, -pivY, fr.w, fr.h);
+        ctx.restore();
+      }
+
+      function drawBirds() {
+        if (visitorBird) {
+          drawSingleBird(
+            visitorBird.pose,
+            visitorBird.x,
+            visitorBird.y,
+            false,
+            visitorBird.dir,
+            visitorBird.scale,
+            visitorBird.pitch || 0,
+            1.0,
+            visitorBird.alpha * 0.96
+          );
+        }
+        for (let i = 0; i < birds.length; i++) {
+          const b = birds[i];
+          if (b.mode === 'PERCHED') {
+            const breath = 1.0 + 0.014 * Math.sin(b.breathPhase);
+            drawSingleBird(b.pose, b.x, b.y, true, b.dir, b.scale, 0, breath, 1.0);
+          } else {
+            drawSingleBird(b.pose, b.bodyX, b.bodyY, false, b.dir, b.scale, b.pitch || 0, 1.0, 1.0);
+          }
+        }
+      }
+
+      let simTime = 0;
+      function drawScene() {
+        if (!assetsReady) return;
+        resizeCanvas();
+        if (!cssW || !cssH) return;
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const appShell = document.getElementById('app-shell');
+        const grandGroup = document.getElementById('grand-frame-group');
+        if (
+          !appShell || appShell.classList.contains('hidden') ||
+          state.tab !== 'tree' || state.treeView !== 'painted' ||
+          !grandGroup || grandGroup.classList.contains('hidden')
+        ) {
+          return;
+        }
+
+        const { x, y, k } = state.transform;
+        ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * x, dpr * y);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // 1. Warm Persian garden canopy aura behind the gallery frame
+        ctx.save();
+        ctx.translate(672, 340);
+        ctx.scale(790, 480);
+        const aura = ctx.createRadialGradient(0, -0.18, 0.02, 0, 0, 1.0);
+        aura.addColorStop(0, 'rgba(255, 217, 120, 0.30)');
+        aura.addColorStop(0.52, 'rgba(47, 164, 184, 0.14)');
+        aura.addColorStop(1, 'rgba(11, 22, 36, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 2. Double Persian gallery frame backing (gold vector stroke outlines sit sharply in SVG above)
+        roundedRectPath(-16, -16, 1376, 788, 10);
+        ctx.fillStyle = '#0d1d30';
+        ctx.fill();
+        roundedRectPath(-7, -7, 1358, 770, 6);
+        ctx.fillStyle = '#10243b';
+        ctx.fill();
+
+        // 3. Clean Safavid miniature tree & serene fountain base
+        ctx.drawImage(imgBase, 0, 0, 1344, 756);
+
+        // 4. Realistic courtyard fountain water flow (caustics, refractive ripples, boil & ballistic plume)
+        drawFountain(simTime);
+
+        // 5. Clip canopy life cleanly inside the painted illuminated Tazhib arch frame
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(52, 52, 1240, 650);
+        ctx.clip();
+
+        drawCanopyFruits(simTime);
+        drawFoliage();
+        drawBirds();
+
+        ctx.restore();
+      }
+
+      let rafId = 0;
+      let lastTs = 0;
+      function tick(ts) {
+        rafId = 0;
+        if (!assetsReady) return;
+        const appShell = document.getElementById('app-shell');
+        const grandGroup = document.getElementById('grand-frame-group');
+        const active = (
+          !document.hidden &&
+          appShell && !appShell.classList.contains('hidden') &&
+          state.tab === 'tree' && state.treeView === 'painted' &&
+          grandGroup && !grandGroup.classList.contains('hidden')
+        );
+        if (!active) {
+          lastTs = 0;
+          drawScene();
+          return;
+        }
+        const dt = lastTs ? Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000)) : (1 / 60);
+        lastTs = ts;
+        simTime += dt;
+
+        updateFountain(dt, simTime);
+        updateFruitsAndFoliage(dt, simTime);
+        updateBirds(dt, simTime);
+        drawScene();
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function ensureRunning() {
+        if (!assetsReady) return;
+        drawScene();
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }
+
+      window.__syncGardenCanvas = function () {
+        if (!assetsReady) return;
+        drawScene();
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) { lastTs = 0; ensureRunning(); }
+      });
+
+      // Automatically wake animation loop whenever #app-shell or #grand-frame-group becomes visible
+      const obs = new MutationObserver(() => ensureRunning());
+      const appShellEl = document.getElementById('app-shell');
+      const grandGroupEl = document.getElementById('grand-frame-group');
+      if (appShellEl) obs.observe(appShellEl, { attributes: true, attributeFilter: ['class'] });
+      if (grandGroupEl) obs.observe(grandGroupEl, { attributes: true, attributeFilter: ['class'] });
+    })();
 
     (async function autoUnlock() {
       try {
