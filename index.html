@@ -4900,6 +4900,178 @@
       #layer-persian-life * { animation: none !important; }
     }
 
+    /* =========================================================================
+       V25: HIGH-CONTRAST DARK MODE TEXT VISIBILITY GUARANTEE (ALL PAGES)
+       Placed last in cascade so NO light-mode dark ink or dark branch color
+       can ever render dark-on-dark in Midnight Isfahan Dark Mode.
+       ========================================================================= */
+    html[data-theme="dark"] {
+      --ink: #f5ecda;
+      --ink-body: #e6dac0;
+      --ink-soft: #cab999;
+      --ink-muted: #b3a17f;
+      --lapis: #86d0df;
+      --lapis-deep: #f0c969;
+    }
+    html[data-theme="dark"] .codex-parchment,
+    html[data-theme="dark"] .names-parchment,
+    html[data-theme="dark"] .bio-drawer,
+    html[data-theme="dark"] .modal-card,
+    html[data-theme="dark"] .lock-inner {
+      color: #e6dac0;
+    }
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4,
+    html[data-theme="dark"] strong,
+    html[data-theme="dark"] .rel-chip,
+    html[data-theme="dark"] .nl-branch-name,
+    html[data-theme="dark"] .nl-person-name,
+    html[data-theme="dark"] .kin-name,
+    html[data-theme="dark"] .about-name,
+    html[data-theme="dark"] .patriarch-name,
+    html[data-theme="dark"] .contrib-action-title,
+    html[data-theme="dark"] .symbol-name {
+      color: #f5ecda !important;
+    }
+    html[data-theme="dark"] p,
+    html[data-theme="dark"] li,
+    html[data-theme="dark"] label,
+    html[data-theme="dark"] summary,
+    html[data-theme="dark"] .about-lead,
+    html[data-theme="dark"] .about-text,
+    html[data-theme="dark"] .about-stage-card,
+    html[data-theme="dark"] .about-care-box,
+    html[data-theme="dark"] .kin-bio,
+    html[data-theme="dark"] .symbol-desc,
+    html[data-theme="dark"] .contrib-meta-box,
+    html[data-theme="dark"] .diff-list,
+    html[data-theme="dark"] .ledger-card,
+    html[data-theme="dark"] .ledger-empty,
+    html[data-theme="dark"] .prose-body p,
+    html[data-theme="dark"] .prose-body li,
+    html[data-theme="dark"] .prose-body blockquote p,
+    html[data-theme="dark"] .shahnameh-epigraph {
+      color: #e6dac0 !important;
+    }
+    html[data-theme="dark"] .about-meta,
+    html[data-theme="dark"] .nl-meta,
+    html[data-theme="dark"] .nl-parent-pill,
+    html[data-theme="dark"] .kin-foot,
+    html[data-theme="dark"] .bio-tag,
+    html[data-theme="dark"] .bio-provenance,
+    html[data-theme="dark"] .archivist-details summary,
+    html[data-theme="dark"] .lineage-trail,
+    html[data-theme="dark"] .pop-head,
+    html[data-theme="dark"] #dir-count,
+    html[data-theme="dark"] #bio-meta,
+    html[data-theme="dark"] #editor-subtitle {
+      color: #c5b494 !important;
+    }
+    html[data-theme="dark"] .lineage-trail .leaf-self { color: #f5ecda !important; }
+    html[data-theme="dark"] .lineage-trail .leaf-arrow { color: #86d0df !important; }
+    html[data-theme="dark"] .nl-branch-spouse,
+    html[data-theme="dark"] .nl-person-spouse,
+    html[data-theme="dark"] .name-row-spouse,
+    html[data-theme="dark"] .kin-spouse,
+    html[data-theme="dark"] .tip-sp {
+      color: #e2c285 !important;
+    }
+    /* Replace dark branch/era jewel colors with luminous legible gold & turquoise on dark canvas */
+    html[data-theme="dark"] .nl-person-meta,
+    html[data-theme="dark"] .nl-branch-count,
+    html[data-theme="dark"] .nl-gen-head,
+    html[data-theme="dark"] .about-role-pill,
+    html[data-theme="dark"] .era-badge,
+    html[data-theme="dark"] .sheet-top-meta,
+    html[data-theme="dark"] .sheet-top-meta > span:first-child,
+    html[data-theme="dark"] .cross-locate,
+    html[data-theme="dark"] .codex-kicker,
+    html[data-theme="dark"] .lock-kicker,
+    html[data-theme="dark"] .tip-hint {
+      color: #f0c969 !important;
+    }
+    html[data-theme="dark"] .sheet-top-meta > span:first-child {
+      background: rgba(134, 208, 223, 0.14);
+      border-color: rgba(240, 201, 105, 0.42);
+      color: #9be0ee !important;
+    }
+    html[data-theme="dark"] .kin-fa,
+    html[data-theme="dark"] #bio-fa,
+    html[data-theme="dark"] #pdf-status,
+    html[data-theme="dark"] .diff-field,
+    html[data-theme="dark"] .txt-btn,
+    html[data-theme="dark"] .access-req-link,
+    html[data-theme="dark"] .lock-eye {
+      color: #86d0df !important;
+    }
+    html[data-theme="dark"] .txt-btn:hover,
+    html[data-theme="dark"] .access-req-link:hover {
+      color: #f0c969 !important;
+    }
+    html[data-theme="dark"] .nl-rail-pill,
+    html[data-theme="dark"] .branch-filter-pill,
+    html[data-theme="dark"] .folio-num,
+    html[data-theme="dark"] .sub-pill-btn,
+    html[data-theme="dark"] .subtab-btn {
+      color: #cab999 !important;
+    }
+    html[data-theme="dark"] .nl-rail-pill:hover,
+    html[data-theme="dark"] .branch-filter-pill:hover,
+    html[data-theme="dark"] .folio-num:hover,
+    html[data-theme="dark"] .sub-pill-btn:hover,
+    html[data-theme="dark"] .subtab-btn:hover {
+      color: #f5ecda !important;
+    }
+    html[data-theme="dark"] .nl-rail-pill.active,
+    html[data-theme="dark"] .branch-filter-pill.active,
+    html[data-theme="dark"] .folio-num.active,
+    html[data-theme="dark"] .sub-pill-btn.active,
+    html[data-theme="dark"] .subtab-btn.active {
+      color: #f0c969 !important;
+      border-bottom-color: #f0c969 !important;
+    }
+    html[data-theme="dark"] .nl-chip {
+      color: #d6c8aa !important;
+    }
+    html[data-theme="dark"] .type-pill.added,
+    html[data-theme="dark"] .status-pill.verified,
+    html[data-theme="dark"] .diff-new {
+      background: rgba(54, 158, 114, 0.22);
+      border-color: rgba(114, 214, 170, 0.45);
+      color: #8ee3be !important;
+    }
+    html[data-theme="dark"] .type-pill.edited {
+      background: rgba(102, 178, 214, 0.20);
+      border-color: rgba(134, 208, 223, 0.45);
+      color: #9be0ee !important;
+    }
+    html[data-theme="dark"] .type-pill.story,
+    html[data-theme="dark"] .status-pill.pending {
+      background: rgba(214, 161, 53, 0.22);
+      border-color: rgba(240, 201, 105, 0.45);
+      color: #f5d887 !important;
+    }
+    html[data-theme="dark"] .type-pill.deleted,
+    html[data-theme="dark"] .diff-old {
+      background: rgba(214, 88, 96, 0.22);
+      border-color: rgba(240, 138, 146, 0.45);
+      color: #f7a6ac !important;
+    }
+    html[data-theme="dark"] .ui-btn.primary,
+    html[data-theme="dark"] .top-bar .ui-btn.primary,
+    html[data-theme="dark"] .top-bar .lang-btn.active,
+    html[data-theme="dark"] .lang-btn.active,
+    html[data-theme="dark"] .view-switch-btn.active,
+    html[data-theme="dark"] .ctrl-link.active {
+      color: #161004 !important;
+    }
+    html[data-theme="dark"] .ui-btn.primary strong,
+    html[data-theme="dark"] .ui-btn.primary span {
+      color: #161004 !important;
+    }
+
   </style>
 </head>
 <body>
