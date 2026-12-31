@@ -1020,11 +1020,13 @@
     }
     .lock-input {
       width: 100%;
-      padding: 12px 44px 12px 14px;
+      padding: 12px 14px;
+      padding-inline-end: 64px;
+      text-align: start;
       border-radius: 9px;
       border: 1.5px solid #c4963e;
       background: #ffffff;
-      font-family: var(--font-ui);
+      font-family: inherit;
       font-size: 16px; /* >=16px prevents iOS Safari auto-zoom on focus! */
       color: var(--ink);
       outline: none;
@@ -1032,12 +1034,12 @@
     .lock-input:focus { border-color: var(--lapis); box-shadow: 0 0 0 3px rgba(25, 61, 100, 0.14); }
     .lock-eye {
       position: absolute;
-      right: 10px;
+      inset-inline-end: 10px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
       border: none;
-      font-family: var(--font-ui);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       color: var(--lapis);
@@ -1045,7 +1047,7 @@
       padding: 4px 6px;
     }
     .lock-err {
-      font-family: var(--font-ui);
+      font-family: inherit;
       font-size: 12.5px;
       color: #9c2424;
       font-weight: 600;
@@ -2784,7 +2786,7 @@
     .access-req-link {
       background: none;
       border: none;
-      font-family: var(--font-ui);
+      font-family: inherit;
       font-size: 12.8px;
       font-weight: 600;
       color: var(--lapis);
@@ -2798,8 +2800,12 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      text-align: left;
-      font-family: var(--font-ui);
+      text-align: start;
+      font-family: inherit;
+    }
+    #access-req-panel .lock-input {
+      padding: 10px 12px;
+      padding-inline-end: 12px;
     }
     .sp-simple-row {
       display: flex;
@@ -3282,7 +3288,7 @@
       <div class="tazhib-band-h"></div>
       <div class="lock-inner" id="lock-inner-el" style="direction:rtl;font-family:var(--font-fa)">
         <div class="lock-lang-row">
-          <div class="lang-switch" id="lock-lang-switch" role="group" aria-label="Language">
+          <div class="lang-switch" id="lock-lang-switch" style="direction:ltr" role="group" aria-label="انتخاب زبان">
             <button type="button" class="lang-btn fa active" data-locklang="fa">فا</button>
             <button type="button" class="lang-btn" data-locklang="en">EN</button>
             <button type="button" class="lang-btn" data-locklang="fr">FR</button>
@@ -3302,7 +3308,7 @@
         </p>
         <form id="lock-form" style="width:100%;display:flex;flex-direction:column;gap:10px">
           <div class="lock-input-wrap">
-            <input id="lock-pass" class="lock-input" style="direction:ltr;text-align:left" type="password" autocomplete="current-password" placeholder="رمز عبور خانوادگی…" required />
+            <input id="lock-pass" class="lock-input" dir="auto" type="password" autocomplete="current-password" placeholder="رمز عبور خانوادگی…" required />
             <button type="button" id="lock-eye" class="lock-eye">نمایش</button>
           </div>
           <label style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--ink-soft);cursor:pointer">
@@ -3319,9 +3325,9 @@
             <div id="req-title" style="font-size:15.5px;font-weight:700;color:var(--ink)">درخواست رمز عبور خانوادگی</div>
             <div id="req-desc" style="font-size:12.5px;color:var(--ink-soft);margin-top:2px;line-height:1.55">مشخصات خود را وارد کنید تا مدیر بایگانی پس از تایید، رمز عبور را برای شما ارسال کند.</div>
           </div>
-          <input id="req-name" class="lock-input" style="padding:10px 12px" type="text" placeholder="نام و نام خانوادگی *" />
-          <input id="req-rel" class="lock-input" style="padding:10px 12px" type="text" placeholder="نسبت شما با خانواده؟ *" />
-          <input id="req-contact" class="lock-input" style="padding:10px 12px" type="text" placeholder="شماره تماس یا ایمیل *" />
+          <input id="req-name" class="lock-input" type="text" placeholder="نام و نام خانوادگی *" />
+          <input id="req-rel" class="lock-input" type="text" placeholder="نسبت شما با خانواده؟ *" />
+          <input id="req-contact" class="lock-input" type="text" placeholder="شماره تماس یا ایمیل *" />
           <div id="req-status" style="font-size:12.5px;font-weight:600;color:#185e40;text-align:center;min-height:16px"></div>
           <button type="button" id="btn-req-copy" class="ui-btn primary" style="width:100%;padding:10px;font-size:13.5px">کپی درخواست برای واتساپ / پیام</button>
           <button type="button" id="btn-req-email" class="ui-btn" style="width:100%;padding:10px;font-size:13.5px">ارسال درخواست با ایمیل</button>
@@ -4261,7 +4267,7 @@
       panStart: { x: 0, y: 0 },
       trPage: 1,
       trAllMode: false,
-      lang: (function(){ try { return localStorage.getItem('moein_lang_v2') || 'fa'; } catch(_) { return 'fa'; } })(),
+      lang: (function(){ try { return localStorage.getItem('moein_lang_v3') || 'fa'; } catch(_) { return 'fa'; } })(),
       archiveSub: 'pdf',
       namesQuery: '',
     };
@@ -6881,6 +6887,11 @@
         reqCopy: 'کپی درخواست برای واتساپ / پیام', reqEmail: 'ارسال درخواست با ایمیل',
         reqBack: '→ بازگشت به ورود', reqMissing: 'لطفاً نام، نسبت و شماره تماس یا ایمیل را وارد کنید.',
         reqCopied: 'کپی شد! برای مدیر بایگانی در واتساپ یا پیام ارسال کنید.',
+        reqMailSubj: 'درخواست رمز عبور بایگانی خانوادگی',
+        reqMsgHeader: 'درخواست رمز عبور — بایگانی خصوصی خانوادگی',
+        reqMsgName: 'نام و نام خانوادگی',
+        reqMsgRel: 'نسبت خانوادگی',
+        reqMsgContact: 'راه ارتباطی',
       },
       en: {
         dir: 'ltr', font: 'var(--font-ui)', docTitle: 'Private Family Archive',
@@ -6896,6 +6907,11 @@
         reqCopy: 'Copy Request for WhatsApp / Text', reqEmail: 'Send Request by Email',
         reqBack: '← Back to Passcode', reqMissing: 'Please fill in your name, relation, and email or phone.',
         reqCopied: 'Copied! Send it to the family archivist on WhatsApp or Text.',
+        reqMailSubj: 'Family Archive Passcode Request',
+        reqMsgHeader: 'Passcode Request — Private Family Archive',
+        reqMsgName: 'Name',
+        reqMsgRel: 'Family Relation',
+        reqMsgContact: 'Contact',
       },
       fr: {
         dir: 'ltr', font: 'var(--font-ui)', docTitle: 'Archives familiales privées',
@@ -6911,12 +6927,17 @@
         reqCopy: 'Copier pour WhatsApp / SMS', reqEmail: 'Envoyer par e-mail',
         reqBack: '← Retour au code', reqMissing: 'Veuillez indiquer votre nom, lien et e-mail ou téléphone.',
         reqCopied: 'Copié ! Envoyez-le à l’archiviste familial.',
+        reqMailSubj: 'Demande de code — Archives familiales privées',
+        reqMsgHeader: 'Demande de code — Archives familiales privées',
+        reqMsgName: 'Nom',
+        reqMsgRel: 'Lien familial',
+        reqMsgContact: 'Contact',
       },
     };
     function applyLockLanguage(lang) {
       if (!LOCK_I18N[lang]) lang = 'fa';
       state.lang = lang;
-      try { localStorage.setItem('moein_lang_v2', lang); } catch (_) {}
+      try { localStorage.setItem('moein_lang_v3', lang); } catch (_) {}
       const l = LOCK_I18N[lang];
       document.documentElement.lang = lang;
       document.title = l.docTitle;
@@ -6931,6 +6952,8 @@
       document.getElementById('lock-eye').textContent = document.getElementById('lock-pass').type === 'password' ? l.show : l.hide;
       document.getElementById('lock-remember-lbl').textContent = l.remember;
       document.getElementById('lock-submit').textContent = l.submit;
+      document.getElementById('lock-err').textContent = '';
+      document.getElementById('req-status').textContent = '';
       document.getElementById('btn-req-access').textContent = l.reqLink;
       document.getElementById('req-title').textContent = l.reqTitle;
       document.getElementById('req-desc').textContent = l.reqDesc;
@@ -6977,7 +7000,8 @@
         document.getElementById('req-status').textContent = (LOCK_I18N[state.lang] || LOCK_I18N.fa).reqMissing;
         return null;
       }
-      return `Passcode Request — Private Family Archive\nName: ${n}\nFamily Relation: ${r}\nContact: ${c}`;
+      const l = LOCK_I18N[state.lang] || LOCK_I18N.fa;
+      return `${l.reqMsgHeader}\n${l.reqMsgName}: ${n}\n${l.reqMsgRel}: ${r}\n${l.reqMsgContact}: ${c}`;
     }
     document.getElementById('btn-req-copy').onclick = () => {
       const txt = buildAccessRequestText();
@@ -6993,7 +7017,8 @@
     document.getElementById('btn-req-email').onclick = () => {
       const txt = buildAccessRequestText();
       if (!txt) return;
-      window.location.href = `mailto:?subject=${encodeURIComponent('Family Archive Passcode Request')}&body=${encodeURIComponent(txt)}`;
+      const l = LOCK_I18N[state.lang] || LOCK_I18N.fa;
+      window.location.href = `mailto:?subject=${encodeURIComponent(l.reqMailSubj)}&body=${encodeURIComponent(txt)}`;
     };
 
     document.getElementById('btn-lock').onclick = () => {
@@ -7027,11 +7052,11 @@
 
     
     function applyLanguage(lang) {
-      if (!UI_I18N[lang]) lang = 'en';
+      if (!UI_I18N[lang]) lang = 'fa';
       state.lang = lang;
-      try { localStorage.setItem('moein_lang_v2', lang); } catch (_) {}
+      try { localStorage.setItem('moein_lang_v3', lang); } catch (_) {}
       const t = UI_I18N[lang];
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      document.querySelectorAll('.lang-btn[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 
       document.title = t.docTitle;
       document.getElementById('brand-en').textContent = t.brandEn;
