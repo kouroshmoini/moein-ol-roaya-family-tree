@@ -4839,83 +4839,62 @@
       color: #f4ead4;
     }
 
-    /* 4. Living Persian Garden Tree Animations (GPU transform + opacity ONLY) */
-    .shamseh-spin {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: shamsehSpin 54s linear infinite;
-    }
-    .bird-wing {
+    /* 4. Painterly Safavid Miniature Tree Atmosphere (GPU transform + opacity ONLY) */
+    .zar-fleck { animation: zarAfshanShimmer 10s ease-in-out infinite; }
+    .mini-wing {
       transform-box: fill-box;
       transform-origin: center bottom;
-      animation: wingFlap 0.65s ease-in-out infinite alternate;
+      animation: miniWingGlide 1.35s ease-in-out infinite alternate;
     }
-    .bird-a { animation: birdGlideA 21s linear -4s infinite; }
-    .bird-b { animation: birdGlideB 26s linear -13s infinite; }
-    .bird-c { animation: birdGlideC 19s linear -9s infinite; }
-    .petal-a { animation: petalFallA 13s linear infinite; }
-    .petal-b { animation: petalFallB 16s linear infinite; }
-    .petal-c { animation: petalFallC 19s linear infinite; }
-    .garden-sparkle { animation: sparkleRise 11s ease-in-out infinite; }
+    .mini-bird-a { animation: miniBirdGlideA 28s ease-in-out -6s infinite; }
+    .mini-bird-b { animation: miniBirdGlideB 34s ease-in-out -19s infinite; }
+    .canopy-petal-a { animation: canopyPetalA 21s ease-in-out infinite; }
+    .canopy-petal-b { animation: canopyPetalB 25s ease-in-out infinite; }
+    .canopy-petal-c { animation: canopyPetalC 27s ease-in-out infinite; }
 
-    @keyframes shamsehSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
+    @keyframes zarAfshanShimmer {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.12; }
+      50%      { transform: translate(3px, -8px); opacity: 0.50; }
     }
-    @keyframes wingFlap {
+    @keyframes miniWingGlide {
       from { transform: scaleY(1); }
-      to   { transform: scaleY(0.35); }
+      to   { transform: scaleY(0.70); }
     }
-    @keyframes birdGlideA {
-      0%   { transform: translate(-60px, 168px) scale(0.92); opacity: 0; }
-      8%   { opacity: 0.90; }
-      35%  { transform: translate(390px, 146px) scale(0.96); }
-      68%  { transform: translate(920px, 164px) scale(0.90); }
-      92%  { opacity: 0.88; }
-      100% { transform: translate(1410px, 134px) scale(0.86); opacity: 0; }
+    @keyframes miniBirdGlideA {
+      0%   { transform: translate(78px, 212px) rotate(-4deg) scale(0.84); opacity: 0; }
+      10%  { opacity: 0.62; }
+      38%  { transform: translate(470px, 162px) rotate(-2deg) scale(0.88); }
+      72%  { transform: translate(920px, 178px) rotate(3deg) scale(0.82); }
+      90%  { opacity: 0.58; }
+      100% { transform: translate(1265px, 152px) rotate(-1deg) scale(0.78); opacity: 0; }
     }
-    @keyframes birdGlideB {
-      0%   { transform: translate(1400px, 214px) scale(-0.82, 0.82); opacity: 0; }
-      10%  { opacity: 0.84; }
-      45%  { transform: translate(780px, 192px) scale(-0.88, 0.88); }
-      82%  { transform: translate(220px, 224px) scale(-0.80, 0.80); opacity: 0.82; }
-      100% { transform: translate(-70px, 198px) scale(-0.78, 0.78); opacity: 0; }
+    @keyframes miniBirdGlideB {
+      0%   { transform: translate(1260px, 246px) scale(-0.74, 0.74) rotate(-3deg); opacity: 0; }
+      12%  { opacity: 0.56; }
+      48%  { transform: translate(690px, 198px) scale(-0.78, 0.78) rotate(2deg); }
+      86%  { opacity: 0.52; }
+      100% { transform: translate(90px, 224px) scale(-0.72, 0.72) rotate(-2deg); opacity: 0; }
     }
-    @keyframes birdGlideC {
-      0%   { transform: translate(-50px, 258px) scale(0.72); opacity: 0; }
-      10%  { opacity: 0.78; }
-      52%  { transform: translate(640px, 232px) scale(0.76); }
-      90%  { opacity: 0.74; }
-      100% { transform: translate(1390px, 254px) scale(0.70); opacity: 0; }
-    }
-    @keyframes petalFallA {
+    @keyframes canopyPetalA {
       0%   { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
-      12%  { opacity: 0.82; }
-      38%  { transform: translate(34px, 165px) rotate(115deg); }
-      68%  { transform: translate(-22px, 340px) rotate(245deg); }
-      90%  { opacity: 0.72; }
-      100% { transform: translate(18px, 520px) rotate(360deg); opacity: 0; }
+      15%  { opacity: 0.58; }
+      45%  { transform: translate(36px, 145px) rotate(72deg); }
+      78%  { transform: translate(-18px, 295px) rotate(148deg); opacity: 0.46; }
+      100% { transform: translate(20px, 415px) rotate(210deg); opacity: 0; }
     }
-    @keyframes petalFallB {
-      0%   { transform: translate(0px, 0px) rotate(20deg); opacity: 0; }
-      14%  { opacity: 0.78; }
-      42%  { transform: translate(-38px, 180px) rotate(-110deg); }
-      72%  { transform: translate(26px, 355px) rotate(-250deg); }
-      90%  { opacity: 0.68; }
-      100% { transform: translate(-18px, 540px) rotate(-360deg); opacity: 0; }
+    @keyframes canopyPetalB {
+      0%   { transform: translate(0px, 0px) rotate(14deg); opacity: 0; }
+      16%  { opacity: 0.54; }
+      48%  { transform: translate(-34px, 155px) rotate(-65deg); }
+      80%  { transform: translate(22px, 310px) rotate(-140deg); opacity: 0.42; }
+      100% { transform: translate(-14px, 430px) rotate(-195deg); opacity: 0; }
     }
-    @keyframes petalFallC {
-      0%   { transform: translate(0px, 0px) rotate(-15deg); opacity: 0; }
-      12%  { opacity: 0.74; }
-      50%  { transform: translate(28px, 230px) rotate(150deg); }
-      88%  { opacity: 0.65; }
-      100% { transform: translate(-26px, 510px) rotate(310deg); opacity: 0; }
-    }
-    @keyframes sparkleRise {
-      0%   { transform: translate(0px, 0px) scale(0.6); opacity: 0; }
-      22%  { opacity: 0.76; }
-      60%  { transform: translate(12px, -95px) scale(1.05); opacity: 0.58; }
-      100% { transform: translate(-8px, -190px) scale(0.5); opacity: 0; }
+    @keyframes canopyPetalC {
+      0%   { transform: translate(0px, 0px) rotate(-10deg); opacity: 0; }
+      16%  { opacity: 0.52; }
+      52%  { transform: translate(26px, 185px) rotate(88deg); }
+      84%  { opacity: 0.40; }
+      100% { transform: translate(-24px, 395px) rotate(175deg); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       #layer-persian-life * { animation: none !important; }
@@ -5078,57 +5057,49 @@
                 preserveAspectRatio="xMidYMid meet"
               />
               <rect id="bloom-veil" x="48" y="48" width="1248" height="660" fill="url(#bloom-wash)" opacity="0" pointer-events="none" />
-              <!-- Living Persian Garden: Rotating Shamseh Crown, Gliding Miniature Birds, Falling Petals & Golden Sparkles -->
+              <!-- Painterly Safavid Miniature Atmosphere: Zar-Afshan Gold-Leaf Flecks, Watercolor Songbirds & Canopy Petals -->
               <g id="layer-persian-life" clip-path="url(#garden-arch-clip)" pointer-events="none">
-                <!-- Slowly Rotating Golden Shamseh Sun Filigree -->
-                <g transform="translate(672, 134)" opacity="0.46">
-                  <g class="shamseh-spin">
-                    <polygon points="0,-40 7,-16 28,-28 16,-7 40,0 16,7 28,28 7,16 0,40 -7,16 -28,28 -16,7 -40,0 -16,-7 -28,-28 -7,-16" fill="none" stroke="#d4941a" stroke-width="1.3" />
-                    <polygon points="0,-28 8,-8 28,0 8,8 0,28 -8,8 -28,0 -8,-8" fill="#f5c95c" fill-opacity="0.16" stroke="#e2b046" stroke-width="1" />
-                    <circle r="10" fill="none" stroke="#257e92" stroke-width="1.2" />
-                    <circle r="3" fill="#dfa328" />
+                <!-- 12 Subtle Zar-Afshan Antique Gold-Leaf Flecks -->
+                <path class="zar-fleck" style="animation-delay:-0.8s;animation-duration:9s" d="M312,188 L315,186 L316,190 L313,191 Z" fill="#d4a94a" />
+                <path class="zar-fleck" style="animation-delay:-3.4s;animation-duration:11s" d="M446,154 L449,152 L450,156 L447,157 Z" fill="#e6c678" />
+                <path class="zar-fleck" style="animation-delay:-6.2s;animation-duration:13s" d="M562,138 L565,136 L567,140 L563,141 Z" fill="#cfa248" />
+                <path class="zar-fleck" style="animation-delay:-2.1s;animation-duration:10s" d="M676,128 L679,126 L680,130 L677,131 Z" fill="#e8cb7e" />
+                <path class="zar-fleck" style="animation-delay:-5.0s;animation-duration:12s" d="M788,144 L791,142 L792,146 L789,147 Z" fill="#d4a94a" />
+                <path class="zar-fleck" style="animation-delay:-7.9s;animation-duration:9.5s" d="M914,168 L917,166 L918,170 L915,171 Z" fill="#e6c678" />
+                <path class="zar-fleck" style="animation-delay:-1.7s;animation-duration:14s" d="M1022,206 L1025,204 L1026,208 L1023,209 Z" fill="#cfa248" />
+                <path class="zar-fleck" style="animation-delay:-4.6s;animation-duration:11.5s" d="M276,274 L279,272 L280,276 L277,277 Z" fill="#e6c678" />
+                <path class="zar-fleck" style="animation-delay:-8.3s;animation-duration:10.5s" d="M492,248 L495,246 L496,250 L493,251 Z" fill="#d4a94a" />
+                <path class="zar-fleck" style="animation-delay:-2.8s;animation-duration:12.5s" d="M842,242 L845,240 L846,244 L843,245 Z" fill="#e8cb7e" />
+                <path class="zar-fleck" style="animation-delay:-6.9s;animation-duration:13.5s" d="M626,184 L629,182 L630,186 L627,187 Z" fill="#cfa248" />
+                <path class="zar-fleck" style="animation-delay:-9.1s;animation-duration:11s" d="M736,192 L739,190 L740,194 L737,195 Z" fill="#d4a94a" />
+
+                <!-- 2 Delicate Hand-Inked Persian Miniature Nightingales (Watercolor Sepia & Muted Teal) -->
+                <g class="mini-bird-a">
+                  <path d="M-12,1 C-6,2 2,2 8,0 C11,-1 14,-2 17,-1 C14,0.5 11,1.5 8,2 C1,3 -6,3.5 -14,4 Z" fill="#7c6852" stroke="#4f3e2e" stroke-width="0.45" />
+                  <g class="mini-wing">
+                    <path d="M-3,0 C-1,-8 4,-12 9,-10 C6,-5 4,-1 1,1 Z" fill="#597f80" fill-opacity="0.86" stroke="#3c5454" stroke-width="0.45" />
+                    <path d="M-1,0.5 C1,-5 5,-8 8,-6 C6,-3 3,0 0,1.2 Z" fill="#b79662" fill-opacity="0.65" />
+                  </g>
+                </g>
+                <g class="mini-bird-b">
+                  <path d="M-11,1 C-5,2 2,2 7,0 C10,-1 13,-1.8 15,-0.8 C13,0.4 10,1.2 7,1.8 C1,2.8 -5,3.2 -13,3.6 Z" fill="#8b735a" stroke="#574432" stroke-width="0.45" />
+                  <g class="mini-wing">
+                    <path d="M-3,0 C-1,-7.5 3.5,-11 8,-9 C5.5,-4.5 3.5,-1 1,1 Z" fill="#a87c54" fill-opacity="0.84" stroke="#634529" stroke-width="0.45" />
+                    <path d="M-1,0.5 C1,-4.5 4.5,-7 7.5,-5.5 C5.5,-2.5 3,0 0,1 Z" fill="#d4b378" fill-opacity="0.60" />
                   </g>
                 </g>
 
-                <!-- 3 Gliding Persian Miniature Birds (bolbol & doves) -->
-                <g class="bird-a">
-                  <g class="bird-wing">
-                    <path d="M-12,0 Q-6,-9 0,-1 Q6,-9 12,0 Q6,-3 0,2 Q-6,-3 -12,0 Z" fill="#1e7b8f" stroke="#104957" stroke-width="0.6" />
-                  </g>
-                  <path d="M10,-1 Q15,-2 17,0 Q14,2 10,1 Z" fill="#d4941a" />
-                </g>
-                <g class="bird-b">
-                  <g class="bird-wing">
-                    <path d="M-11,0 Q-5,-8 0,-1 Q5,-8 11,0 Q5,-2.5 0,2 Q-5,-2.5 -11,0 Z" fill="#c98e24" stroke="#7a4e0c" stroke-width="0.6" />
-                  </g>
-                  <path d="M9,-1 Q13,-2 15,0 Q13,2 9,1 Z" fill="#a42b34" />
-                </g>
-                <g class="bird-c">
-                  <g class="bird-wing">
-                    <path d="M-10,0 Q-5,-7 0,-1 Q5,-7 10,0 Q5,-2 0,1.5 Q-5,-2 -10,0 Z" fill="#b43e48" stroke="#6e2026" stroke-width="0.55" />
-                  </g>
-                  <path d="M8,-0.8 Q12,-1.5 14,0 Q12,1.5 8,0.8 Z" fill="#e0ab3c" />
-                </g>
-
-                <!-- 10 Falling Pomegranate Blossom Petals & Golden/Olive Leaves -->
-                <path class="petal-a" style="animation-delay:-1.2s;animation-duration:13s" d="M260,120 C266,115 272,122 266,129 C260,126 256,122 260,120 Z" fill="#c4424b" />
-                <path class="petal-b" style="animation-delay:-5.8s;animation-duration:16s" d="M410,104 C417,98 424,106 416,113 C409,111 406,107 410,104 Z" fill="#d9a134" />
-                <path class="petal-c" style="animation-delay:-9.4s;animation-duration:18s" d="M510,118 C518,113 522,122 515,128 C508,125 506,120 510,118 Z" fill="#3a7a52" />
-                <path class="petal-a" style="animation-delay:-7.1s;animation-duration:15s" d="M620,106 C627,100 633,108 626,115 C619,112 616,108 620,106 Z" fill="#d86d73" />
-                <path class="petal-b" style="animation-delay:-2.9s;animation-duration:14s" d="M742,110 C749,105 755,112 748,119 C742,116 738,112 742,110 Z" fill="#e0ab3e" />
-                <path class="petal-c" style="animation-delay:-11.6s;animation-duration:19s" d="M848,122 C855,117 860,125 853,131 C847,128 844,124 848,122 Z" fill="#b93a43" />
-                <path class="petal-a" style="animation-delay:-3.7s;animation-duration:17s" d="M960,136 C967,131 973,138 966,145 C960,142 956,138 960,136 Z" fill="#46855c" />
-                <path class="petal-b" style="animation-delay:-10.2s;animation-duration:15s" d="M1065,168 C1072,162 1078,170 1071,177 C1065,174 1061,170 1065,168 Z" fill="#c98e24" />
-                <path class="petal-c" style="animation-delay:-6.4s;animation-duration:14s" d="M335,152 C342,147 348,154 341,161 C335,158 331,154 335,152 Z" fill="#e0888d" />
-                <path class="petal-a" style="animation-delay:-12.3s;animation-duration:18s" d="M905,156 C912,151 918,158 911,165 C905,162 901,158 905,156 Z" fill="#d9a134" />
-
-                <!-- 6 Gentle Rising Golden Mehr Garden Sparkles -->
-                <circle class="garden-sparkle" style="animation-delay:-1.5s;animation-duration:10s" cx="560" cy="610" r="2.6" fill="#f0c45c" />
-                <circle class="garden-sparkle" style="animation-delay:-4.2s;animation-duration:12s" cx="635" cy="540" r="2.2" fill="#ffd978" />
-                <circle class="garden-sparkle" style="animation-delay:-6.8s;animation-duration:11s" cx="710" cy="585" r="2.8" fill="#e6ae36" />
-                <circle class="garden-sparkle" style="animation-delay:-3.1s;animation-duration:13s" cx="485" cy="495" r="2.0" fill="#f5d484" />
-                <circle class="garden-sparkle" style="animation-delay:-8.4s;animation-duration:10.5s" cx="812" cy="470" r="2.4" fill="#f0c45c" />
-                <circle class="garden-sparkle" style="animation-delay:-5.5s;animation-duration:14s" cx="688" cy="400" r="2.1" fill="#ffd978" />
+                <!-- 7 Dusty-Rose / Pale-Blush Pomegranate Petals & 3 Veined Sage-Olive Leaves from Canopy -->
+                <path class="canopy-petal-a" style="animation-delay:-2.1s;animation-duration:21s" d="M358,218 C363,214 368,219 363,224 C359,223 356,220 358,218 Z" fill="#cf7b72" stroke="#9a5a4e" stroke-width="0.45" />
+                <path class="canopy-petal-b" style="animation-delay:-9.5s;animation-duration:25s" d="M482,196 C487,192 491,197 486,202 C482,201 479,198 482,196 Z" fill="#efd2c2" stroke="#b38876" stroke-width="0.45" />
+                <path class="canopy-petal-c" style="animation-delay:-15.2s;animation-duration:27s" d="M594,190 C600,185 605,191 599,196 C594,195 591,192 594,190 Z" fill="#86996c" stroke="#5d6b47" stroke-width="0.45" />
+                <path class="canopy-petal-a" style="animation-delay:-11.8s;animation-duration:23s" d="M684,204 C689,200 694,205 689,210 C685,209 682,206 684,204 Z" fill="#d89288" stroke="#9e6258" stroke-width="0.45" />
+                <path class="canopy-petal-b" style="animation-delay:-4.3s;animation-duration:22s" d="M776,198 C781,194 786,199 781,204 C777,203 774,200 776,198 Z" fill="#efd2c2" stroke="#b38876" stroke-width="0.45" />
+                <path class="canopy-petal-c" style="animation-delay:-18.4s;animation-duration:26s" d="M874,216 C880,211 885,217 879,222 C874,221 871,218 874,216 Z" fill="#92a376" stroke="#62704a" stroke-width="0.45" />
+                <path class="canopy-petal-a" style="animation-delay:-6.7s;animation-duration:24s" d="M962,238 C967,234 972,239 967,244 C963,243 960,240 962,238 Z" fill="#cf7b72" stroke="#9a5a4e" stroke-width="0.45" />
+                <path class="canopy-petal-b" style="animation-delay:-13.9s;animation-duration:23s" d="M418,244 C423,240 428,245 423,250 C419,249 416,246 418,244 Z" fill="#86996c" stroke="#5d6b47" stroke-width="0.45" />
+                <path class="canopy-petal-c" style="animation-delay:-8.0s;animation-duration:25s" d="M640,226 C645,222 650,227 645,232 C641,231 638,228 640,226 Z" fill="#e6bfb0" stroke="#a67c6b" stroke-width="0.45" />
+                <path class="canopy-petal-a" style="animation-delay:-16.5s;animation-duration:22s" d="M816,248 C821,244 826,249 821,254 C817,253 814,250 816,248 Z" fill="#d89288" stroke="#9e6258" stroke-width="0.45" />
               </g>
             </g>
             <g id="bloom-scroll-frame" class="hidden"></g>
@@ -6402,15 +6373,15 @@
         const p = PEOPLE[b.id];
         if (!p) return;
         const desc = countDesc(b.id);
+        const descLbl = state.lang === 'fa' ? `${desc} نفر` : `${desc} descendants`;
         drawCalligraphicLabel(cal, {
           x: b.x, y: b.y, person: p,
           name: pDisplayName(p, true), fa: '',
-          sub: T().descBloom.replace('{n}', desc),
+          sub: descLbl,
           dotColor: b.dot, isGold: !!b.isGold,
           isHighlighted: state.highlightedId === b.id,
-          tipHint: treeTip('bloom', desc),
-          onClick: () => setTreeMode(b.id),
-          onInfoClick: () => openBio(b.id),
+          tipHint: treeTip('bio'),
+          onClick: () => openBio(b.id),
         });
       });
 
@@ -6428,7 +6399,7 @@
           name: pDisplayName(p, true), fa: '', sub: sp,
           isGold: true, dotColor: '#c98a1c',
           isHighlighted: state.highlightedId === k.id,
-          tipHint: treeTip('crown'),
+          tipHint: treeTip('bio'),
           onClick: () => openBio(k.id),
         });
       });
@@ -6446,17 +6417,22 @@
           name: pDisplayName(p, true), fa: '',
           isMemorial: true, dotColor: '#8c7559',
           isHighlighted: state.highlightedId === m.id,
-          tipHint: treeTip('mem'),
+          tipHint: treeTip('bio'),
           onClick: () => openBio(m.id),
         });
       });
 
+      const rootSub = (key) => ({
+        bro: state.lang === 'fa' ? 'برادر' : (state.lang === 'fr' ? 'Frère' : 'Brother'),
+        afs: state.lang === 'fa' ? 'خاندان افسری' : 'Afsari',
+        mat: state.lang === 'fa' ? 'خویشاوند مادری' : (state.lang === 'fr' ? 'Famille maternelle' : 'Maternal kin'),
+      }[key]);
       const ROOTS = [
-        { id: 'mashhadi_ahmad', x: 232, y: 594, sub: T().halfBro, bloom: false },
-        { id: 'mashhadi_mahmoud', x: 416, y: 548, sub: T().broBloom, bloom: true },
-        { id: 'reza_khan', x: 416, y: 620, sub: T().broBloom, bloom: true },
-        { id: 'dabir_khaqan', x: 944, y: 548, sub: T().afsariBloom, bloom: true },
-        { id: 'rezaei_parents', x: 950, y: 620, sub: T().matBloom, bloom: true },
+        { id: 'mashhadi_ahmad', x: 232, y: 594, sub: T().halfBro },
+        { id: 'mashhadi_mahmoud', x: 416, y: 548, sub: rootSub('bro') },
+        { id: 'reza_khan', x: 416, y: 620, sub: rootSub('bro') },
+        { id: 'dabir_khaqan', x: 944, y: 548, sub: rootSub('afs') },
+        { id: 'rezaei_parents', x: 950, y: 620, sub: rootSub('mat') },
       ];
       ROOTS.forEach(r => {
         const p = PEOPLE[r.id];
@@ -6465,9 +6441,8 @@
           x: r.x, y: r.y, person: p,
           name: pDisplayName(p, true), fa: '', sub: r.sub,
           dotColor: '#7a5a32', isHighlighted: state.highlightedId === r.id,
-          tipHint: r.bloom ? treeTip('rootBloom') : treeTip('bio'),
-          onClick: () => r.bloom ? setTreeMode(r.id) : openBio(r.id),
-          onInfoClick: r.bloom ? () => openBio(r.id) : null,
+          tipHint: treeTip('bio'),
+          onClick: () => openBio(r.id),
         });
       });
 
@@ -7441,11 +7416,12 @@
 
       const bloomable = (BRANCHES_BY_LANG[state.lang] || BLOOM_BRANCHES).map(b => b.id).filter(x => x !== 'grand');
       if (bloomable.includes(p.id)) {
+        addChildBtn.className = 'ui-btn';
         const blBtn = document.createElement('button');
-        blBtn.className = 'ui-btn';
+        blBtn.className = 'ui-btn primary';
         blBtn.textContent = t.bloomBtn;
         blBtn.onclick = () => { closeBio(); setTab('tree'); setTreeMode(p.id); };
-        actRow.appendChild(blBtn);
+        actRow.insertBefore(blBtn, actRow.firstChild);
       }
       body.appendChild(actRow);
 
