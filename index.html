@@ -4520,6 +4520,407 @@
     html[data-theme="dark"] .modal-foot { background: #16263a; border-color: rgba(214, 161, 53, 0.28); }
     html[data-theme="dark"] .pdf-frame-box { border-color: rgba(214, 161, 53, 0.45); background: #1a2636; }
 
+    /* =========================================================================
+       V23: FLEX LOCK-SCREEN SHOW BUTTON, ZERO-BOX OPEN EDITORIAL LAYOUT &
+            LIVING PERSIAN GARDEN ANIMATIONS (GPU TRANSFORM + OPACITY ONLY)
+       ========================================================================= */
+
+    /* 1. Bulletproof Flex Lock-Screen Passcode Container (Show button never hides!) */
+    .lock-input-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background-color: #fffdf8;
+      border: 1px solid #c9ab72;
+      border-radius: 3px;
+      overflow: hidden;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .lock-input-wrap:focus-within {
+      background-color: #ffffff;
+      border-color: #17375b;
+      box-shadow: 0 0 0 2px rgba(23, 55, 91, 0.12);
+    }
+    #lock-pass {
+      flex: 1 1 auto;
+      width: 0;
+      min-width: 0;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 11px 12px !important;
+      min-height: 44px;
+      direction: ltr;
+      text-align: left;
+      font-family: var(--font-ui);
+      outline: none !important;
+    }
+    .lock-input-wrap .lock-eye {
+      position: static !important;
+      transform: none !important;
+      top: auto;
+      right: auto;
+      left: auto;
+      inset-inline-end: auto;
+      flex: 0 0 auto;
+      align-self: stretch;
+      padding: 0 14px;
+      margin: 0;
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(154, 108, 34, 0.24);
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lock-input-wrap .lock-eye:hover {
+      background: rgba(184, 134, 40, 0.10);
+    }
+    html[data-theme="dark"] .lock-input-wrap {
+      background-color: #162538;
+      border-color: rgba(214, 161, 53, 0.44);
+    }
+    html[data-theme="dark"] .lock-input-wrap:focus-within {
+      background-color: #1a2d44;
+      border-color: #e6b84c;
+      box-shadow: 0 0 0 2px rgba(230, 184, 76, 0.20);
+    }
+    html[data-theme="dark"] .lock-input-wrap .lock-eye {
+      border-left-color: rgba(214, 161, 53, 0.28);
+      color: #82cbd9;
+    }
+    html[data-theme="dark"] .lock-input-wrap .lock-eye:hover {
+      background: rgba(214, 161, 53, 0.14);
+    }
+
+    /* 2. Proper Side-Drawer Width & Unboxed Biography Drawer */
+    .bio-drawer {
+      width: min(100vw, 480px);
+      max-width: 480px !important;
+      height: 100%;
+    }
+    @media (max-width: 640px) {
+      .bio-drawer {
+        width: 100vw;
+        max-width: 100vw !important;
+      }
+    }
+    .rel-chip {
+      background: transparent !important;
+      border: none !important;
+      border-inline-start: none !important;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.22) !important;
+      border-radius: 0 !important;
+      padding: 10px 4px !important;
+      box-shadow: none !important;
+    }
+    .rel-chip:hover {
+      background: rgba(184, 134, 40, 0.08) !important;
+    }
+    .rel-chip.static:hover {
+      background: transparent !important;
+    }
+    .bio-tag {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .bio-tag:not(:last-child)::after {
+      content: " · ";
+      opacity: 0.6;
+      margin-inline: 3px;
+    }
+    .lineage-trail {
+      background: transparent !important;
+      border: none !important;
+      border-inline-start: none !important;
+      padding: 2px 0 !important;
+    }
+    .close-pill.full-foot {
+      width: auto !important;
+      align-self: center;
+      background: transparent !important;
+      border: none !important;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 8px 16px !important;
+      box-shadow: none !important;
+      color: var(--ink-soft);
+    }
+    .close-pill.full-foot:hover {
+      color: var(--ink);
+      background: transparent !important;
+    }
+
+    /* 3. Open Borderless Hairline Editorial Flow Across EVERY Page */
+    .nl-rail-pill, .branch-filter-pill {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      padding: 7px 6px !important;
+      margin-bottom: -1px;
+      color: var(--ink-soft);
+    }
+    .nl-rail-pill:hover, .branch-filter-pill:hover {
+      color: var(--ink);
+      border-bottom-color: rgba(154, 108, 34, 0.35) !important;
+    }
+    .nl-rail-pill.active, .branch-filter-pill.active {
+      background: transparent !important;
+      color: var(--pill-color, #17375b) !important;
+      border-bottom-color: var(--pill-color, #17375b) !important;
+    }
+    .nl-rail-pill.active .color-dot {
+      border-color: transparent;
+      background: var(--pill-color, #17375b) !important;
+    }
+    .nl-branch-card {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1.5px solid var(--br-color, #b88628) !important;
+      border-radius: 0 !important;
+      padding: 16px 2px 10px !important;
+      box-shadow: none !important;
+    }
+    .nl-branch-card:hover {
+      background: rgba(184, 134, 40, 0.05) !important;
+    }
+    .nl-chip, .nl-branch-count {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    .nl-chip:not(:last-child)::after {
+      content: " · ";
+      opacity: 0.55;
+      margin-inline: 3px;
+    }
+    .nl-person-card, .nl-person-card.gold-card {
+      background: transparent !important;
+      border: none !important;
+      border-inline-start: none !important;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.22) !important;
+      border-radius: 0 !important;
+      padding: 11px 6px !important;
+      box-shadow: none !important;
+    }
+    .nl-person-card.gold-card .nl-person-name::before {
+      content: "★ ";
+      color: #c98612;
+      font-size: 0.9em;
+    }
+    .nl-person-card:hover {
+      background: rgba(184, 134, 40, 0.07) !important;
+    }
+
+    .kin-card, .kin-card.gold-card {
+      background: transparent !important;
+      border: none !important;
+      border-inline-start: none !important;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.24) !important;
+      border-radius: 0 !important;
+      padding: 15px 4px !important;
+      box-shadow: none !important;
+    }
+    .kin-card:hover {
+      background: rgba(184, 134, 40, 0.06) !important;
+    }
+
+    .folio-page-sheet {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 8px 2px 24px !important;
+    }
+    .prose-body li {
+      background: transparent !important;
+      border-inline-start: 1.5px solid rgba(184, 134, 40, 0.45);
+      padding: 5px 12px;
+    }
+    .folio-num {
+      border: none !important;
+      background: transparent !important;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0 !important;
+      min-width: 24px;
+      padding: 0 5px;
+      color: var(--ink-soft);
+    }
+    .folio-num.active {
+      color: #17375b !important;
+      font-weight: 800;
+      border-bottom-color: #17375b !important;
+    }
+
+    .cross-item {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.24) !important;
+      border-radius: 0 !important;
+      padding: 12px 4px !important;
+      box-shadow: none !important;
+    }
+    .cross-item:hover {
+      background: rgba(184, 134, 40, 0.06) !important;
+    }
+    .era-badge {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      font-weight: 800;
+    }
+
+    .about-person-card {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1.5px solid var(--ab-color, #b88628) !important;
+      border-radius: 0 !important;
+      padding: 16px 4px 10px !important;
+      box-shadow: none !important;
+    }
+
+    .contrib-meta-box, .diff-list, .archivist-details, .bio-provenance {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid rgba(154, 108, 34, 0.24) !important;
+      border-radius: 0 !important;
+      padding: 9px 2px !important;
+    }
+    .symbol-card {
+      background: transparent !important;
+      border: none !important;
+      border-inline-start: none !important;
+      border-bottom: 1px solid rgba(154, 108, 34, 0.22) !important;
+      border-radius: 0 !important;
+      padding: 12px 2px !important;
+    }
+
+    /* Dark Mode Hairline & Hover Refinements for Unboxed Rows */
+    html[data-theme="dark"] .rel-chip,
+    html[data-theme="dark"] .nl-person-card,
+    html[data-theme="dark"] .kin-card,
+    html[data-theme="dark"] .cross-item,
+    html[data-theme="dark"] .symbol-card,
+    html[data-theme="dark"] .contrib-meta-box,
+    html[data-theme="dark"] .diff-list,
+    html[data-theme="dark"] .archivist-details,
+    html[data-theme="dark"] .bio-provenance {
+      border-color: rgba(214, 161, 53, 0.20) !important;
+    }
+    html[data-theme="dark"] .rel-chip:hover,
+    html[data-theme="dark"] .nl-branch-card:hover,
+    html[data-theme="dark"] .nl-person-card:hover,
+    html[data-theme="dark"] .kin-card:hover,
+    html[data-theme="dark"] .cross-item:hover {
+      background: rgba(214, 161, 53, 0.09) !important;
+    }
+    html[data-theme="dark"] .nl-rail-pill.active,
+    html[data-theme="dark"] .branch-filter-pill.active,
+    html[data-theme="dark"] .folio-num.active {
+      color: #ecc25e !important;
+      border-bottom-color: #ecc25e !important;
+    }
+    html[data-theme="dark"] .nl-rail-pill.active .color-dot {
+      background: #ecc25e !important;
+    }
+    html[data-theme="dark"] .close-pill.full-foot {
+      color: #c8b896;
+    }
+    html[data-theme="dark"] .close-pill.full-foot:hover {
+      color: #f4ead4;
+    }
+
+    /* 4. Living Persian Garden Tree Animations (GPU transform + opacity ONLY) */
+    .shamseh-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: shamsehSpin 54s linear infinite;
+    }
+    .bird-wing {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: wingFlap 0.65s ease-in-out infinite alternate;
+    }
+    .bird-a { animation: birdGlideA 21s linear -4s infinite; }
+    .bird-b { animation: birdGlideB 26s linear -13s infinite; }
+    .bird-c { animation: birdGlideC 19s linear -9s infinite; }
+    .petal-a { animation: petalFallA 13s linear infinite; }
+    .petal-b { animation: petalFallB 16s linear infinite; }
+    .petal-c { animation: petalFallC 19s linear infinite; }
+    .garden-sparkle { animation: sparkleRise 11s ease-in-out infinite; }
+
+    @keyframes shamsehSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes wingFlap {
+      from { transform: scaleY(1); }
+      to   { transform: scaleY(0.35); }
+    }
+    @keyframes birdGlideA {
+      0%   { transform: translate(-60px, 168px) scale(0.92); opacity: 0; }
+      8%   { opacity: 0.90; }
+      35%  { transform: translate(390px, 146px) scale(0.96); }
+      68%  { transform: translate(920px, 164px) scale(0.90); }
+      92%  { opacity: 0.88; }
+      100% { transform: translate(1410px, 134px) scale(0.86); opacity: 0; }
+    }
+    @keyframes birdGlideB {
+      0%   { transform: translate(1400px, 214px) scale(-0.82, 0.82); opacity: 0; }
+      10%  { opacity: 0.84; }
+      45%  { transform: translate(780px, 192px) scale(-0.88, 0.88); }
+      82%  { transform: translate(220px, 224px) scale(-0.80, 0.80); opacity: 0.82; }
+      100% { transform: translate(-70px, 198px) scale(-0.78, 0.78); opacity: 0; }
+    }
+    @keyframes birdGlideC {
+      0%   { transform: translate(-50px, 258px) scale(0.72); opacity: 0; }
+      10%  { opacity: 0.78; }
+      52%  { transform: translate(640px, 232px) scale(0.76); }
+      90%  { opacity: 0.74; }
+      100% { transform: translate(1390px, 254px) scale(0.70); opacity: 0; }
+    }
+    @keyframes petalFallA {
+      0%   { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
+      12%  { opacity: 0.82; }
+      38%  { transform: translate(34px, 165px) rotate(115deg); }
+      68%  { transform: translate(-22px, 340px) rotate(245deg); }
+      90%  { opacity: 0.72; }
+      100% { transform: translate(18px, 520px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes petalFallB {
+      0%   { transform: translate(0px, 0px) rotate(20deg); opacity: 0; }
+      14%  { opacity: 0.78; }
+      42%  { transform: translate(-38px, 180px) rotate(-110deg); }
+      72%  { transform: translate(26px, 355px) rotate(-250deg); }
+      90%  { opacity: 0.68; }
+      100% { transform: translate(-18px, 540px) rotate(-360deg); opacity: 0; }
+    }
+    @keyframes petalFallC {
+      0%   { transform: translate(0px, 0px) rotate(-15deg); opacity: 0; }
+      12%  { opacity: 0.74; }
+      50%  { transform: translate(28px, 230px) rotate(150deg); }
+      88%  { opacity: 0.65; }
+      100% { transform: translate(-26px, 510px) rotate(310deg); opacity: 0; }
+    }
+    @keyframes sparkleRise {
+      0%   { transform: translate(0px, 0px) scale(0.6); opacity: 0; }
+      22%  { opacity: 0.76; }
+      60%  { transform: translate(12px, -95px) scale(1.05); opacity: 0.58; }
+      100% { transform: translate(-8px, -190px) scale(0.5); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #layer-persian-life * { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -4658,6 +5059,9 @@
               <circle cx="0" cy="40" r="2.2" fill="#d8aa4b" />
               <circle cx="40" cy="40" r="2.2" fill="#d8aa4b" />
             </pattern>
+            <clipPath id="garden-arch-clip">
+              <rect x="52" y="52" width="1240" height="652" rx="4" />
+            </clipPath>
           </defs>
 
           <g id="viewport">
@@ -4674,6 +5078,58 @@
                 preserveAspectRatio="xMidYMid meet"
               />
               <rect id="bloom-veil" x="48" y="48" width="1248" height="660" fill="url(#bloom-wash)" opacity="0" pointer-events="none" />
+              <!-- Living Persian Garden: Rotating Shamseh Crown, Gliding Miniature Birds, Falling Petals & Golden Sparkles -->
+              <g id="layer-persian-life" clip-path="url(#garden-arch-clip)" pointer-events="none">
+                <!-- Slowly Rotating Golden Shamseh Sun Filigree -->
+                <g transform="translate(672, 134)" opacity="0.46">
+                  <g class="shamseh-spin">
+                    <polygon points="0,-40 7,-16 28,-28 16,-7 40,0 16,7 28,28 7,16 0,40 -7,16 -28,28 -16,7 -40,0 -16,-7 -28,-28 -7,-16" fill="none" stroke="#d4941a" stroke-width="1.3" />
+                    <polygon points="0,-28 8,-8 28,0 8,8 0,28 -8,8 -28,0 -8,-8" fill="#f5c95c" fill-opacity="0.16" stroke="#e2b046" stroke-width="1" />
+                    <circle r="10" fill="none" stroke="#257e92" stroke-width="1.2" />
+                    <circle r="3" fill="#dfa328" />
+                  </g>
+                </g>
+
+                <!-- 3 Gliding Persian Miniature Birds (bolbol & doves) -->
+                <g class="bird-a">
+                  <g class="bird-wing">
+                    <path d="M-12,0 Q-6,-9 0,-1 Q6,-9 12,0 Q6,-3 0,2 Q-6,-3 -12,0 Z" fill="#1e7b8f" stroke="#104957" stroke-width="0.6" />
+                  </g>
+                  <path d="M10,-1 Q15,-2 17,0 Q14,2 10,1 Z" fill="#d4941a" />
+                </g>
+                <g class="bird-b">
+                  <g class="bird-wing">
+                    <path d="M-11,0 Q-5,-8 0,-1 Q5,-8 11,0 Q5,-2.5 0,2 Q-5,-2.5 -11,0 Z" fill="#c98e24" stroke="#7a4e0c" stroke-width="0.6" />
+                  </g>
+                  <path d="M9,-1 Q13,-2 15,0 Q13,2 9,1 Z" fill="#a42b34" />
+                </g>
+                <g class="bird-c">
+                  <g class="bird-wing">
+                    <path d="M-10,0 Q-5,-7 0,-1 Q5,-7 10,0 Q5,-2 0,1.5 Q-5,-2 -10,0 Z" fill="#b43e48" stroke="#6e2026" stroke-width="0.55" />
+                  </g>
+                  <path d="M8,-0.8 Q12,-1.5 14,0 Q12,1.5 8,0.8 Z" fill="#e0ab3c" />
+                </g>
+
+                <!-- 10 Falling Pomegranate Blossom Petals & Golden/Olive Leaves -->
+                <path class="petal-a" style="animation-delay:-1.2s;animation-duration:13s" d="M260,120 C266,115 272,122 266,129 C260,126 256,122 260,120 Z" fill="#c4424b" />
+                <path class="petal-b" style="animation-delay:-5.8s;animation-duration:16s" d="M410,104 C417,98 424,106 416,113 C409,111 406,107 410,104 Z" fill="#d9a134" />
+                <path class="petal-c" style="animation-delay:-9.4s;animation-duration:18s" d="M510,118 C518,113 522,122 515,128 C508,125 506,120 510,118 Z" fill="#3a7a52" />
+                <path class="petal-a" style="animation-delay:-7.1s;animation-duration:15s" d="M620,106 C627,100 633,108 626,115 C619,112 616,108 620,106 Z" fill="#d86d73" />
+                <path class="petal-b" style="animation-delay:-2.9s;animation-duration:14s" d="M742,110 C749,105 755,112 748,119 C742,116 738,112 742,110 Z" fill="#e0ab3e" />
+                <path class="petal-c" style="animation-delay:-11.6s;animation-duration:19s" d="M848,122 C855,117 860,125 853,131 C847,128 844,124 848,122 Z" fill="#b93a43" />
+                <path class="petal-a" style="animation-delay:-3.7s;animation-duration:17s" d="M960,136 C967,131 973,138 966,145 C960,142 956,138 960,136 Z" fill="#46855c" />
+                <path class="petal-b" style="animation-delay:-10.2s;animation-duration:15s" d="M1065,168 C1072,162 1078,170 1071,177 C1065,174 1061,170 1065,168 Z" fill="#c98e24" />
+                <path class="petal-c" style="animation-delay:-6.4s;animation-duration:14s" d="M335,152 C342,147 348,154 341,161 C335,158 331,154 335,152 Z" fill="#e0888d" />
+                <path class="petal-a" style="animation-delay:-12.3s;animation-duration:18s" d="M905,156 C912,151 918,158 911,165 C905,162 901,158 905,156 Z" fill="#d9a134" />
+
+                <!-- 6 Gentle Rising Golden Mehr Garden Sparkles -->
+                <circle class="garden-sparkle" style="animation-delay:-1.5s;animation-duration:10s" cx="560" cy="610" r="2.6" fill="#f0c45c" />
+                <circle class="garden-sparkle" style="animation-delay:-4.2s;animation-duration:12s" cx="635" cy="540" r="2.2" fill="#ffd978" />
+                <circle class="garden-sparkle" style="animation-delay:-6.8s;animation-duration:11s" cx="710" cy="585" r="2.8" fill="#e6ae36" />
+                <circle class="garden-sparkle" style="animation-delay:-3.1s;animation-duration:13s" cx="485" cy="495" r="2.0" fill="#f5d484" />
+                <circle class="garden-sparkle" style="animation-delay:-8.4s;animation-duration:10.5s" cx="812" cy="470" r="2.4" fill="#f0c45c" />
+                <circle class="garden-sparkle" style="animation-delay:-5.5s;animation-duration:14s" cx="688" cy="400" r="2.1" fill="#ffd978" />
+              </g>
             </g>
             <g id="bloom-scroll-frame" class="hidden"></g>
             <g id="layer-vines"></g>
