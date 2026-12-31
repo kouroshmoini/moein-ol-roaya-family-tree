@@ -389,14 +389,13 @@
     }
 
     @keyframes ringPulse {
-      0% { opacity: 0.95; transform: scale(0.85); }
-      75% { opacity: 0.15; transform: scale(1.9); }
-      100% { opacity: 0; transform: scale(2.1); }
+      0% { opacity: 0.92; transform: scale(1.0); }
+      100% { opacity: 0.36; transform: scale(1.07); }
     }
     .search-ring {
       transform-box: fill-box;
       transform-origin: center;
-      animation: ringPulse 1.8s ease-out infinite;
+      animation: ringPulse 1.4s ease-in-out infinite alternate;
     }
 
     .tree-controls {
@@ -2406,21 +2405,39 @@
               <stop offset="52%" stop-color="#2fa4b8" stop-opacity="0.14" />
               <stop offset="100%" stop-color="#0b1624" stop-opacity="0" />
             </radialGradient>
+            <radialGradient id="scroll-parchment-grad" cx="50%" cy="46%" r="62%">
+              <stop offset="0%" stop-color="#fffdf7" />
+              <stop offset="68%" stop-color="#f7efdc" />
+              <stop offset="100%" stop-color="#efe0bf" />
+            </radialGradient>
+            <pattern id="scroll-tazhib-pat" width="40" height="40" patternUnits="userSpaceOnUse">
+              <rect width="40" height="40" fill="#193d64" />
+              <path d="M0,20 Q10,10 20,20 Q30,30 40,20 M0,20 Q10,30 20,20 Q30,10 40,20" fill="none" stroke="#d8aa4b" stroke-width="1.1" />
+              <path d="M20,0 Q10,10 20,20 Q30,30 20,40 M20,0 Q30,10 20,20 Q10,30 20,40" fill="none" stroke="#388fa1" stroke-width="0.95" />
+              <circle cx="20" cy="20" r="3.2" fill="#a42b34" stroke="#f2cf7e" stroke-width="0.9" />
+              <circle cx="0" cy="0" r="2.2" fill="#d8aa4b" />
+              <circle cx="40" cy="0" r="2.2" fill="#d8aa4b" />
+              <circle cx="0" cy="40" r="2.2" fill="#d8aa4b" />
+              <circle cx="40" cy="40" r="2.2" fill="#d8aa4b" />
+            </pattern>
           </defs>
 
           <g id="viewport">
-            <!-- Warm sunlit Persian garden canopy aura behind the gallery frame -->
-            <ellipse cx="672" cy="340" rx="790" ry="480" fill="url(#tree-sun-glow)" pointer-events="none" />
-            <!-- Crisp zero-lag double Persian gallery frame -->
-            <rect x="-16" y="-16" width="1376" height="788" rx="10" fill="#0d1d30" stroke="#c8922c" stroke-width="2" />
-            <rect x="-7" y="-7" width="1358" height="770" rx="6" fill="#10243b" stroke="#f0c464" stroke-width="1.8" />
-            <image
-              id="bg-painting"
-              href="assets/tree_retina_hd.jpg?v=10"
-              x="0" y="0" width="1344" height="756"
-              preserveAspectRatio="xMidYMid meet"
-            />
-            <rect id="bloom-veil" x="48" y="48" width="1248" height="660" fill="url(#bloom-wash)" opacity="0" pointer-events="none" />
+            <g id="grand-frame-group">
+              <!-- Warm sunlit Persian garden canopy aura behind the gallery frame -->
+              <ellipse cx="672" cy="340" rx="790" ry="480" fill="url(#tree-sun-glow)" pointer-events="none" />
+              <!-- Crisp zero-lag double Persian gallery frame -->
+              <rect x="-16" y="-16" width="1376" height="788" rx="10" fill="#0d1d30" stroke="#c8922c" stroke-width="2" />
+              <rect x="-7" y="-7" width="1358" height="770" rx="6" fill="#10243b" stroke="#f0c464" stroke-width="1.8" />
+              <image
+                id="bg-painting"
+                href="assets/tree_retina_hd.jpg?v=10"
+                x="0" y="0" width="1344" height="756"
+                preserveAspectRatio="xMidYMid meet"
+              />
+              <rect id="bloom-veil" x="48" y="48" width="1248" height="660" fill="url(#bloom-wash)" opacity="0" pointer-events="none" />
+            </g>
+            <g id="bloom-scroll-frame" class="hidden"></g>
             <g id="layer-vines"></g>
             <g id="layer-calligraphy"></g>
           </g>
@@ -3097,11 +3114,14 @@
       g.appendChild(bgRect);
 
       const textGroup = svgEl('g');
+      const isFaMode = state.lang === 'fa';
       const tEn = svgEl('text', {
         class: 'ink-en',
         x: 0, y: 0, 'text-anchor': 'middle',
+        direction: isFaMode ? 'rtl' : 'ltr',
+        'unicode-bidi': 'plaintext',
         fill: isGold ? '#633603' : (isMemorial ? '#57412b' : '#201106'),
-        'font-family': 'Baskerville, "Hoefler Text", "Palatino Linotype", Georgia, serif',
+        'font-family': isFaMode ? '"SF Arabic", "Geeza Pro", Tahoma, sans-serif' : 'Baskerville, "Hoefler Text", "Palatino Linotype", Georgia, serif',
         'font-size': isHero ? 15.5 : (isGold ? 13.8 : 13),
         'font-weight': 700,
         'font-style': isMemorial ? 'italic' : 'normal',
@@ -3113,6 +3133,7 @@
       if (fa) {
         const tFa = svgEl('text', {
           x: 0, y: curY, 'text-anchor': 'middle',
+          direction: 'rtl', 'unicode-bidi': 'plaintext',
           fill: isGold ? '#854e07' : '#193d64',
           'font-family': '"SF Arabic", "Geeza Pro", Tahoma, sans-serif',
           'font-size': isHero ? 14 : 12.2,
@@ -3126,8 +3147,10 @@
       if (sub) {
         const tSub = svgEl('text', {
           x: 0, y: curY, 'text-anchor': 'middle',
+          direction: isFaMode ? 'rtl' : 'ltr',
+          'unicode-bidi': 'plaintext',
           fill: isGold ? '#7d4c09' : '#6b4e2b',
-          'font-family': '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          'font-family': isFaMode ? '"SF Arabic", "Geeza Pro", Tahoma, sans-serif' : '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           'font-size': 11,
           'font-weight': 500,
         });
@@ -3194,9 +3217,9 @@
           if (isHighlighted) {
             g.insertBefore(svgEl('rect', {
               class: 'search-ring',
-              x: (rx - 4).toFixed(1), y: (ry - 4).toFixed(1),
-              width: (rw + 8).toFixed(1), height: (rh + 8).toFixed(1), rx: 13,
-              fill: 'none', stroke: '#c98816', 'stroke-width': 2.5,
+              x: (rx - 3).toFixed(1), y: (ry - 3).toFixed(1),
+              width: (rw + 6).toFixed(1), height: (rh + 6).toFixed(1), rx: 11,
+              fill: 'none', stroke: '#d4941a', 'stroke-width': 2.6,
             }), bgRect);
           }
         }
@@ -3229,6 +3252,10 @@
     }
 
     function renderGrandCanopy() {
+      document.getElementById('grand-frame-group').classList.remove('hidden');
+      const _bsf = document.getElementById('bloom-scroll-frame');
+      _bsf.classList.add('hidden');
+      _bsf.innerHTML = '';
       document.getElementById('bloom-veil').setAttribute('opacity', '0');
       const vines = document.getElementById('layer-vines');
       const cal = document.getElementById('layer-calligraphy');
@@ -3373,8 +3400,8 @@
       let maxDepth = 0;
       (function findMax(n) { if (n.depth > maxDepth) maxDepth = n.depth; n.children.forEach(findMax); })(tree);
       const leafCount = (function cnt(n) { return n.children.length ? n.children.reduce((a, c) => a + cnt(c), 0) : 1; })(tree);
-      const slotW = leafCount > 14 ? 132 : (leafCount > 9 ? 152 : 178);
-      const gap = leafCount > 14 ? 16 : 24;
+      const slotW = leafCount > 14 ? 142 : (leafCount > 9 ? 156 : 172);
+      const gap = leafCount > 14 ? 18 : 24;
 
       function measure(n) {
         if (!n.children.length) { n.w = slotW; return n.w; }
@@ -3442,7 +3469,96 @@
         });
       });
 
-      return flat;
+      // Compute true bounding box of all nodes so NOTHING ever spills beyond the borders!
+      let bMinX = Infinity, bMaxX = -Infinity, bMinY = Infinity, bMaxY = -Infinity;
+      flat.forEach(n => {
+        bMinX = Math.min(bMinX, n.x - 108);
+        bMaxX = Math.max(bMaxX, n.x + 108);
+        bMinY = Math.min(bMinY, n.y - 52);
+        bMaxY = Math.max(bMaxY, n.y + 58);
+      });
+      const grandGroup = document.getElementById('grand-frame-group');
+      const scrollFrame = document.getElementById('bloom-scroll-frame');
+      scrollFrame.innerHTML = '';
+
+      const fitsInsidePainting = bMinX >= 118 && bMaxX <= 1226 && bMinY >= 118 && bMaxY <= 645;
+      if (fitsInsidePainting) {
+        grandGroup.classList.remove('hidden');
+        scrollFrame.classList.add('hidden');
+        return { nodes: flat, bounds: { minX: -16, maxX: 1360, minY: -16, maxY: 772 } };
+      }
+
+      // Expanded Illuminated Persian Tazhib Scroll Frame — holds every wide branch cleanly inside borders!
+      grandGroup.classList.add('hidden');
+      scrollFrame.classList.remove('hidden');
+
+      const padX = 72, padTop = 76, padBot = 68;
+      let fx = bMinX - padX;
+      let fy = bMinY - padTop;
+      let fw = (bMaxX - bMinX) + padX * 2;
+      let fh = Math.max(756, (bMaxY - bMinY) + padTop + padBot);
+      const midY = (bMinY + bMaxY) / 2;
+      if (fh > (bMaxY - bMinY) + padTop + padBot) fy = midY - fh / 2;
+
+      const bw = 18; // crisp vector tazhib border width
+      const ix = fx + bw, iy = fy + bw, iw = fw - bw * 2, ih = fh - bw * 2;
+
+      // Clip path so subtle background watermark never bleeds outside the frame
+      const cp = svgEl('clipPath', { id: 'bloom-clip-rect' });
+      cp.appendChild(svgEl('rect', { x: ix, y: iy, width: iw, height: ih, rx: 4 }));
+      scrollFrame.appendChild(cp);
+
+      // Outer antique-gold double border + repeating royal lapis tazhib band
+      scrollFrame.appendChild(svgEl('rect', {
+        x: fx - 10, y: fy - 10, width: fw + 20, height: fh + 20, rx: 10,
+        fill: '#0d1d30', stroke: '#c8922c', 'stroke-width': 2.2,
+      }));
+      scrollFrame.appendChild(svgEl('rect', {
+        x: fx, y: fy, width: fw, height: fh, rx: 6,
+        fill: 'url(#scroll-tazhib-pat)', stroke: '#f0c464', 'stroke-width': 2,
+      }));
+      // Luminous archival parchment interior
+      scrollFrame.appendChild(svgEl('rect', {
+        x: ix, y: iy, width: iw, height: ih, rx: 4,
+        fill: 'url(#scroll-parchment-grad)', stroke: '#d4a13c', 'stroke-width': 1.6,
+      }));
+      // Subtle centered tree painting watermark clipped cleanly inside the parchment
+      const wmW = Math.min(iw - 40, Math.round(ih * (1344 / 756) * 0.92));
+      const wmH = Math.round(wmW * (756 / 1344));
+      const wm = svgEl('image', {
+        href: 'assets/tree_retina_hd.jpg?v=10',
+        x: (ix + (iw - wmW) / 2).toFixed(1),
+        y: (iy + (ih - wmH) / 2).toFixed(1),
+        width: wmW.toFixed(1),
+        height: wmH.toFixed(1),
+        opacity: '0.16',
+        'clip-path': 'url(#bloom-clip-rect)',
+        preserveAspectRatio: 'xMidYMid meet',
+        'pointer-events': 'none',
+      });
+      scrollFrame.appendChild(wm);
+
+      // Subtle inner gold hairline
+      scrollFrame.appendChild(svgEl('rect', {
+        x: ix + 8, y: iy + 8, width: iw - 16, height: ih - 16, rx: 4,
+        fill: 'none', stroke: '#c99634', 'stroke-width': 1.1, 'stroke-opacity': 0.55,
+      }));
+
+      // Four crisp Persian corner medallions tucked cleanly inside the scroll corners
+      const corners = [
+        { x: ix, y: iy, sx: 1, sy: 1 },
+        { x: ix + iw, y: iy, sx: -1, sy: 1 },
+        { x: ix, y: iy + ih, sx: 1, sy: -1 },
+        { x: ix + iw, y: iy + ih, sx: -1, sy: -1 },
+      ];
+      corners.forEach(c => {
+        const cg = svgEl('g', { transform: `translate(${c.x.toFixed(1)}, ${c.y.toFixed(1)}) scale(${c.sx}, ${c.sy})`, 'pointer-events': 'none' });
+        cg.appendChild(svgEl('path', { d: 'M0,0 L46,0 Q23,10 10,23 Q4,34 0,46 Z', fill: '#193d64', stroke: '#e2b14a', 'stroke-width': 1.4 }));
+        cg.appendChild(svgEl('circle', { cx: 10, cy: 10, r: 3.4, fill: '#a42b34', stroke: '#f5d98e', 'stroke-width': 0.9 }));
+        scrollFrame.appendChild(cg);
+      });
+
+      return { nodes: flat, bounds: { minX: fx - 14, maxX: fx + fw + 14, minY: fy - 14, maxY: fy + fh + 14 } };
     }
 
     let lastBloomNodes = null;
@@ -3466,12 +3582,15 @@
         if (zp) zp.textContent = `${Math.round(k * 100)}%`;
       });
     }
-    function fitTree(nodes = null) {
+    function fitTree(fitArg = null) {
       const st = document.getElementById('view-tree');
       const W = st.clientWidth || 1000, H = st.clientHeight || 600;
-      let minX = 0, maxX = 1344, minY = 0, maxY = 756;
-      if (nodes && nodes.length) {
-        nodes.forEach(n => {
+      let minX = -16, maxX = 1360, minY = -16, maxY = 772;
+      const hasBloom = !!(fitArg && (fitArg.bounds || (Array.isArray(fitArg) && fitArg.length)));
+      if (fitArg && fitArg.bounds) {
+        ({ minX, maxX, minY, maxY } = fitArg.bounds);
+      } else if (Array.isArray(fitArg) && fitArg.length) {
+        fitArg.forEach(n => {
           minX = Math.min(minX, n.x - 110);
           maxX = Math.max(maxX, n.x + 110);
           minY = Math.min(minY, n.y - 55);
@@ -3480,7 +3599,7 @@
       }
       const bw = maxX - minX, bh = maxY - minY;
       const isMobile = W < 640;
-      const padTop = isMobile ? (nodes ? 96 : 56) : 54;
+      const padTop = isMobile ? (hasBloom ? 96 : 56) : 54;
       const padBot = isMobile ? 64 : 68;
       const availW = Math.max(220, W - (isMobile ? 12 : 24));
       const availH = Math.max(220, H - padTop - padBot);
