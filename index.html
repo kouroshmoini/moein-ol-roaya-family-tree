@@ -280,7 +280,7 @@
       position: absolute;
       width: 124px;
       height: 114px;
-      background-image: url("assets/sprig_clean.jpg");
+      background-image: url("assets/sprig_clean.jpg?v=2");
       background-size: contain;
       background-repeat: no-repeat;
       mix-blend-mode: multiply;
@@ -6784,7 +6784,7 @@
       const wmW = Math.min(iw - 40, Math.round(ih * (1344 / 756) * 0.92));
       const wmH = Math.round(wmW * (756 / 1344));
       const wm = svgEl('image', {
-        href: 'assets/tree_retina_hd.jpg?v=10',
+        href: 'assets/tree_retina_hd.jpg?v=11',
         x: (ix + (iw - wmW) / 2).toFixed(1),
         y: (iy + (ih - wmH) / 2).toFixed(1),
         width: wmW.toFixed(1),
@@ -9193,37 +9193,37 @@
       const reducedMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
       if (reducedMQ && reducedMQ.matches) return;
 
-      // Exact measured Nano Banana sprite atlas metadata
+      // Exact measured FULL 1.0x native-resolution Nano Banana sprite atlas metadata
       const BIRD_FRAMES = [
-        { x: 6,   y: 6,   w: 132, h: 131, bodyX: 89.9,  bodyY: 82.3, talonsX: 67.2, talonsY: 115.0 }, // 0: full upstroke
-        { x: 150, y: 6,   w: 156, h: 90,  bodyX: 94.5,  bodyY: 63.7, talonsX: 68.9, talonsY: 84.0  }, // 1: soaring glide
-        { x: 318, y: 6,   w: 157, h: 105, bodyX: 95.5,  bodyY: 23.1, talonsX: 95.0, talonsY: 98.0  }, // 2: full downstroke
-        { x: 487, y: 6,   w: 129, h: 142, bodyX: 88.7,  bodyY: 73.9, talonsX: 87.2, talonsY: 134.0 }, // 3: landing/takeoff flare
-        { x: 6,   y: 160, w: 126, h: 107, bodyX: 83.7,  bodyY: 23.1, talonsX: 82.2, talonsY: 99.0  }, // 4: calm perched
-        { x: 150, y: 160, w: 123, h: 109, bodyX: 79.2,  bodyY: 22.3, talonsX: 81.2, talonsY: 104.0 }, // 5: perched singing
-        { x: 318, y: 160, w: 141, h: 89,  bodyX: 101.5, bodyY: 27.0, talonsX: 85.7, talonsY: 84.0  }, // 6: perched curious/sipping
-        { x: 487, y: 160, w: 137, h: 94,  bodyX: 93.7,  bodyY: 23.6, talonsX: 80.9, talonsY: 89.0  }  // 7: perched tail-flick
+        { x: 6,   y: 6,   w: 276, h: 272, bodyX: 188.6, bodyY: 171.6, talonsX: 141.8, talonsY: 239.0 }, // 0: full upstroke
+        { x: 294, y: 6,   w: 325, h: 188, bodyX: 197.4, bodyY: 133.6, talonsX: 141.3, talonsY: 177.0 }, // 1: soaring glide
+        { x: 631, y: 6,   w: 327, h: 218, bodyX: 199.3, bodyY: 48.1,  talonsX: 230.0, talonsY: 209.0 }, // 2: full downstroke
+        { x: 970, y: 6,   w: 268, h: 295, bodyX: 185.0, bodyY: 154.5, talonsX: 106.0, talonsY: 285.0 }, // 3: landing/takeoff flare
+        { x: 6,   y: 313, w: 263, h: 222, bodyX: 175.2, bodyY: 48.3,  talonsX: 173.4, talonsY: 207.0 }, // 4: calm perched
+        { x: 294, y: 313, w: 256, h: 227, bodyX: 165.0, bodyY: 47.2,  talonsX: 170.5, talonsY: 218.0 }, // 5: perched singing
+        { x: 631, y: 313, w: 293, h: 186, bodyX: 211.9, bodyY: 56.3,  talonsX: 179.0, talonsY: 177.0 }, // 6: perched curious/sipping
+        { x: 970, y: 313, w: 286, h: 195, bodyX: 195.9, bodyY: 49.0,  talonsX: 170.1, talonsY: 186.0 }  // 7: perched tail-flick
       ];
 
       const BOTAN_FRAMES = [
         // 0..4: 5 Pomegranate Regrowth Stages (top stem pivot -> hanging downward)
-        { x: 6,   y: 6,   w: 54, h: 84,  stemX: 31.4, stemY: 1.9, cx: 26.7, cy: 46.6 }, // 0: tender sprout bud
-        { x: 97,  y: 6,   w: 77, h: 92,  stemX: 42.0, stemY: 1.9, cx: 38.1, cy: 55.2 }, // 1: pomegranate blossom
-        { x: 195, y: 6,   w: 50, h: 98,  stemX: 27.9, stemY: 1.9, cx: 24.5, cy: 54.1 }, // 2: young olive-blush calyx
-        { x: 285, y: 6,   w: 71, h: 106, stemX: 39.3, stemY: 1.9, cx: 35.2, cy: 55.3 }, // 3: ripening coral fruit
-        { x: 370, y: 6,   w: 80, h: 113, stemX: 44.5, stemY: 1.9, cx: 40.0, cy: 59.3 }, // 4: full ripe ruby pomegranate
+        { x: 6,   y: 6,   w: 113, h: 175, stemX: 65.4,  stemY: 4.0, cx: 55.7, cy: 97.1  }, // 0: tender sprout bud
+        { x: 183, y: 6,   w: 160, h: 192, stemX: 87.6,  stemY: 4.0, cx: 79.3, cy: 115.1 }, // 1: pomegranate blossom
+        { x: 375, y: 6,   w: 105, h: 204, stemX: 58.1,  stemY: 4.0, cx: 51.0, cy: 112.7 }, // 2: young olive-blush calyx
+        { x: 550, y: 6,   w: 148, h: 221, stemX: 81.8,  stemY: 4.0, cx: 73.4, cy: 115.3 }, // 3: ripening coral fruit
+        { x: 714, y: 6,   w: 167, h: 235, stemX: 92.7,  stemY: 4.0, cx: 83.4, cy: 123.5 }, // 4: full ripe ruby pomegranate
         // 5..9: 5 Matching Painted Canopy Leaves
-        { x: 6,   y: 131, w: 79, h: 87,  cx: 37.4, cy: 36.8 },
-        { x: 97,  y: 131, w: 86, h: 82,  cx: 34.2, cy: 33.2 },
-        { x: 195, y: 131, w: 78, h: 83,  cx: 36.1, cy: 34.8 },
-        { x: 285, y: 131, w: 73, h: 82,  cx: 35.8, cy: 36.8 },
-        { x: 370, y: 131, w: 54, h: 67,  cx: 26.5, cy: 31.1 },
+        { x: 6,   y: 253, w: 165, h: 181, cx: 78.0, cy: 76.7 },
+        { x: 183, y: 253, w: 180, h: 171, cx: 71.2, cy: 69.1 },
+        { x: 375, y: 253, w: 163, h: 173, cx: 75.2, cy: 72.6 },
+        { x: 550, y: 253, w: 152, h: 170, cx: 74.5, cy: 76.6 },
+        { x: 714, y: 253, w: 112, h: 140, cx: 55.2, cy: 64.8 },
         // 10..14: 5 Matching Blossom Petals & Miniature Yellow Flower
-        { x: 6,   y: 230, w: 52, h: 55,  cx: 25.5, cy: 27.0 },
-        { x: 97,  y: 230, w: 57, h: 51,  cx: 29.8, cy: 27.8 },
-        { x: 195, y: 230, w: 55, h: 52,  cx: 27.8, cy: 25.8 },
-        { x: 285, y: 230, w: 60, h: 57,  cx: 29.8, cy: 29.5 },
-        { x: 370, y: 230, w: 55, h: 52,  cx: 27.6, cy: 26.5 }
+        { x: 6,   y: 446, w: 109, h: 115, cx: 53.2, cy: 56.2 },
+        { x: 183, y: 446, w: 118, h: 106, cx: 62.1, cy: 57.9 },
+        { x: 375, y: 446, w: 114, h: 108, cx: 57.9, cy: 53.7 },
+        { x: 550, y: 446, w: 124, h: 119, cx: 62.0, cy: 61.5 },
+        { x: 714, y: 446, w: 114, h: 109, cx: 57.6, cy: 55.3 }
       ];
 
       // 14 Active Pomegranate Slots mapped to exact healed twigs on tree_living_base.jpg
@@ -9255,14 +9255,14 @@
 
       // Authentic bird perches: left & right signature twigs, upper crown twigs, outer boughs & octagonal fountain stone rim
       const BIRD_PERCHES = [
-        { id: 'left_main',    x: 219,  y: 331, dir:  1, scale: 0.49, isFountain: false },
-        { id: 'right_main',   x: 1125, y: 331, dir: -1, scale: 0.49, isFountain: false },
-        { id: 'left_crown',   x: 454,  y: 196, dir:  1, scale: 0.44, isFountain: false },
-        { id: 'right_crown',  x: 890,  y: 196, dir: -1, scale: 0.44, isFountain: false },
-        { id: 'left_lower',   x: 164,  y: 416, dir:  1, scale: 0.47, isFountain: false },
-        { id: 'right_lower',  x: 1180, y: 416, dir: -1, scale: 0.47, isFountain: false },
-        { id: 'fountain_l',   x: 598,  y: 668, dir:  1, scale: 0.45, isFountain: true, waterX: 614, waterY: 672 },
-        { id: 'fountain_r',   x: 746,  y: 668, dir: -1, scale: 0.45, isFountain: true, waterX: 730, waterY: 672 }
+        { id: 'left_main',    x: 219,  y: 331, dir:  1, scale: 0.235, isFountain: false },
+        { id: 'right_main',   x: 1125, y: 331, dir: -1, scale: 0.235, isFountain: false },
+        { id: 'left_crown',   x: 454,  y: 196, dir:  1, scale: 0.211, isFountain: false },
+        { id: 'right_crown',  x: 890,  y: 196, dir: -1, scale: 0.211, isFountain: false },
+        { id: 'left_lower',   x: 164,  y: 416, dir:  1, scale: 0.226, isFountain: false },
+        { id: 'right_lower',  x: 1180, y: 416, dir: -1, scale: 0.226, isFountain: false },
+        { id: 'fountain_l',   x: 598,  y: 668, dir:  1, scale: 0.216, isFountain: true, waterX: 614, waterY: 672 },
+        { id: 'fountain_r',   x: 746,  y: 668, dir: -1, scale: 0.216, isFountain: true, waterX: 730, waterY: 672 }
       ];
 
       // Exact inner octagonal water polygon of the turquoise courtyard fountain (howz)
@@ -9295,9 +9295,9 @@
       imgBase.onload = onAssetLoad;
       imgBirds.onload = onAssetLoad;
       imgBotan.onload = onAssetLoad;
-      imgBase.src = 'assets/tree_living_base.jpg?v=1';
-      imgBirds.src = 'assets/nano_birds_atlas.png?v=1';
-      imgBotan.src = 'assets/nano_botanical_atlas.png?v=1';
+      imgBase.src = 'assets/tree_living_base.jpg?v=2';
+      imgBirds.src = 'assets/nano_birds_atlas.png?v=2';
+      imgBotan.src = 'assets/nano_botanical_atlas.png?v=2';
 
       let cssW = 0, cssH = 0, dpr = 1;
       function resizeCanvas() {
@@ -9305,7 +9305,7 @@
         if (!host) return;
         const w = host.clientWidth || 0;
         const h = host.clientHeight || 0;
-        const nextDpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const nextDpr = Math.min(window.devicePixelRatio || 1, 3.0);
         if (w && h && (w !== cssW || h !== cssH || nextDpr !== dpr)) {
           cssW = w;
           cssH = h;
@@ -9526,8 +9526,8 @@
           ? (10 + Math.floor(Math.random() * 5))
           : (5 + Math.floor(Math.random() * 5));
         const scale = isPetal
-          ? (0.19 + Math.random() * 0.07)
-          : (0.24 + Math.random() * 0.08);
+          ? (0.091 + Math.random() * 0.034)
+          : (0.115 + Math.random() * 0.038);
         fallingFoliage.push({
           x: sx,
           y: sy,
@@ -9599,7 +9599,7 @@
             if (!s.petalShedDone && s.growth >= 0.37) {
               s.petalShedDone = true;
               // Shed 2 delicate pomegranate blossom petals as flower becomes young fruit!
-              const flowerDist = 36 * s.baseScale;
+              const flowerDist = 75 * s.baseScale;
               const fx = s.twigX - Math.sin(s.baseAngle) * flowerDist;
               const fy = s.twigY + Math.cos(s.baseAngle) * flowerDist;
               spawnFoliage(fx - 3, fy, true);
@@ -9621,7 +9621,7 @@
             f.restTimer += dt;
             // Slight settle roll deceleration
             f.x += f.vx * dt;
-            f.angle += (f.vx / Math.max(8, 36 * f.scale)) * dt;
+            f.angle += (f.vx / Math.max(8, 75 * f.scale)) * dt;
             f.vx *= Math.pow(0.08, dt);
             if (f.restTimer > 3.6) {
               f.alpha -= dt * 0.62;
@@ -9632,7 +9632,7 @@
             f.x += f.vx * dt;
             f.y += f.vy * dt;
             f.angle += f.vAngle * dt;
-            const rFruit = 48 * f.scale;
+            const rFruit = 100 * f.scale;
             const gY = groundYAt(f.x) - rFruit * 0.92;
             if (f.y >= gY) {
               f.y = gY;
@@ -9753,10 +9753,10 @@
       let visitorCooldown = 8.5;
 
       function talonsToBodyOffset(scale, dir) {
-        // In Frame 4 (calm perched), talons=(82.2, 99.0), body=(83.7, 23.1) -> delta = (+1.5, -75.9)
+        // In full 1x Frame 4 (calm perched), talons=(173.4, 207.0), body=(175.2, 48.3) -> delta = (+1.8, -158.7)
         return {
-          dx: dir * 1.5 * scale,
-          dy: -75.9 * scale
+          dx: dir * 1.8 * scale,
+          dy: -158.7 * scale
         };
       }
 
@@ -9935,7 +9935,7 @@
               t: 0,
               dur: 7.4 + Math.random() * 1.8,
               flapPhase: Math.random() * 3,
-              scale: 0.40,
+              scale: 0.192,
               pose: 1,
               alpha: 0
             };
@@ -10268,7 +10268,7 @@
         for (let i = 0; i < fallingFruits.length; i++) {
           const f = fallingFruits[i];
           const gY = groundYAt(f.x);
-          const rFruit = 48 * f.scale;
+          const rFruit = 100 * f.scale;
           const heightAbove = Math.max(0, (gY - rFruit * 0.92) - f.y);
           if (heightAbove < 140) {
             const shFactor = 1.0 - heightAbove / 140;
