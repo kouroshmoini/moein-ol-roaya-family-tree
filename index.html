@@ -2904,7 +2904,6 @@
 
       document.title = TITLE_META.docTitle;
       document.getElementById('brand-en').textContent = TITLE_META.enTitle;
-      document.getElementById('brand-fa').textContent = TITLE_META.faShort;
       document.getElementById('tr-page-heading').textContent = TITLE_META.trHeading;
       document.getElementById('ch-page-heading').textContent = TITLE_META.chHeading;
 
@@ -2938,18 +2937,20 @@
       errEl.textContent = '';
       btn.disabled = true;
       btn.textContent = 'Unlocking…';
+      let data;
       try {
-        const data = await decryptArchive(pass);
-        activePasscode = pass;
-        if (document.getElementById('lock-remember').checked) {
-          try { localStorage.setItem(PASS_STORE_KEY, pass); } catch (_) {}
-        }
-        bootUnlocked(data);
+        data = await decryptArchive(pass);
       } catch (err) {
         errEl.textContent = 'Incorrect passcode. Please try again.';
         btn.disabled = false;
         btn.textContent = 'Unlock Family Tree';
+        return;
       }
+      activePasscode = pass;
+      if (document.getElementById('lock-remember').checked) {
+        try { localStorage.setItem(PASS_STORE_KEY, pass); } catch (_) {}
+      }
+      bootUnlocked(data);
     });
 
     
