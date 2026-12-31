@@ -4069,6 +4069,22 @@
       min-width: 0;
     }
 
+    /* V21: English/LTR Passcode Input inside Farsi RTL Lock Screen */
+    #lock-pass {
+      direction: ltr;
+      text-align: left;
+      padding: 12px 72px 12px 14px;
+      font-family: var(--font-ui);
+    }
+    #lock-pass::placeholder {
+      font-family: var(--font-fa), var(--font-ui);
+    }
+    .lock-input-wrap .lock-eye {
+      left: auto;
+      right: 10px;
+      inset-inline-end: auto;
+    }
+
   </style>
 </head>
 <body>
@@ -4097,8 +4113,8 @@
           تمامی نام‌ها، شجره‌نامه و صفحات دست‌نوشته با رمزگذاری امن محافظت می‌شوند. برای مشاهده، رمز عبور خانوادگی را وارد کنید.
         </p>
         <form id="lock-form" style="width:100%;display:flex;flex-direction:column;gap:10px">
-          <div class="lock-input-wrap">
-            <input id="lock-pass" class="lock-input" dir="auto" type="password" autocomplete="current-password" placeholder="رمز عبور خانوادگی…" required />
+          <div class="lock-input-wrap" dir="ltr" style="direction:ltr">
+            <input id="lock-pass" class="lock-input" lang="en" dir="ltr" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" type="password" autocomplete="current-password" placeholder="رمز عبور (با حروف انگلیسی)…" required />
             <button type="button" id="lock-eye" class="lock-eye">نمایش</button>
           </div>
           <label style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--ink-soft);cursor:pointer">
@@ -5275,70 +5291,112 @@
       g.appendChild(textGroup);
       parentG.appendChild(g);
 
-      // Exact sub-pixel bounding-box measurement so every label is symmetrically centered!
-      let padX = 12, padY = 6;
-      try {
-        const bb = textGroup.getBBox();
-        if (bb && bb.width > 0) {
-          const rx = bb.x - padX;
-          const ry = bb.y - padY;
-          const rw = bb.width + padX * 2;
-          const rh = bb.height + padY * 2;
-          const earSz = isMemorial ? 0 : (isHero ? 7.2 : 5.2);
-          bgRect.setAttribute('d', katibehPath(rx, ry, rw, rh, earSz));
-          shadowRect.setAttribute('d', katibehPath(rx + 1.5, ry + 2.8, rw, rh, earSz));
-
-          // Refined Persian Shamseh pin (Patriarch) or crisp jewel dot
-          if (isHero) {
-            const pts = [];
-            for (let i = 0; i < 16; i++) {
-              const a = (i * Math.PI) / 8;
-              const r = i % 2 === 0 ? 11.5 : 6.4;
-              pts.push(`${(Math.cos(a) * r).toFixed(1)},${(ry + Math.sin(a) * r).toFixed(1)}`);
-            }
-            g.appendChild(svgEl('polygon', {
-              class: 'seed-dot', points: pts.join(' '),
-              fill: '#dfa328', stroke: '#6c440a', 'stroke-width': 0.95,
-            }));
-            g.appendChild(svgEl('circle', { cx: 0, cy: ry, r: 4.0, fill: '#193d64', stroke: '#fae19c', 'stroke-width': 0.9 }));
-            g.appendChild(svgEl('circle', { cx: 0, cy: ry, r: 1.5, fill: '#fdf9ef' }));
-          } else if (!isMemorial) {
-            g.appendChild(svgEl('circle', {
-              class: 'seed-dot', cx: 0, cy: ry, r: isGold ? 4.2 : 3.6,
-              fill: isGold ? '#d4941a' : accentStroke,
-              stroke: '#fffdf8', 'stroke-width': 1.3,
-            }));
-          } else {
-            g.appendChild(svgEl('circle', {
-              class: 'seed-dot', cx: 0, cy: ry, r: 3.5,
-              fill: '#8c7559', stroke: '#fffdf8', 'stroke-width': 1.2,
-            }));
+      // Exact per-line measurement (handles Safari/WebKit RTL getBBox shifts & hidden SVG gracefully!)
+      let maxLineW = 0;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      const textEls = Array.from(textGroup.querySelectorAll('text'));
+      textEls.forEach(el => {
+        let lw = 0;
+        try {
+          if (typeof el.getComputedTextLength === 'function') {
+            lw = Math.max(lw, el.getComputedTextLength() || 0);
           }
-
-          // Neat corner (i) info badge for bloomable boughs
-          if (onInfoClick) {
-            const ig = svgEl('g', { transform: `translate(${(rx + rw - 3).toFixed(1)}, ${(ry + 3).toFixed(1)})` });
-            ig.appendChild(svgEl('circle', { r: 7.5, fill: '#fdf9ef', stroke: '#b88628', 'stroke-width': 1 }));
-            const it = svgEl('text', {
-              x: 0, y: 3.5, 'text-anchor': 'middle', fill: '#193d64',
-              'font-family': 'Georgia, serif', 'font-size': 10.5, 'font-weight': 700, 'font-style': 'italic',
-            });
-            it.textContent = 'i';
-            ig.appendChild(it);
-            ig.addEventListener('click', (e) => { e.stopPropagation(); hideTip(); onInfoClick(); });
-            g.appendChild(ig);
+        } catch (e) {}
+        try {
+          const lbb = el.getBBox();
+          if (lbb && lbb.width > 0) {
+            lw = Math.max(lw, lbb.width);
+            minY = Math.min(minY, lbb.y);
+            maxY = Math.max(maxY, lbb.y + lbb.height);
           }
+        } catch (e) {}
+        maxLineW = Math.max(maxLineW, lw);
+      });
 
-          if (isHighlighted) {
-            g.insertBefore(svgEl('rect', {
-              class: 'search-ring',
-              x: (rx - 3).toFixed(1), y: (ry - 3).toFixed(1),
-              width: (rw + 6).toFixed(1), height: (rh + 6).toFixed(1), rx: 11,
-              fill: 'none', stroke: '#d4941a', 'stroke-width': 2.6,
-            }), bgRect);
-          }
+      // Fallback character-width estimator if SVG was measured while hidden (maxLineW === 0)
+      if (!maxLineW || !isFinite(minY) || !isFinite(maxY)) {
+        let estMinY = Infinity, estMaxY = -Infinity;
+        textEls.forEach(el => {
+          const txt = el.textContent || '';
+          const fs = parseFloat(el.getAttribute('font-size')) || 13;
+          const ey = parseFloat(el.getAttribute('y')) || 0;
+          const estW = txt.length * fs * (isFaMode ? 0.56 : 0.58);
+          maxLineW = Math.max(maxLineW, estW);
+          estMinY = Math.min(estMinY, ey - fs * 0.88);
+          estMaxY = Math.max(estMaxY, ey + fs * 0.34);
+        });
+        if (isFinite(estMinY) && isFinite(estMaxY)) {
+          minY = estMinY;
+          maxY = estMaxY;
         }
-      } catch (e) {}
+      }
+
+      if (maxLineW > 0 && isFinite(minY) && isFinite(maxY)) {
+        const faBuffer = isFaMode ? 8 : 2;
+        const padX = isHero ? 22 : (onInfoClick ? 19 : 16);
+        const padYTop = isHero ? 9.5 : 7.5;
+        const padYBot = isHero ? 10.5 : 8.5;
+        const rw = Math.max(isHero ? 148 : 74, maxLineW + faBuffer + padX * 2);
+        const rx = -rw / 2;
+        const ry = minY - padYTop;
+        const rh = (maxY - minY) + padYTop + padYBot;
+        const earSz = isMemorial ? 0 : (isHero ? 7.2 : 5.2);
+        bgRect.setAttribute('d', katibehPath(rx, ry, rw, rh, earSz));
+        shadowRect.setAttribute('d', katibehPath(rx + 1.2, ry + 2.2, rw, rh, earSz));
+
+        // Refined Persian Shamseh pin (Patriarch) or crisp jewel dot
+        if (isHero) {
+          const pts = [];
+          for (let i = 0; i < 16; i++) {
+            const a = (i * Math.PI) / 8;
+            const r = i % 2 === 0 ? 11.5 : 6.4;
+            pts.push(`${(Math.cos(a) * r).toFixed(1)},${(ry + Math.sin(a) * r).toFixed(1)}`);
+          }
+          g.appendChild(svgEl('polygon', {
+            class: 'seed-dot', points: pts.join(' '),
+            fill: '#dfa328', stroke: '#6c440a', 'stroke-width': 0.95,
+          }));
+          g.appendChild(svgEl('circle', { cx: 0, cy: ry, r: 4.0, fill: '#193d64', stroke: '#fae19c', 'stroke-width': 0.9 }));
+          g.appendChild(svgEl('circle', { cx: 0, cy: ry, r: 1.5, fill: '#fdf9ef' }));
+        } else if (!isMemorial) {
+          g.appendChild(svgEl('circle', {
+            class: 'seed-dot', cx: 0, cy: ry, r: isGold ? 4.2 : 3.6,
+            fill: isGold ? '#d4941a' : accentStroke,
+            stroke: '#fffdf8', 'stroke-width': 1.3,
+          }));
+        } else {
+          g.appendChild(svgEl('circle', {
+            class: 'seed-dot', cx: 0, cy: ry, r: 3.5,
+            fill: '#8c7559', stroke: '#fffdf8', 'stroke-width': 1.2,
+          }));
+        }
+
+        // Neat corner (i) info badge placed clear of the first letters in both RTL and LTR
+        if (onInfoClick) {
+          const infoX = isFaMode ? (rx + 1) : (rx + rw - 1);
+          const infoY = ry + 1;
+          const ig = svgEl('g', { transform: `translate(${infoX.toFixed(1)}, ${infoY.toFixed(1)})` });
+          ig.appendChild(svgEl('circle', { r: 7.5, fill: '#fdf9ef', stroke: '#b88628', 'stroke-width': 1 }));
+          const it = svgEl('text', {
+            x: 0, y: 3.5, 'text-anchor': 'middle', fill: '#193d64',
+            'font-family': 'Georgia, serif', 'font-size': 10.5, 'font-weight': 700, 'font-style': 'italic',
+          });
+          it.textContent = 'i';
+          ig.appendChild(it);
+          ig.addEventListener('click', (e) => { e.stopPropagation(); hideTip(); onInfoClick(); });
+          g.appendChild(ig);
+        }
+
+        if (isHighlighted) {
+          g.insertBefore(svgEl('rect', {
+            class: 'search-ring',
+            x: (rx - 3).toFixed(1), y: (ry - 3).toFixed(1),
+            width: (rw + 6).toFixed(1), height: (rh + 6).toFixed(1), rx: 11,
+            fill: 'none', stroke: '#d4941a', 'stroke-width': 2.6,
+          }), bgRect);
+        }
+      }
 
       g.addEventListener('mouseenter', (e) => showTip(e, person, tipHint));
       g.addEventListener('mousemove', moveTip);
@@ -5451,8 +5509,8 @@
       });
 
       const MEMORIALS = [
-        { id: 'mohsen', x: 434, y: 492 },
-        { id: 'hossein_agha', x: 904, y: 496 },
+        { id: 'mohsen', x: 434, y: 482 },
+        { id: 'hossein_agha', x: 904, y: 486 },
         { id: 'rababeh_first', x: 796, y: 412 },
       ];
       MEMORIALS.forEach(m => {
@@ -5470,10 +5528,10 @@
 
       const ROOTS = [
         { id: 'mashhadi_ahmad', x: 248, y: 594, sub: T().halfBro, bloom: false },
-        { id: 'mashhadi_mahmoud', x: 430, y: 556, sub: T().broBloom, bloom: true },
-        { id: 'reza_khan', x: 430, y: 612, sub: T().broBloom, bloom: true },
-        { id: 'dabir_khaqan', x: 914, y: 556, sub: T().afsariBloom, bloom: true },
-        { id: 'rezaei_parents', x: 914, y: 612, sub: T().matBloom, bloom: true },
+        { id: 'mashhadi_mahmoud', x: 430, y: 548, sub: T().broBloom, bloom: true },
+        { id: 'reza_khan', x: 430, y: 620, sub: T().broBloom, bloom: true },
+        { id: 'dabir_khaqan', x: 914, y: 548, sub: T().afsariBloom, bloom: true },
+        { id: 'rezaei_parents', x: 914, y: 620, sub: T().matBloom, bloom: true },
       ];
       ROOTS.forEach(r => {
         const p = PEOPLE[r.id];
@@ -5846,7 +5904,11 @@
       } else if (isNames) {
         renderNamesHall();
       } else {
-        requestAnimationFrame(() => fitTree(lastBloomNodes));
+        requestAnimationFrame(() => {
+          if (state.treeMode === 'grand') renderGrandCanopy();
+          else lastBloomNodes = renderBoughBloom(state.treeMode);
+          fitTree(lastBloomNodes);
+        });
       }
     }
 
@@ -7661,8 +7723,19 @@
       populateBranchPopover();
       applyLanguage(state.lang);
       state.archiveSub = state.lang === 'fa' ? 'pdf' : 'translation';
-      setTreeMode('grand');
-      requestAnimationFrame(() => fitTree(null));
+      requestAnimationFrame(() => {
+        setTreeMode('grand');
+        fitTree(null);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          if (state.tab === 'tree' && state.treeView === 'painted') {
+            if (state.treeMode === 'grand') renderGrandCanopy();
+            else lastBloomNodes = renderBoughBloom(state.treeMode);
+            fitTree(lastBloomNodes);
+          }
+        });
+      }
     }
 
 
@@ -7671,7 +7744,7 @@
         dir: 'rtl', font: 'var(--font-fa)', docTitle: 'بایگانی خصوصی خانوادگی',
         kicker: 'بایگانی خصوصی خانوادگی', title: 'ورود با رمز عبور خانوادگی',
         desc: 'تمامی نام‌ها، شجره‌نامه و صفحات دست‌نوشته با رمزگذاری امن محافظت می‌شوند. برای مشاهده، رمز عبور خانوادگی را وارد کنید.',
-        passPh: 'رمز عبور خانوادگی…', show: 'نمایش', hide: 'پنهان',
+        passPh: 'رمز عبور (با حروف انگلیسی)…', show: 'نمایش', hide: 'پنهان',
         remember: 'ذخیره در این دستگاه', submit: 'ورود به شجره‌نامه',
         unlocking: 'در حال بازگشایی…', err: 'رمز عبور نادرست است. لطفاً دوباره تلاش کنید.',
         reqLink: 'رمز عبور ندارید؟ درخواست دسترسی',
@@ -7829,17 +7902,29 @@
       btn.disabled = true;
       btn.textContent = (LOCK_I18N[state.lang] || LOCK_I18N.fa).unlocking;
       let data;
+      let usedPass = pass;
       try {
         data = await decryptArchive(pass);
       } catch (err) {
-        errEl.textContent = (LOCK_I18N[state.lang] || LOCK_I18N.fa).err;
-        btn.disabled = false;
-        btn.textContent = (LOCK_I18N[state.lang] || LOCK_I18N.fa).submit;
-        return;
+        const normPass = pass.trim()
+          .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+          .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+        if (normPass && normPass !== pass) {
+          try {
+            data = await decryptArchive(normPass);
+            usedPass = normPass;
+          } catch (_) {}
+        }
+        if (!data) {
+          errEl.textContent = (LOCK_I18N[state.lang] || LOCK_I18N.fa).err;
+          btn.disabled = false;
+          btn.textContent = (LOCK_I18N[state.lang] || LOCK_I18N.fa).submit;
+          return;
+        }
       }
-      activePasscode = pass;
+      activePasscode = usedPass;
       if (document.getElementById('lock-remember').checked) {
-        try { localStorage.setItem(PASS_STORE_KEY, pass); } catch (_) {}
+        try { localStorage.setItem(PASS_STORE_KEY, usedPass); } catch (_) {}
       }
       bootUnlocked(data);
     });
