@@ -2305,6 +2305,138 @@
       font-weight: 700;
     }
 
+  
+    /* =========================================================================
+       V12: STRICT SITE-WIDE BORDER CONTAINMENT (ALL TABS, MODALS, MOBILE, RTL)
+       ========================================================================= */
+    .codex-parchment, .names-parchment, .codex-header, .codex-scroll, .names-scroll {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .codex-scroll, .names-scroll {
+      overflow-x: hidden;
+      padding: 20px clamp(16px, 6vw, 92px) 36px;
+    }
+    @media (max-width: 980px) {
+      .corner-sprig { display: none; }
+      .codex-header { padding: 14px 18px 10px; }
+    }
+    .filter-bar, .reader-toolbar, .folio-nums, .ui-select, .ui-input {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* Tab 1B: Names & Lineage View */
+    .toranj-hero, .patriarch-card, .patriarch-name, .shahnameh-epigraph,
+    .iwan-pavilion, .iwan-head, .iwan-head-left, .iwan-title, .iwan-meta,
+    .name-row-card, .name-row-main, .name-row-title, .name-row-spouse {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .name-row-card:hover {
+      transform: none;
+      background: var(--br-tint, #faf3e1);
+      border-color: var(--br-color, #b88628);
+    }
+    @media (max-width: 640px) {
+      .lineage-children-wrap {
+        margin-inline-start: 8px;
+        padding-inline-start: 8px;
+      }
+    }
+
+    /* Tab 2: Search & Kin Cards */
+    .kin-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+      max-width: 100%;
+    }
+    .kin-card, .kin-head, .kin-name, .kin-spouse, .lineage-trail, .kin-bio, .kin-foot {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .kin-foot {
+      flex-wrap: wrap;
+    }
+
+    /* Tab 3: Translation Folio Sheets */
+    .folio-page-sheet, .sheet-top-meta, .sheet-title,
+    .prose-body p, .prose-body li, .prose-body blockquote {
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .sheet-top-meta, .sheet-nav-footer {
+      flex-wrap: wrap;
+    }
+    .sheet-nav-footer {
+      justify-content: center;
+      gap: 10px 14px;
+    }
+
+    /* Tab 4: Original PDF Double-Gold Border Containment */
+    .pdf-frame-box {
+      width: calc(100% - 12px);
+      max-width: 100%;
+      margin: 6px auto;
+    }
+
+    /* Tab 5: Chronicle (Logical Properties — fixes BOTH LTR & Persian RTL!) */
+    .tl-list {
+      padding-left: 0;
+      border-left: none;
+      border-image: none;
+      margin-inline-start: 8px;
+      padding-inline-start: 26px;
+      border-inline-start: 3px solid #c69a45;
+      max-width: 100%;
+    }
+    .tl-card::before {
+      left: auto;
+      inset-inline-start: -34px;
+    }
+    .cross-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+      max-width: 100%;
+    }
+    .tl-card, .cross-item, #chronicle-notes {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Biography Drawer, Modals, Lock Screen & Top Bar */
+    .bio-drawer, .bio-drawer-inner, .modal-body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    .bio-drawer-head {
+      margin: 0;
+      max-width: 100%;
+      min-width: 0;
+    }
+    .modal-card, .lock-card {
+      max-width: calc(100vw - 24px);
+    }
+    #bio-name, #bio-body, .rel-chip, .symbol-card, .symbol-name, .symbol-desc {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .brand {
+      min-width: 0;
+      overflow: hidden;
+    }
+    .tree-top-bar, .bloom-back-bar, .tree-controls, .branch-pop {
+      max-width: calc(100% - 16px);
+    }
+
   </style>
 </head>
 <body>
@@ -3067,6 +3199,8 @@
       const g = svgEl('g', {
         class: 'callig-node',
         transform: `translate(${x}, ${y})`,
+        'data-x': String(x),
+        'data-y': String(y),
         opacity: isMemorial ? 0.9 : 1,
       });
 
@@ -3372,6 +3506,33 @@
           onInfoClick: r.bloom ? () => openBio(r.id) : null,
         });
       });
+
+      // Exact post-measurement containment pass — keeps EVERY plaque strictly inside the painted arch!
+      cal.querySelectorAll('.callig-node').forEach(nodeG => {
+        try {
+          const bb = nodeG.getBBox();
+          if (!bb || !bb.width) return;
+          let tx = parseFloat(nodeG.getAttribute('data-x')) || 0;
+          let ty = parseFloat(nodeG.getAttribute('data-y')) || 0;
+          const pad = 10;
+          const left = tx + bb.x - pad;
+          const right = tx + bb.x + bb.width + pad;
+          const top = ty + bb.y - pad;
+          const bot = ty + bb.y + bb.height + pad;
+          if (left < 104) tx += (104 - left);
+          if (right > 1240) tx -= (right - 1240);
+          if (top < 92) ty += (92 - top);
+          if (bot > 666) ty -= (bot - 666);
+          // Also nudge clear of the upper curved blue Iwan arch spandrels
+          if (ty < 290) {
+            const nLeft = tx + bb.x - pad;
+            const nRight = tx + bb.x + bb.width + pad;
+            if (nLeft < 220) tx += (220 - nLeft);
+            if (nRight > 1124) tx -= (nRight - 1124);
+          }
+          nodeG.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`);
+        } catch (e) {}
+      });
     }
 
     function renderBoughBloom(rootId) {
@@ -3469,19 +3630,39 @@
         });
       });
 
-      // Compute true bounding box of all nodes so NOTHING ever spills beyond the borders!
+      // Exact measured bounding box across EVERY rendered plaque (including Katibeh ears & pins!)
       let bMinX = Infinity, bMaxX = -Infinity, bMinY = Infinity, bMaxY = -Infinity;
-      flat.forEach(n => {
-        bMinX = Math.min(bMinX, n.x - 108);
-        bMaxX = Math.max(bMaxX, n.x + 108);
-        bMinY = Math.min(bMinY, n.y - 52);
-        bMaxY = Math.max(bMaxY, n.y + 58);
+      let hitsArchCorner = false;
+      cal.querySelectorAll('.callig-node').forEach(nodeG => {
+        try {
+          const bb = nodeG.getBBox();
+          const tx = parseFloat(nodeG.getAttribute('data-x')) || 0;
+          const ty = parseFloat(nodeG.getAttribute('data-y')) || 0;
+          if (!bb || !bb.width) return;
+          const nl = tx + bb.x - 12;
+          const nr = tx + bb.x + bb.width + 12;
+          const nt = ty + bb.y - 12;
+          const nb = ty + bb.y + bb.height + 12;
+          bMinX = Math.min(bMinX, nl);
+          bMaxX = Math.max(bMaxX, nr);
+          bMinY = Math.min(bMinY, nt);
+          bMaxY = Math.max(bMaxY, nb);
+          if (ty < 285 && (nl < 240 || nr > 1104)) hitsArchCorner = true;
+        } catch (e) {}
       });
+      if (!isFinite(bMinX)) {
+        flat.forEach(n => {
+          bMinX = Math.min(bMinX, n.x - 108);
+          bMaxX = Math.max(bMaxX, n.x + 108);
+          bMinY = Math.min(bMinY, n.y - 52);
+          bMaxY = Math.max(bMaxY, n.y + 58);
+        });
+      }
       const grandGroup = document.getElementById('grand-frame-group');
       const scrollFrame = document.getElementById('bloom-scroll-frame');
       scrollFrame.innerHTML = '';
 
-      const fitsInsidePainting = bMinX >= 118 && bMaxX <= 1226 && bMinY >= 118 && bMaxY <= 645;
+      const fitsInsidePainting = !hitsArchCorner && bMinX >= 122 && bMaxX <= 1222 && bMinY >= 145 && bMaxY <= 638;
       if (fitsInsidePainting) {
         grandGroup.classList.remove('hidden');
         scrollFrame.classList.add('hidden');
@@ -3492,7 +3673,7 @@
       grandGroup.classList.add('hidden');
       scrollFrame.classList.remove('hidden');
 
-      const padX = 72, padTop = 76, padBot = 68;
+      const padX = 82, padTop = 82, padBot = 74;
       let fx = bMinX - padX;
       let fy = bMinY - padTop;
       let fw = (bMaxX - bMinX) + padX * 2;
